@@ -1,0 +1,2291 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>รถไฟ บางซื่อ ⇄ เชียงราก</title>
+    <meta
+      name="description"
+      content="เช็กเวลารถไฟ บางซื่อ–เชียงราก สถานะขบวน เตรียมขึ้น กำลังเดินทาง ถึงแล้ว พร้อมทางเลือกสายสีแดง"
+    />
+    <meta property="og:title" content="รถไฟ บางซื่อ ⇄ เชียงราก" />
+    <meta
+      property="og:description"
+      content="เวลารถ สถานะขบวน และทางเลือกสายสีแดง อัปเดตตามเวลาจริง"
+    />
+    <!-- og:image ต้องเป็นลิงก์เต็ม ให้แก้เป็น https://ชื่อผู้ใช้.github.io/ชื่อรีโพ/og-image.png -->
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="og-image.png" />
+    <meta name="theme-color" content="#0c1826" />
+    <style>
+      @font-face {
+        font-family: "IBM Plex Sans Thai";
+        src: url(plex-400.woff2) format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans Thai";
+        src: url(plex-600.woff2) format("woff2");
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans Thai";
+        src: url(plex-700.woff2) format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+      #dbg {
+        position: fixed;
+        left: 6px;
+        bottom: 6px;
+        z-index: 60;
+        background: #000d;
+        color: #7cfc7c;
+        font: 12px/1.5 monospace;
+        padding: 5px 9px;
+        border-radius: 6px;
+        max-width: 96vw;
+      }
+      #emgBox {
+        background: #b5121b;
+        color: #fff;
+        border-color: #b5121b;
+        font-weight: 600;
+        font-size: 1.1rem;
+        white-space: pre-wrap;
+      }
+      :root {
+        --ink: #17324d;
+        --bg: #f3f7f9;
+        --card: #fff;
+        --sky: #dcecf5;
+        --line: #d5e0e8;
+        --red: #c8462f;
+        --amber: #ffc857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e6eef5;
+          --bg: #0d1722;
+          --card: #172534;
+          --sky: #1d3346;
+          --line: #2d4256;
+          --red: #ef7a62;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font-family: "IBM Plex Sans Thai", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        padding: 20px 14px;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 680px;
+        margin: auto;
+        display: grid;
+        gap: 14px;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      h2 {
+        font-size: 1rem;
+      }
+      small {
+        opacity: 0.75;
+      }
+      a {
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--amber);
+      }
+      button[aria-pressed="true"] {
+        border: 2px solid var(--ink);
+        font-weight: 600;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #clock {
+        font-size: 1.3rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .ways {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .chip {
+        border-radius: 99px;
+        padding: 4px 12px;
+        font-size: 0.85rem;
+        text-decoration: none;
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .board {
+        background: #0c1826;
+        color: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        text-align: center;
+        --c: #8296aa;
+        --on: #0c1826;
+        scroll-margin-top: 10px;
+      }
+      .flag {
+        background: var(--c);
+        color: var(--on);
+        padding: 12px;
+      }
+      .flag b {
+        display: block;
+        font:
+          600 clamp(2rem, 11vw, 3.8rem)/1.15 ui-monospace,
+          monospace;
+        letter-spacing: 0.04em;
+      }
+      .flag span {
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+      .info {
+        padding: 14px 16px 16px;
+      }
+      .times {
+        display: flex;
+        justify-content: center;
+        gap: 44px;
+        margin: 6px 0;
+      }
+      .times b {
+        display: block;
+        font-size: 2rem;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+      }
+      .big {
+        font-size: clamp(2.6rem, 13vw, 4.2rem);
+        font-weight: 600;
+        color: #ffc857;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+      }
+      .board ol {
+        display: flex;
+        gap: 6px;
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 8px;
+        font-size: 0.85rem;
+      }
+      .board li {
+        flex: 1;
+      }
+      .board li::before {
+        content: "";
+        display: block;
+        height: 10px;
+        border-radius: 5px;
+        margin-bottom: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--c) calc(var(--f, 0) * 100%),
+          #ffffff2e 0
+        );
+      }
+      .board button {
+        background: transparent;
+        color: #fff;
+        border-color: #ffffff66;
+        margin: 8px 4px 0;
+      }
+      .s-open {
+        --c: #3fd0c0;
+      }
+      .s-board {
+        --c: #ffc857;
+      }
+      .s-final {
+        --c: #d9382b;
+        --on: #fff;
+      }
+      .s-go {
+        --c: #4d94ff;
+      }
+      .s-arr {
+        --c: #4cc57a;
+      }
+      .s-late {
+        --c: #ff8c32;
+      }
+      .s-cancel {
+        --c: #d9382b;
+        --on: #fff;
+      }
+      .s-final .flag {
+        position: relative;
+        isolation: isolate;
+      }
+      .s-final .flag::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        z-index: -1;
+        animation: op 1.4s ease-in-out infinite;
+      }
+      @keyframes op {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+      .scene {
+        position: relative;
+        height: 150px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--sky);
+      }
+      .sleepers {
+        position: absolute;
+        left: 0;
+        width: 200%;
+        bottom: 36px;
+        height: 5px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--ink) 0 14px,
+          transparent 14px 20px
+        );
+        animation: go 3s linear infinite paused;
+      }
+      .move .sleepers {
+        animation-play-state: running;
+      }
+      .back .sleepers {
+        animation-direction: reverse;
+      }
+      @keyframes go {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .train {
+        position: absolute;
+        bottom: 41px;
+        --w: min(330px, 76%);
+        width: var(--w);
+        left: calc(var(--p, 0) * (100% - var(--w) - 20px) + 10px);
+        transition: left 1s linear;
+      }
+      .back .train svg {
+        transform: scaleX(-1);
+      }
+      .stops {
+        position: absolute;
+        bottom: 6px;
+        left: 14px;
+        right: 14px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 4.5em 1fr auto;
+        gap: 8px;
+        width: 100%;
+        text-align: left;
+        margin-top: 6px;
+      }
+      .row.done,
+      .row.off,
+      .row.move {
+        opacity: 0.55;
+      }
+      .row.cancel {
+        color: var(--red);
+      }
+      .row.next {
+        border: 2px solid #e6a817;
+        font-weight: 600;
+        opacity: 1;
+      }
+      .extra {
+        grid-column: 2/-1;
+      }
+      .warn {
+        grid-column: 1/-1;
+        font-size: 0.8rem;
+        color: var(--red);
+      }
+      .past {
+        width: 100%;
+        margin-top: 6px;
+        font-size: 0.85rem;
+        background: transparent;
+        border-style: dashed;
+      }
+      .head {
+        font-size: 0.8rem;
+        opacity: 0.7;
+        padding: 0 15px;
+        margin-top: 6px;
+      }
+      .box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      #notice {
+        border-color: var(--red);
+      }
+      em {
+        font-style: normal;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #ffc857;
+        color: #17324d;
+        border-radius: 5px;
+        padding: 1px 6px;
+        white-space: nowrap;
+      }
+      em.air {
+        background: #2f6fdb;
+        color: #fff;
+      }
+      em.unc {
+        background: transparent;
+        border: 1px dashed var(--red);
+        color: var(--red);
+      }
+      em.ok {
+        background: #2e8b57;
+        color: #fff;
+      }
+      #uncLine {
+        color: #ffc857;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      #stale {
+        border-color: var(--red);
+        color: var(--red);
+        font-weight: 600;
+      }
+      #alt {
+        background: var(--card);
+        border: 3px solid #d9382b;
+        border-radius: 16px;
+        overflow: hidden;
+        scroll-margin-top: 10px;
+      }
+      #alt h2 {
+        background: #d9382b;
+        color: #fff;
+        padding: 10px 16px;
+        font-size: 1.2rem;
+      }
+      #alt ol {
+        padding: 10px 16px 4px 36px;
+      }
+      #alt p {
+        padding: 0 16px 12px;
+        font-size: 0.85rem;
+      }
+      #toast {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        max-width: 460px;
+        margin: auto;
+        background: #fff;
+        color: #17324d;
+        border-top: 8px solid #d9382b;
+        border-radius: 14px;
+        padding: 12px 16px 14px;
+        box-shadow: 0 8px 30px #0006;
+        z-index: 20;
+        animation: up 0.7s var(--spring);
+      }
+      #toast b {
+        font-size: 1.15rem;
+        color: #c22d22;
+      }
+      #toast button {
+        background: #fff;
+      }
+      #tGo {
+        background: #d9382b !important;
+        color: #fff;
+        border-color: #d9382b;
+      }
+      @keyframes up {
+        from {
+          transform: translateY(120%);
+        }
+      }
+      :root {
+        --spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @supports (animation-timing-function: linear(0, 1)) {
+        :root {
+          --spring: linear(
+            0,
+            0.08,
+            0.27 8%,
+            0.58 17%,
+            0.82 26%,
+            0.96 35%,
+            1.03 45%,
+            1.04 52%,
+            1.02 65%,
+            1 80%,
+            1
+          );
+        }
+      }
+      button,
+      .chip,
+      .board a.btn {
+        transition: transform 0.5s var(--spring);
+      }
+      button:active,
+      .chip:active,
+      .board a.btn:active {
+        transform: scale(0.95);
+        transition-duration: 0.08s;
+      }
+      .pick {
+        animation: pick 0.5s var(--spring);
+      }
+      @keyframes pick {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before {
+          animation: none !important;
+          transition: none !important;
+        }
+        .s-final .flag::before {
+          opacity: 0.2;
+        }
+      }
+      .board a.btn {
+        display: inline-block;
+        color: #fff;
+        border: 1px solid #ffffff66;
+        border-radius: 10px;
+        padding: 9px 14px;
+        margin: 8px 4px 0;
+        text-decoration: none;
+        background: #06c75533;
+      }
+      .planrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      .planrow select,
+      .planrow input {
+        font: inherit;
+        color: inherit;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+      .pick {
+        border-left: 5px solid #2e8b57;
+        background: var(--bg);
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-top: 8px;
+      }
+      .pick.alt2 {
+        border-left-color: var(--line);
+      }
+      .pick small {
+        display: block;
+      }
+      #reportLink {
+        justify-self: start;
+      }
+      /* ---- ดีไซน์หน้าหลัก: โทนรถไฟไทย (แดงรถธรรมดา กรมท่า เหลืองไฟสัญญาณ) ---- */
+      :root {
+        --ink: #14243a;
+        --bg: #eef2f6;
+        --card: #fff;
+        --line: #dbe3ec;
+        --red: #b8322a;
+        --green: #1f8a5b;
+        --blue: #2563c9;
+        --amber: #f2b134;
+        --sky: #dbeaf5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e8eef6;
+          --bg: #0b1420;
+          --card: #121f31;
+          --line: #243650;
+          --red: #f07468;
+          --green: #4ccd8f;
+          --blue: #6ea8ff;
+          --sky: #1b3148;
+        }
+      }
+      body {
+        padding: 0 14px 28px;
+      }
+      main {
+        gap: 16px;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+      }
+      header {
+        margin: 0 -14px;
+        padding: 14px 16px 12px;
+        background: var(--red);
+        color: #fff;
+        align-items: center;
+        border-radius: 0 0 18px 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        header {
+          background: #8e241e;
+        }
+      }
+      header h1 {
+        font-size: 1.25rem;
+        line-height: 1.3;
+      }
+      header small {
+        opacity: 0.85;
+        font-size: 0.72rem;
+        display: block;
+      }
+      #clock {
+        background: #0000002e;
+        border-radius: 10px;
+        padding: 2px 12px;
+        font-size: 1.05rem;
+      }
+      .ways {
+        position: relative;
+        gap: 0;
+        background: var(--line);
+        border-radius: 14px;
+        padding: 4px;
+      }
+      .ways::before {
+        content: "";
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 4px;
+        width: calc(50% - 4px);
+        background: var(--card);
+        border-radius: 11px;
+        box-shadow: 0 1px 4px #0002;
+        transition: transform 0.55s var(--spring);
+      }
+      .ways.back::before {
+        transform: translateX(100%);
+      }
+      .ways button {
+        position: relative;
+        background: transparent;
+        border: 0;
+        font-size: 0.9rem;
+        padding: 9px 4px;
+      }
+      .ways button[aria-pressed="true"] {
+        border: 0;
+      }
+      .chip {
+        box-shadow: 0 1px 2px #0000000d;
+      }
+      .cols {
+        display: grid;
+        gap: 16px;
+      }
+      .left,
+      .right {
+        display: grid;
+        gap: 16px;
+        align-content: start;
+        min-width: 0;
+      }
+      @media (min-width: 960px) {
+        main {
+          max-width: 1060px;
+        }
+        .cols {
+          grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+        }
+        header {
+          border-radius: 0 0 22px 22px;
+        }
+      }
+      .board {
+        background: #0f2036;
+        border-radius: 22px;
+        box-shadow: 0 10px 30px #0f203633;
+      }
+      .info {
+        position: relative;
+        padding-top: 20px;
+      }
+      .info::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 18px;
+        right: 18px;
+        border-top: 2px dashed #ffffff38;
+      }
+      .info::after {
+        content: "";
+        position: absolute;
+        top: -11px;
+        left: -11px;
+        right: -11px;
+        height: 22px;
+        background:
+          radial-gradient(circle at 11px 11px, var(--bg) 11px, #0000 11.5px),
+          radial-gradient(
+            circle at calc(100% - 11px) 11px,
+            var(--bg) 11px,
+            #0000 11.5px
+          );
+        pointer-events: none;
+      }
+      .info.swap > * {
+        animation: rowin 0.5s var(--spring) both;
+      }
+      @keyframes rowin {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+      .times {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: end;
+        gap: 14px;
+        margin: 10px 6px;
+      }
+      .times > div:first-child {
+        grid-area: 1/1;
+        text-align: left;
+      }
+      .times > div:last-child {
+        grid-area: 1/3;
+        text-align: right;
+      }
+      .times::after {
+        content: "";
+        grid-area: 1/2;
+        height: 12px;
+        margin-bottom: 12px;
+        background:
+          radial-gradient(circle, #fff 5px, #0000 6px) left/12px 12px no-repeat,
+          radial-gradient(circle, var(--amber) 5px, #0000 6px) right/12px 12px
+            no-repeat,
+          linear-gradient(#ffffff55, #ffffff55) center/100% 2px no-repeat;
+      }
+      .times b {
+        font-size: 2.3rem;
+      }
+      .scene {
+        border: 1px solid var(--line);
+      }
+      .box,
+      #alt {
+        box-shadow: 0 1px 3px #0000000f;
+      }
+      .box {
+        border-radius: 18px;
+      }
+      #planOut .pick {
+        border-radius: 12px;
+      }
+      .tt {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px 12px;
+        box-shadow: 0 1px 3px #0000000f;
+      }
+      .row {
+        grid-template-columns: 4.4rem 14px minmax(0, 1fr) auto;
+        gap: 10px;
+        margin: 0;
+        align-items: stretch;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        padding: 10px 6px;
+      }
+      .row.head {
+        padding: 4px 6px;
+        opacity: 0.6;
+      }
+      button.row:hover {
+        background: var(--bg);
+      }
+      .when b {
+        display: block;
+        font-size: 1.25rem;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.3;
+      }
+      .when small,
+      .who small {
+        display: block;
+        font-size: 0.76rem;
+      }
+      .rail {
+        position: relative;
+      }
+      .rail::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: -10px;
+        bottom: -10px;
+        width: 2px;
+        background: var(--line);
+      }
+      .rail::after {
+        content: "";
+        position: absolute;
+        left: 1px;
+        top: 6px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--card);
+        border: 3px solid var(--red);
+      }
+      .row.isair .rail::after {
+        border-color: var(--blue);
+      }
+      .row.next .rail::after {
+        background: var(--amber);
+        border-color: var(--amber);
+      }
+      .who b {
+        margin-right: 4px;
+      }
+      .who .warn {
+        color: var(--red);
+        opacity: 1;
+      }
+      .extra {
+        grid-column: auto;
+      }
+      .pill {
+        align-self: start;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 99px;
+        padding: 3px 10px;
+        background: var(--bg);
+        white-space: nowrap;
+      }
+      .row.next {
+        border: 0;
+        background: color-mix(in srgb, var(--amber) 16%, transparent);
+        box-shadow: inset 0 0 0 2px var(--amber);
+      }
+      .row.next .pill {
+        background: var(--amber);
+        color: #14243a;
+      }
+      .row.boarding .pill::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--red);
+        margin-right: 5px;
+        animation: ping 1.4s ease-out infinite;
+      }
+      @keyframes ping {
+        0% {
+          box-shadow: 0 0 0 0 var(--red);
+        }
+        100% {
+          box-shadow: 0 0 0 7px #0000;
+        }
+      }
+      .row.move .pill {
+        background: color-mix(in srgb, var(--blue) 18%, transparent);
+      }
+      .row.done .pill {
+        background: color-mix(in srgb, var(--green) 18%, transparent);
+      }
+      .row.cancel .pill {
+        background: var(--red);
+        color: #fff;
+      }
+      .row.cancel .when b {
+        text-decoration: line-through;
+      }
+      .now {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--red);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 2px 6px;
+      }
+      .now::before,
+      .now::after {
+        content: "";
+        height: 2px;
+        background: var(--red);
+        flex: 1;
+        border-radius: 2px;
+      }
+      .now::before {
+        max-width: 24px;
+      }
+      .past {
+        border-radius: 12px;
+        margin: 0 0 6px;
+      }
+      #table.enter .row {
+        animation: rowin 0.45s var(--spring) both;
+        animation-delay: calc(var(--i, 0) * 35ms);
+      }
+      em {
+        border-radius: 99px;
+        padding: 1px 8px;
+        background: color-mix(in srgb, var(--amber) 30%, transparent);
+        color: var(--ink);
+      }
+      em.air {
+        background: color-mix(in srgb, var(--blue) 18%, transparent);
+        color: var(--blue);
+      }
+      em.unc {
+        background: transparent;
+      }
+      @media (prefers-color-scheme: dark) {
+        .ways::before {
+          background: #3b5580;
+        }
+      }
+      .board em {
+        background: var(--amber);
+        color: #14243a;
+      }
+      .board em.air {
+        background: #2f7df6;
+        color: #fff;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1 data-t="title"></h1>
+          <small id="checked"></small>
+        </div>
+        <div id="clock" aria-hidden="true"></div>
+      </header>
+      <div>
+        <div class="ways" id="ways">
+          <button data-w="out" data-t="out"></button
+          ><button data-w="back" data-t="back"></button>
+        </div>
+        <div class="chips">
+          <button
+            class="chip"
+            id="air"
+            aria-pressed="false"
+            data-t="air"
+          ></button
+          ><button
+            class="chip"
+            id="holiday"
+            aria-pressed="false"
+            data-t="hol"
+          ></button
+          ><button class="chip" id="lang" aria-pressed="false">EN</button
+          ><a
+            class="chip"
+            id="toDisplay"
+            href="display.html?station=bangsue"
+            data-t="disp"
+          ></a>
+        </div>
+      </div>
+      <div class="box" id="emgBox" role="alert" hidden></div>
+      <div class="box" id="stale" hidden></div>
+      <div class="cols">
+        <div class="left">
+          <section class="board s-sched" id="board">
+            <div class="flag" aria-live="polite">
+              <b id="en">LOADING</b><span id="thai"></span>
+            </div>
+            <div class="info">
+              <div id="nextTitle"></div>
+              <div id="where"></div>
+              <div class="times">
+                <div><span data-t="dep"></span><b id="tDep">--:--</b></div>
+                <div><span data-t="arr"></span><b id="tArr">--:--</b></div>
+              </div>
+              <div id="bigLabel"></div>
+              <div class="big" id="big">--:--:--</div>
+              <ol>
+                <li data-t="s1"></li>
+                <li data-t="s2"></li>
+                <li data-t="s3"></li>
+              </ol>
+              <div id="uncLine"></div>
+              <small id="nextSub"></small><br /><button
+                id="remind"
+                hidden
+              ></button
+              ><button id="ics" hidden></button
+              ><a class="btn" id="share" target="_blank" rel="noopener"></a>
+            </div>
+          </section>
+          <div id="alt" hidden></div>
+          <div class="box" id="notice" hidden></div>
+          <div id="app">
+            <div class="scene">
+              <div class="sleepers"></div>
+              <div class="train" id="train">
+                <svg viewBox="0 0 332 50" width="100%" aria-label="รถไฟ 4 ตู้">
+                  <rect
+                    x="0"
+                    y="10"
+                    width="76"
+                    height="30"
+                    rx="4"
+                    fill="#f6e7bd"
+                  />
+                  <path d="M0 28h76v12h-76z" fill="#c8462f" />
+                  <path d="M3 7h70l3 5h-76z" fill="#7b8c9c" />
+                  <path
+                    d="M14 17h9v9h-9zM27 17h9v9h-9zM40 17h9v9h-9zM53 17h9v9h-9z"
+                    fill="#17324d"
+                  />
+                  <path d="M3 16h7v24h-7zM66 16h7v24h-7z" fill="#8f3021" />
+                  <path d="M76 34h5v4h-5z" fill="#556" />
+                  <circle
+                    cx="12"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="24"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="52"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="64"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <rect
+                    x="81"
+                    y="10"
+                    width="76"
+                    height="30"
+                    rx="4"
+                    fill="#f6e7bd"
+                  />
+                  <path d="M81 28h76v12h-76z" fill="#c8462f" />
+                  <path d="M84 7h70l3 5h-76z" fill="#7b8c9c" />
+                  <path
+                    d="M95 17h9v9h-9zM108 17h9v9h-9zM121 17h9v9h-9zM134 17h9v9h-9z"
+                    fill="#17324d"
+                  />
+                  <path d="M84 16h7v24h-7zM147 16h7v24h-7z" fill="#8f3021" />
+                  <path d="M157 34h5v4h-5z" fill="#556" />
+                  <circle
+                    cx="93"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="105"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="133"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="145"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <rect
+                    x="162"
+                    y="10"
+                    width="76"
+                    height="30"
+                    rx="4"
+                    fill="#f6e7bd"
+                  />
+                  <path d="M162 28h76v12h-76z" fill="#c8462f" />
+                  <path d="M165 7h70l3 5h-76z" fill="#7b8c9c" />
+                  <path
+                    d="M176 17h9v9h-9zM189 17h9v9h-9zM202 17h9v9h-9zM215 17h9v9h-9z"
+                    fill="#17324d"
+                  />
+                  <path d="M165 16h7v24h-7zM228 16h7v24h-7z" fill="#8f3021" />
+                  <path d="M238 34h5v4h-5z" fill="#556" />
+                  <circle
+                    cx="174"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="186"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="214"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="226"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <path d="M243 8h62l8 9h11q6 2 6 9v14h-87z" fill="#c8462f" />
+                  <path d="M243 31h87v4h-87z" fill="#f2b63c" />
+                  <path d="M296 13h9l7 10h-16z" fill="#dcecf5" />
+                  <path
+                    d="M250 15h4v13h-4zM258 15h4v13h-4zM266 15h4v13h-4zM274 15h4v13h-4z"
+                    fill="#8f3021"
+                  />
+                  <circle cx="325" cy="27" r="2.5" fill="#fff6c2" />
+                  <path d="M262 4h20v4h-20z" fill="#556" />
+                  <circle
+                    cx="260"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="272"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="300"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="312"
+                    cy="44"
+                    r="5"
+                    fill="#2b3a48"
+                    stroke="#9fb0bf"
+                    stroke-width="1.5"
+                  />
+                </svg>
+              </div>
+              <div class="stops" id="stops"></div>
+            </div>
+          </div>
+          <section class="box" id="plan">
+            <h2 data-t="planT"></h2>
+            <div class="planrow">
+              <select id="planDay" aria-label="วัน">
+                <option value="0" data-t="d0"></option>
+                <option value="1" data-t="d1"></option></select
+              ><label
+                ><span data-t="planBy"></span> <input type="time" id="arriveBy"
+              /></label>
+            </div>
+            <div id="planOut" aria-live="polite"></div>
+          </section>
+        </div>
+        <div class="right">
+          <section class="tt">
+            <h2 data-t="ttable"></h2>
+            <small data-t="legend"></small>
+            <div class="row head">
+              <span data-t="h2"></span><span></span><span data-t="h1"></span
+              ><span data-t="h3"></span>
+            </div>
+            <div id="table"></div>
+          </section>
+        </div>
+      </div>
+      <section class="box">
+        <h2 data-t="tfare"></h2>
+        <p id="fare"></p>
+        <p data-t="fare2"></p>
+        <p data-t="fare3"></p>
+        <p>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://www.google.com/maps/search/?api=1&query=สถานีรถไฟชุมทางบางซื่อ"
+            data-t="map1"
+          ></a>
+          |
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://www.google.com/maps/search/?api=1&query=สถานีรถไฟเชียงราก"
+            data-t="map2"
+          ></a>
+        </p>
+      </section>
+      <small data-t="foot"></small
+      ><a class="chip" id="reportLink" target="_blank" rel="noopener" hidden></a
+      ><button id="demo" data-t="demo"></button>
+    </main>
+    <div id="dbg" hidden></div>
+    <div id="toast" role="status" hidden>
+      <b id="tTitle"></b>
+      <p id="tBody"></p>
+      <button id="tGo" data-t="tgo"></button>
+      <button id="tClose" data-t="tclose"></button>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      // ---- เวลา: เทียบกับเซิร์ฟเวอร์ + ตัวช่วยเทสผ่านลิงก์ (debug=1, skew=300, at=2026-12-18T17:46:00, freeze=1) ----
+      const QS = new URLSearchParams(location.search),
+        SKEW = (+QS.get("skew") || 0) * 1000,
+        FREEZE = QS.get("freeze") === "1",
+        DEBUG = QS.get("debug") === "1";
+      const AT = (() => {
+          const a = QS.get("at");
+          if (!a) return null;
+          const t = Date.parse((a.length === 16 ? a + ":00" : a) + "Z");
+          return isNaN(t) ? null : t - 7 * 3600e3;
+        })(),
+        T0 = Date.now();
+      let OFFSET = 0,
+        SRV = null,
+        SYNC = "ยังไม่ได้เทียบ";
+      const devNow = () => Date.now() + SKEW,
+        nowMs = () =>
+          AT !== null ? AT + (FREEZE ? 0 : Date.now() - T0) : devNow() + OFFSET;
+      async function syncTime() {
+        if (AT !== null) {
+          SYNC = "โหมดจำลองเวลา (at=)";
+          return;
+        }
+        try {
+          const t1 = Date.now(),
+            r = await fetch("trains.json?ts=" + t1, {
+              method: "HEAD",
+              cache: "no-store",
+            }),
+            t2 = Date.now(),
+            d = Date.parse(r.headers.get("date"));
+          if (!r.ok || isNaN(d)) throw 0;
+          const base = d + 500 + (t2 - t1) / 2,
+            age = (+r.headers.get("age") || 0) * 1000,
+            dev = devNow(),
+            fine = [base, base + age].some((x) => Math.abs(x - dev) <= 30000); // นาฬิกาที่ต่างไม่เกิน 30 วิ ถือว่าตรง
+          SRV = base + age - dev;
+          OFFSET = fine ? 0 : SRV;
+          SYNC = fine ? "นาฬิกาเครื่องตรง" : "แก้เวลาให้แล้ว";
+        } catch (e) {
+          SYNC = "เทียบไม่ได้ (ออฟไลน์) ใช้ค่าเดิม";
+        }
+      }
+      function dbg() {
+        if (!DEBUG) return;
+        const f = (m) => new Date(m + 7 * 3600e3).toISOString().slice(11, 19),
+          d = SRV === null ? null : Math.round(-SRV / 1000),
+          e = document.getElementById("dbg");
+        e.hidden = false;
+        e.textContent = `เครื่อง ${f(devNow())} | จอใช้ ${f(nowMs())} | เครื่องต่างจากเซิร์ฟเวอร์ ${d === null ? "-" : (d > 0 ? "+" : "") + d + " วิ"} | ${SYNC}`;
+      }
+      function emergencyOf(D) {
+        const e = D && D.emergency;
+        if (!e || !e.text) return null;
+        if (e.until) {
+          const t = Date.parse(e.until + ":00Z");
+          if (!isNaN(t) && nowMs() + 7 * 3600e3 > t) return null;
+        }
+        return e;
+      }
+      setInterval(syncTime, 600000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncTime();
+      });
+      const L = {
+        th: {
+          title: "รถไฟ บางซื่อ ⇄ เชียงราก",
+          out: "บางซื่อ → เชียงราก",
+          back: "เชียงราก → บางซื่อ",
+          air: "รถแอร์ BNEX",
+          hol: "วันนี้วันหยุด",
+          disp: "จอชานชาลา ›",
+          dep: "ออก",
+          arr: "ถึง",
+          s1: "เตรียมขึ้นขบวน",
+          s2: "กำลังเดินทาง",
+          s3: "ถึงจุดหมาย",
+          ttable: "ตารางเวลารถ",
+          legend:
+            "<em>จ–ศ</em> = วิ่งเฉพาะวันทำงาน <em>ส–อา</em> = เสาร์–อาทิตย์และวันหยุด ไม่มีป้ายคือวิ่งทุกวัน",
+          h1: "ขบวน",
+          h2: "ออก → ถึง",
+          h3: "สถานะ",
+          tfare: "ค่าโดยสารและสถานี",
+          fare2: "สายสีแดง กรุงเทพอภิวัฒน์ – รังสิต อัตราปกติ 42 บาท",
+          fare3:
+            "รถธรรมดาและชานเมืองจอดที่ <b>สถานีชุมทางบางซื่อ</b> (สถานีเดิมระดับพื้นดิน) ไม่ใช่ชานชาลาในกรุงเทพอภิวัฒน์",
+          map1: "แผนที่บางซื่อ",
+          map2: "แผนที่เชียงราก",
+          foot: "เวลาตามตาราง ไม่ใช่ตำแหน่งรถจริง สอบถามการรถไฟฯ โทร 1690",
+          demo: "ดูตัวอย่างการเดินทาง (เร่งเวลา)",
+          tgo: "ดูวิธีเดินทาง",
+          tclose: "ปิด",
+          planT: "ต้องไปถึงกี่โมง",
+          d0: "วันนี้",
+          d1: "พรุ่งนี้",
+          planBy: "ต้องถึงก่อน",
+        },
+        en: {
+          title: "Train: Bang Sue ⇄ Chiang Rak",
+          out: "Bang Sue → Chiang Rak",
+          back: "Chiang Rak → Bang Sue",
+          air: "Air-con BNEX",
+          hol: "Today is a holiday",
+          disp: "Platform screen ›",
+          dep: "Dep.",
+          arr: "Arr.",
+          s1: "Boarding",
+          s2: "Travelling",
+          s3: "Arrived",
+          ttable: "Timetable",
+          legend:
+            "<em>Mon–Fri</em> weekdays only <em>Sat–Sun</em> weekends & holidays; no tag = daily",
+          h1: "Train",
+          h2: "Dep. → Arr.",
+          h3: "Status",
+          tfare: "Fares & stations",
+          fare2: "Red Line Krung Thep Aphiwat – Rangsit: up to 42 baht",
+          fare3:
+            "Ordinary and commuter trains stop at <b>Bang Sue Junction</b> (the old ground-level station), not the platforms in Krung Thep Aphiwat.",
+          map1: "Map: Bang Sue",
+          map2: "Map: Chiang Rak",
+          foot: "Times follow the timetable, not live train positions. SRT hotline 1690.",
+          demo: "Preview a journey (sped up)",
+          tgo: "Show route",
+          tclose: "Close",
+          planT: "Arrive by…",
+          d0: "Today",
+          d1: "Tomorrow",
+          planBy: "Arrive before",
+        },
+      };
+      const HL_MIN = 30,
+        DAY = 86400;
+      const UNC = {
+        days: ["วันวิ่งยังไม่ยืนยัน", "Running days not confirmed"],
+        time: ["เวลายังไม่ยืนยัน", "Time not confirmed"],
+        conflict: ["เวลามีข้อมูลขัดกัน", "Sources disagree on the time"],
+        estimate: ["เวลาเป็นค่าประมาณ", "Time is an estimate"],
+      };
+      const STALE_DAYS = 30; // เตือนว่าตารางอาจล้าสมัยเมื่อตรวจล่าสุดเกินกี่วัน (แก้ตัวเลข 30 ตรงนี้)
+      const THM = [
+        "ม.ค.",
+        "ก.พ.",
+        "มี.ค.",
+        "เม.ย.",
+        "พ.ค.",
+        "มิ.ย.",
+        "ก.ค.",
+        "ส.ค.",
+        "ก.ย.",
+        "ต.ค.",
+        "พ.ย.",
+        "ธ.ค.",
+      ];
+      function checkedDate(D) {
+        if (D.checkedOn && /^\d{4}-\d{2}-\d{2}$/.test(D.checkedOn))
+          return Date.parse(D.checkedOn + "T00:00:00Z");
+        const m = String(D.checked || "").match(/(\d{1,2})\s*(\S+?)\s*(\d{4})/);
+        if (!m) return null;
+        const mo = THM.indexOf(m[2]);
+        if (mo < 0) return null;
+        let y = +m[3];
+        if (y > 2400) y -= 543;
+        return Date.UTC(y, mo, +m[1]);
+      }
+      function ageDays(D) {
+        const c = checkedDate(D);
+        return c === null
+          ? null
+          : Math.floor((nowMs() + 7 * 3600e3 - c) / 864e5);
+      }
+      const uncOf = (no) => DATA.unconfirmed && DATA.unconfirmed[no],
+        okOf = (no) => (DATA.confirmed || []).includes(no);
+      const delayFor = (D, date) => {
+        const d = D.delay || {};
+        return d.date !== undefined
+          ? d.date === date
+            ? d.trains || {}
+            : {}
+          : d[date] || {};
+      };
+      let DATA,
+        way = "out",
+        picked = null,
+        sim = null,
+        focus = null,
+        next = null,
+        remind = null,
+        airOn = false,
+        holOn = false,
+        lang = "th",
+        showPast = false,
+        tableHtml = "",
+        cal = null;
+      try {
+        if (localStorage.getItem("way") === "back") way = "back";
+        airOn = localStorage.getItem("air") === "1";
+        lang = localStorage.getItem("lang") === "en" ? "en" : "th";
+      } catch (e) {}
+      const T = (a, b) => (lang === "en" ? b : a);
+      const secs = (t) => {
+        const [h, m] = t.split(":");
+        return h * 3600 + m * 60;
+      };
+      const hms = (s) =>
+        [s / 3600, (s / 60) % 60, s % 60]
+          .map((v) => String(Math.floor(v)).padStart(2, "0"))
+          .join(":");
+      const hm = (s) => hms(s).slice(0, 5);
+      const dur = (s) => {
+        const m = Math.ceil(s / 60);
+        return (
+          (m >= 60 ? Math.floor(m / 60) + T(" ชม. ", " h ") : "") +
+          (m % 60) +
+          T(" นาที", " min")
+        );
+      };
+      const set = (id, v) => {
+          const e = $(id);
+          if (e.textContent !== v) e.textContent = v;
+        },
+        seth = (id, v) => {
+          const e = $(id);
+          if (e.innerHTML !== v) e.innerHTML = v;
+        };
+      let toastKind = null,
+        toastKey = "",
+        closed = new Set();
+      function toast(kind, title, body) {
+        toastKind = kind;
+        set("tTitle", title);
+        set("tBody", body);
+        $("tGo").hidden = kind !== "red";
+        $("toast").hidden = false;
+      }
+      function hideToast() {
+        toastKind = null;
+        $("toast").hidden = true;
+      }
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document
+          .querySelectorAll("[data-t]")
+          .forEach((e) => (e.innerHTML = L[lang][e.dataset.t]));
+        $("lang").textContent = lang === "en" ? "ไทย" : "EN";
+        tableHtml = "";
+      }
+      function tick() {
+        const th = new Date(nowMs() + 7 * 3600e3),
+          real =
+            th.getUTCHours() * 3600 +
+            th.getUTCMinutes() * 60 +
+            th.getUTCSeconds(),
+          today = th.toISOString().slice(0, 10);
+        const weekend = (d) => d % 6 === 0,
+          rest = weekend(th.getUTCDay()) || holOn;
+        const runs = (t, r) => t.days === "all" || (t.days === "wd") !== r;
+        const air = () =>
+          (DATA.bnex?.[way] || []).map(([no, dep, arr, days, note]) => ({
+            no,
+            dep,
+            arr,
+            days,
+            note,
+            air: true,
+          }));
+        const pool = DATA[way]
+          .map(([no, dep, arr, wd, note, hl]) => ({
+            no,
+            dep,
+            arr,
+            days: wd ? "wd" : "all",
+            note,
+            hl,
+          }))
+          .concat(airOn ? air() : [])
+          .sort((a, b) => a.dep.localeCompare(b.dep));
+        const dl = delayFor(DATA, today);
+        const build = (now, demo) =>
+          pool.map((t) => {
+            const v = demo ? 0 : dl[t.no],
+              cancel = v === "cancel",
+              late = cancel ? 0 : +v || 0,
+              d = secs(t.dep) + late * 60,
+              a = secs(t.arr) + late * 60;
+            let code = "done",
+              p = 1,
+              left = 0,
+              el = 0;
+            if (!demo && !runs(t, rest)) {
+              code = "off";
+              p = 0;
+            } else if (cancel && now < a) {
+              code = "cancel";
+              p = 0;
+              left = Math.max(0, d - now);
+            } else if (now < d) {
+              code = now < d - 900 ? "wait" : "board";
+              p = 0;
+              left = d - now;
+            } else if (now < a) {
+              code = "move";
+              p = (now - d) / (a - d);
+              left = a - now;
+              el = now - d;
+            }
+            return { ...t, code, p, left, el, late, depS: hm(d), arrS: hm(a) };
+          });
+        const live = build(real, false);
+        next =
+          live.find((t) => t.code === "wait" || t.code === "board") || null;
+        const list = sim === null ? live : build(sim, true);
+        const nx = list.find((t) => t.code === "wait" || t.code === "board"),
+          moving = list.find((t) => t.code === "move");
+        const justLeft = list.find((t) => t.code === "move" && t.el < 600);
+        focus =
+          list.find((t) => t.no === picked) ||
+          (nx?.code === "board" && nx) ||
+          justLeft ||
+          nx ||
+          moving ||
+          list[list.length - 1];
+        const tmr = new Date(th.getTime() + DAY * 1000)
+            .toISOString()
+            .slice(0, 10),
+          dt = delayFor(DATA, tmr);
+        const tm =
+          !picked && sim === null && !nx && !moving
+            ? pool
+                .filter((t) =>
+                  runs(
+                    t,
+                    weekend((th.getUTCDay() + 1) % 7) ||
+                      (DATA.holidays || []).includes(tmr),
+                  ),
+                )
+                .map((t) => {
+                  const v = dt[t.no],
+                    late = v === "cancel" ? 0 : +v || 0;
+                  return {
+                    ...t,
+                    cancel: v === "cancel",
+                    late,
+                    depS: hm(secs(t.dep) + late * 60),
+                    arrS: hm(secs(t.arr) + late * 60),
+                  };
+                })
+                .find((t) => !t.cancel)
+            : null;
+        const f = focus,
+          home = (tm || f).air
+            ? T("กรุงเทพอภิวัฒน์", "Krung Thep Aphiwat")
+            : T("บางซื่อ", "Bang Sue"),
+          cr = T("เชียงราก", "Chiang Rak");
+        const dest = way === "out" ? cr : home,
+          mins = Math.max(1, Math.floor(f.el / 60));
+        let ph,
+          en,
+          thai,
+          label,
+          big = hms(f.left);
+        if (tm) {
+          ph = "sched";
+          en = "TOMORROW";
+          thai =
+            T(
+              "หมดรอบวันนี้ รอบแรกพรุ่งนี้",
+              "No more trains today. First train tomorrow",
+            ) +
+            (tm.late
+              ? T(` (ล่าช้า ${tm.late} นาที)`, ` (delayed ${tm.late} min)`)
+              : "");
+          label = T("ออกใน", "Departs in");
+          big = hms(DAY - real + secs(tm.depS));
+        } else if (f.code === "off") {
+          ph = "sched";
+          en = "NO SERVICE";
+          thai = T("ไม่วิ่งวันนี้", "Not running today");
+          label = "";
+          big = "--:--:--";
+        } else if (f.code === "cancel") {
+          ph = "cancel";
+          en = "CANCELLED";
+          thai = T("ยกเลิกขบวนนี้", "This train is cancelled");
+          label = "";
+          big = "--:--:--";
+        } else if (f.code === "done") {
+          ph = "arr";
+          en = "ARRIVED";
+          thai = T("ถึงจุดหมายแล้ว", "Arrived");
+          label = T("ถึง" + dest + "เมื่อ", "Arrived at " + dest + " at");
+          big = f.arrS;
+        } else if (f.code === "move") {
+          ph = "go";
+          en = "DEPARTED";
+          thai =
+            f.el < 600
+              ? T(`ออกไปแล้ว ${mins} นาทีที่แล้ว`, `Left ${mins} min ago`)
+              : T("ออกแล้ว กำลังเดินทาง", "On its way");
+          label = T("ถึง" + dest + "ใน", "Arrives at " + dest + " in");
+        } else {
+          label = T("รถออกใน", "Departs in");
+          if (f.left <= 180) {
+            ph = "final";
+            en = "FINAL CALL";
+            thai = T("รีบขึ้นรถ ใกล้ออกแล้ว", "Board now, leaving soon");
+          } else if (f.late) {
+            ph = "late";
+            en = "DELAYED";
+            thai = T(`ล่าช้า ${f.late} นาที`, `Delayed ${f.late} min`);
+          } else if (f.left <= 900) {
+            ph = "board";
+            en = "BOARDING";
+            thai = T("เตรียมขึ้นขบวน", "Please prepare to board");
+          } else if (f.left <= 1800) {
+            ph = "open";
+            en = "GET READY";
+            thai = T("ไปที่ชานชาลาได้", "Head to the platform");
+          } else {
+            ph = "sched";
+            en = "ON SCHEDULE";
+            thai = T("ยังไม่ถึงเวลา", "Not yet time");
+          }
+        }
+        const show = tm || f;
+        {
+          const e = emergencyOf(DATA);
+          $("emgBox").hidden = !e;
+          if (e)
+            set(
+              "emgBox",
+              "⚠ " + (lang === "en" && e.textEn ? e.textEn : e.text),
+            );
+        }
+        dbg();
+        set("clock", T("เวลา ", "Time ") + hms(real));
+        seth(
+          "where",
+          `<em class="${show.air ? "air" : ""}">${show.air ? T("รถแอร์ 30 บาท", "Air-con 30 baht") : T("รถพัดลม 6 บาท", "Fan 6 baht")}</em> ${way === "out" ? T("ขึ้นที่ ", "Board at ") + (show.air ? T("สถานีกลางกรุงเทพอภิวัฒน์", "Krung Thep Aphiwat") : T("สถานีชุมทางบางซื่อ", "Bang Sue Junction")) : T("ขึ้นที่สถานีเชียงราก", "Board at Chiang Rak")}`,
+        );
+        $("board").className = "board s-" + ph;
+        set("en", en);
+        set("thai", thai);
+        set(
+          "nextTitle",
+          (sim !== null ? T("[ตัวอย่าง ", "[Demo ") + hms(sim) + "] " : "") +
+            T("ขบวน ", "Train ") +
+            `${show.no} | ${way === "out" ? home + " → " + cr : cr + " → " + home}`,
+        );
+        set("tDep", show.depS);
+        set("tArr", show.arrS);
+        set("bigLabel", label);
+        set("big", big);
+        {
+          const uc = uncOf(show.no),
+            u = UNC[uc] || UNC.time;
+          set(
+            "uncLine",
+            uc
+              ? "⚠ " +
+                  T(
+                    `ขบวน ${show.no}: ${u[0]} โปรดตรวจสอบกับ รฟท. โทร 1690`,
+                    `Train ${show.no}: ${u[1]}. Please check with SRT, tel. 1690.`,
+                  )
+              : "",
+          );
+        }
+        set(
+          "nextSub",
+          T(
+            "สถานะคำนวณจากตาราง รถอาจล่าช้า โปรดฟังประกาศที่สถานี",
+            "Status is calculated from the timetable; trains may be late. Listen for station announcements.",
+          ) +
+            (picked
+              ? T(
+                  " | กดขบวนเดิมในรายการอีกครั้งเพื่อดูขบวนถัดไป",
+                  " | Tap the same train again to see the next one",
+                )
+              : ""),
+        );
+        {
+          const route =
+            way === "out"
+              ? T("บางซื่อ → เชียงราก", "Bang Sue → Chiang Rak")
+              : T("เชียงราก → บางซื่อ", "Chiang Rak → Bang Sue");
+          const text =
+            T(
+              `รถไฟ ${route}\nขบวน ${show.no} ออก ${show.depS} ถึง ${show.arrS} (ตามตาราง${show.late ? ` ล่าช้า ${show.late} นาที` : ""})`,
+              `Train ${route}\nNo. ${show.no} dep. ${show.depS} arr. ${show.arrS} (timetable${show.late ? `, delayed ${show.late} min` : ""})`,
+            ) +
+            "\n" +
+            location.origin +
+            location.pathname;
+          const href =
+            "https://line.me/R/share?text=" + encodeURIComponent(text);
+          if ($("share").href !== href) $("share").href = href;
+          set("share", T("แชร์ในไลน์", "Share on LINE"));
+          const ru = (DATA.report && DATA.report.url) || "",
+            okUrl = /^(https:|mailto:)/.test(ru);
+          $("reportLink").hidden = !okUrl;
+          if (okUrl) {
+            const u = ru.replace("{train}", encodeURIComponent(show.no));
+            if ($("reportLink").href !== u) $("reportLink").href = u;
+            set("reportLink", T("แจ้งข้อมูลผิด", "Report wrong info"));
+          }
+        }
+        renderPlan();
+        if (show.no !== heroNo) {
+          heroNo = show.no;
+          const i = document.querySelector(".board .info");
+          if (i) {
+            i.classList.remove("swap");
+            void i.offsetWidth;
+            i.classList.add("swap");
+          }
+        }
+        $("ways").classList.toggle("back", way === "back");
+        seth(
+          "stops",
+          [
+            "บางซื่อ|Bang Sue",
+            "ดอนเมือง|Don Mueang",
+            "รังสิต|Rangsit",
+            "เชียงราก|Chiang Rak",
+          ]
+            .map((s) => `<span>${T(...s.split("|"))}</span>`)
+            .join(""),
+        );
+        const c = f.code,
+          fl =
+            tm || c === "off" || c === "cancel"
+              ? [0, 0, 0]
+              : c === "done"
+                ? [1, 1, 1]
+                : c === "move"
+                  ? [1, f.p, 0]
+                  : [Math.max(0, 1 - f.left / 1800), 0, 0];
+        document
+          .querySelectorAll(".board li")
+          .forEach((li, i) => li.style.setProperty("--f", fl[i]));
+        // red line card + toast
+        const far =
+          real >= 5 * 3600 && real < 23.5 * 3600 && (!next || next.left > 3600);
+        $("alt").hidden = !far;
+        const head = next
+          ? T(
+              `รออีก ${dur(next.left)}`,
+              `${dur(next.left)} until the next train`,
+            )
+          : T("หมดรอบรถไฟวันนี้แล้ว", "No more trains today");
+        const steps =
+          way === "out"
+            ? [
+                T(
+                  "ขึ้นสายสีแดงที่สถานีกลางกรุงเทพอภิวัฒน์",
+                  "Take the Red Line at Krung Thep Aphiwat",
+                ),
+                T("ลงสุดสายที่สถานีรังสิต", "Ride to Rangsit (end of line)"),
+                T(
+                  "ต่อแท็กซี่หรือรถรับจ้างไปเชียงราก",
+                  "Take a taxi or local ride to Chiang Rak",
+                ),
+              ]
+            : [
+                T(
+                  "ต่อแท็กซี่หรือรถรับจ้างจากเชียงรากไปสถานีรังสิต",
+                  "Take a taxi from Chiang Rak to Rangsit station",
+                ),
+                T("ขึ้นสายสีแดงที่รังสิต", "Take the Red Line at Rangsit"),
+                T(
+                  "ลงที่สถานีกลางกรุงเทพอภิวัฒน์",
+                  "Get off at Krung Thep Aphiwat",
+                ),
+              ];
+        const a =
+          !airOn &&
+          air().find(
+            (t) =>
+              runs(t, rest) &&
+              secs(t.dep) > real &&
+              (!next || secs(t.dep) < secs(next.dep)),
+          );
+        const tip = a
+          ? T(
+              `มีรถแอร์ BNEX ${a.dep} จาก${way === "out" ? "กรุงเทพอภิวัฒน์" : "เชียงราก"} (30 บาท)`,
+              `Air-con BNEX at ${a.dep} from ${way === "out" ? "Krung Thep Aphiwat" : "Chiang Rak"} (30 baht)`,
+            )
+          : "";
+        seth(
+          "alt",
+          `${tip ? `<p><b>${tip}</b> ${T("กด “รถแอร์ BNEX” เพื่อดู", "Tap “Air-con BNEX” to include it")}</p>` : ""}<h2>${head} ${T("ลองสายสีแดง", "try the Red Line")}</h2><ol>${steps.map((x) => `<li>${x}</li>`).join("")}</ol><p>${T("สายสีแดง 12–42 บาท (ไม่รวมค่าต่อรถ) ให้บริการประมาณ 05:00–24:00 น. เช็กรอบสุดท้ายและเหตุขัดข้องก่อนเดินทาง", "Red Line 12–42 baht (plus onward transport), about 05:00–24:00. Check last trains and disruptions first.")}</p>`,
+        );
+        toastKey = way + (next ? next.no : "none");
+        if (toastKind !== "remind") {
+          if (far && sim === null && !closed.has(toastKey))
+            toast(
+              "red",
+              head,
+              tip ||
+                T(
+                  "สายสีแดงไปต่อที่รังสิตอาจถึงเร็วกว่ารอรถไฟ",
+                  "The Red Line via Rangsit may be faster than waiting",
+                ),
+            );
+          else hideToast();
+        }
+        // reminder + calendar
+        const r = $("remind");
+        r.hidden = !next || next.code !== "wait";
+        set(
+          "remind",
+          remind
+            ? T(
+                `ยกเลิกการเตือนขบวน ${remind.no}`,
+                `Cancel reminder for ${remind.no}`,
+              )
+            : T("เตือนก่อนรถออก 15 นาที", "Remind me 15 min before"),
+        );
+        if (remind && real >= remind.at) {
+          const m = T(
+            `ขบวน ${remind.no} ใกล้ออกแล้ว`,
+            `Train ${remind.no} is leaving soon`,
+          );
+          remind = null;
+          toast("remind", m, T("เตรียมตัวขึ้นขบวนได้เลย", "Time to get ready"));
+          try {
+            new Notification(m);
+          } catch (e) {}
+        }
+        cal =
+          (f.code === "wait" || f.code === "board") && sim === null
+            ? { t: f, off: 0 }
+            : tm
+              ? { t: show, off: 1 }
+              : null;
+        $("ics").hidden = !cal;
+        set("ics", T("เพิ่มลงปฏิทิน", "Add to calendar"));
+        $("app").className =
+          (f.code === "board" ? "boarding" : f.code) + " " + way;
+        $("train").style.setProperty("--p", way === "out" ? f.p : 1 - f.p);
+        // table (rebuilt only when it changes)
+        const sorted = [...list].sort((a, b) => a.depS.localeCompare(b.depS)),
+          isPast = (t) =>
+            ["move", "done", "off"].includes(t.code) && t.no !== f.no,
+          hidden = showPast ? 0 : sorted.filter(isPast).length;
+        const stat = (t) =>
+          t.code === "cancel"
+            ? T("ยกเลิก", "Cancelled")
+            : t.code === "wait" || t.code === "board"
+              ? (t.late
+                  ? T(`ล่าช้า ${t.late} น. · `, `Late ${t.late} min · `)
+                  : "") +
+                T("อีก ", "in ") +
+                dur(t.left)
+              : t.code === "move"
+                ? T("กำลังเดินทาง", "Travelling")
+                : t.code === "done"
+                  ? T("ถึงแล้ว", "Arrived")
+                  : T("ไม่วิ่งวันนี้", "Not today");
+        const vis = sorted.filter((t) => showPast || !isPast(t)),
+          nowAt =
+            sim === null
+              ? vis.findIndex((t) =>
+                  ["wait", "board", "cancel"].includes(t.code),
+                )
+              : -1,
+          nowLine = `<div class="now"><span>${T("ตอนนี้", "Now")} ${hm(real)}</span></div>`;
+        const html =
+          (sorted.some(isPast)
+            ? `<button class="past" data-past>${showPast ? T("ซ่อนขบวนที่ออกไปแล้ว ▴", "Hide departed ▴") : T(`ขบวนที่ออกไปแล้ว/ไม่วิ่งวันนี้ ${hidden} ขบวน ▾`, `${hidden} departed / not running ▾`)}</button>`
+            : "") +
+          vis
+            .map((t, i) => {
+              const extra = t.air
+                ? way === "out"
+                  ? T("ขึ้นที่กรุงเทพอภิวัฒน์", "Board at Krung Thep Aphiwat")
+                  : T("ปลายทางกรุงเทพอภิวัฒน์", "To Krung Thep Aphiwat")
+                : (way === "out"
+                    ? T("ออกหัวลำโพง ", "Hua Lamphong dep. ")
+                    : T("ถึงหัวลำโพง ", "Hua Lamphong arr. ")) +
+                  (t.hl ||
+                    T("ประมาณ ", "about ") +
+                      hm(
+                        secs(way === "out" ? t.dep : t.arr) +
+                          (way === "out" ? -HL_MIN : HL_MIN) * 60,
+                      ));
+              const tag =
+                (t.days === "wd"
+                  ? ` <em>${T("จ–ศ", "Mon–Fri")}</em>`
+                  : t.days === "we"
+                    ? ` <em>${T("ส–อา", "Sat–Sun")}</em>`
+                    : "") +
+                (t.air ? ` <em class="air">${T("แอร์", "Air")}</em>` : "") +
+                (uncOf(t.no)
+                  ? ` <em class="unc">${T(UNC[uncOf(t.no)] ? (uncOf(t.no) === "estimate" ? "ประมาณ" : "ยังไม่ยืนยัน") : "ยังไม่ยืนยัน", uncOf(t.no) === "estimate" ? "Estimated" : "Unconfirmed")}</em>`
+                  : okOf(t.no)
+                    ? ` <em class="ok">✓ ${T("ยืนยันแล้ว", "Confirmed")}</em>`
+                    : "");
+              const warnTxt = [
+                t.note,
+                uncOf(t.no)
+                  ? T(
+                      (UNC[uncOf(t.no)] || UNC.time)[0],
+                      (UNC[uncOf(t.no)] || UNC.time)[1],
+                    )
+                  : "",
+              ]
+                .filter(Boolean)
+                .join(" · ");
+              return (
+                (i === nowAt ? nowLine : "") +
+                `<button class="row ${t.code === "board" ? "boarding" : t.code}${t.air ? " isair" : ""}${sim === null && t.no === next?.no ? " next" : ""}" style="--i:${i}" data-no="${t.no}" aria-pressed="${t.no === f.no}"><span class="when"><b>${t.depS}</b><small>${T("ถึง", "arr.")} ${t.arrS}</small></span><span class="rail"></span><span class="who"><b>${T("ขบวน", "No.")} ${t.no}</b>${tag}<small class="extra">${extra}</small>${warnTxt ? `<small class="warn">${warnTxt}</small>` : ""}</span><span class="pill">${stat(t)}</span></button>`
+              );
+            })
+            .join("");
+        if (html !== tableHtml) {
+          const ae =
+            document.activeElement &&
+            document.activeElement.dataset &&
+            document.activeElement.dataset.no;
+          $("table").innerHTML = tableHtml = html;
+          if (ae) {
+            const b = $("table").querySelector(`[data-no="${ae}"]`);
+            if (b) b.focus();
+          }
+        }
+        $("toDisplay").href =
+          "display.html?station=" + (way === "out" ? "bangsue" : "chiangrak");
+        document
+          .querySelectorAll("[data-w]")
+          .forEach((b) => b.setAttribute("aria-pressed", b.dataset.w === way));
+        $("air").setAttribute("aria-pressed", airOn);
+        $("holiday").setAttribute("aria-pressed", holOn);
+        {
+          const age = ageDays(DATA),
+            old = age !== null && age > STALE_DAYS;
+          $("stale").hidden = !old;
+          if (old)
+            set(
+              "stale",
+              T(
+                `⚠ ตารางตรวจล่าสุดเมื่อ ${DATA.checked} (${age} วันที่แล้ว) อาจล้าสมัย โปรดตรวจสอบกับ รฟท. โทร 1690`,
+                `⚠ Timetable last checked ${DATA.checked} (${age} days ago) and may be out of date. Please check with SRT, tel. 1690.`,
+              ),
+            );
+        }
+        set(
+          "checked",
+          T(
+            `รวบรวมจากเว็บเมื่อ ${DATA.checked} ยังไม่ได้ยืนยันกับสถานี`,
+            `Compiled from web sources on ${DATA.checked}; not confirmed with stations`,
+          ) +
+            (navigator.onLine === false
+              ? T(
+                  " · ออฟไลน์: ใช้ข้อมูลที่เก็บไว้",
+                  " · Offline: using saved data",
+                )
+              : ""),
+        );
+        set(
+          "fare",
+          T("ค่าโดยสารถึงเชียงราก: ", "Fare to Chiang Rak: ") +
+            (DATA.fare
+              ? T("รถพัดลม ", "Fan train ") +
+                DATA.fare +
+                T(" บาท | รถแอร์ BNEX ", " baht | Air-con BNEX ") +
+                DATA.bnexFare +
+                T(" บาท", " baht")
+              : T(
+                  "ยังไม่มีราคาที่ยืนยันได้ สอบถามที่ช่องขายตั๋ว",
+                  "No confirmed fare yet; ask at the ticket counter",
+                )),
+        );
+        if (sim !== null) {
+          sim += 60;
+          if (sim > secs(f.arrS) + 180) sim = null;
+        }
+      }
+      function renderPlan() {
+        const want = $("arriveBy").value;
+        if (!want) {
+          seth(
+            "planOut",
+            `<small>${T("เลือกเวลาที่ต้องไปถึง แล้วระบบจะแนะนำขบวนที่ทันและขบวนสำรอง", "Choose when you need to be there to see a train that makes it, plus a backup.")}</small>`,
+          );
+          return;
+        }
+        const off = +$("planDay").value,
+          th = new Date(nowMs() + 7 * 3600e3),
+          day = new Date(th.getTime() + off * DAY * 1000),
+          date = day.toISOString().slice(0, 10),
+          real =
+            th.getUTCHours() * 3600 +
+            th.getUTCMinutes() * 60 +
+            th.getUTCSeconds();
+        const rest =
+            day.getUTCDay() % 6 === 0 ||
+            (DATA.holidays || []).includes(date) ||
+            (off === 0 && holOn),
+          dl = delayFor(DATA, date);
+        const rows = DATA[way]
+          .map(([no, dep, arr, wd]) => ({
+            no,
+            dep,
+            arr,
+            days: wd ? "wd" : "all",
+          }))
+          .concat(
+            airOn
+              ? (DATA.bnex?.[way] || []).map(([no, dep, arr, days]) => ({
+                  no,
+                  dep,
+                  arr,
+                  days,
+                  air: true,
+                }))
+              : [],
+          );
+        const ok = rows
+          .filter((t) => t.days === "all" || (t.days === "wd") !== rest)
+          .map((t) => {
+            const v = dl[t.no],
+              late = v === "cancel" ? 0 : +v || 0;
+            return {
+              ...t,
+              cancel: v === "cancel",
+              late,
+              d: secs(t.dep) + late * 60,
+              a: secs(t.arr) + late * 60,
+            };
+          })
+          .filter(
+            (t) => !t.cancel && (off > 0 || t.d > real) && t.a <= secs(want),
+          )
+          .sort((x, y) => y.a - x.a);
+        const card = (t, i) => {
+          const spare = Math.round((secs(want) - t.a) / 60),
+            from =
+              way === "out"
+                ? t.air
+                  ? T("สถานีกลางกรุงเทพอภิวัฒน์", "Krung Thep Aphiwat")
+                  : T("ชุมทางบางซื่อ", "Bang Sue Junction")
+                : T("สถานีเชียงราก", "Chiang Rak");
+          return `<div class="pick${i ? " alt2" : ""}"><b>${i ? T("สำรอง: ขบวนก่อนหน้า", "Backup: the earlier train") : T("แนะนำ", "Best")} · ${T("ขบวน", "Train")} ${t.no}</b> ${hm(t.d)} → ${hm(t.a)}<small>${T(`ถึงก่อนเวลา ${spare} นาที`, `Arrives ${spare} min early`)} · ${T("ขึ้นที่ ", "board at ")}${from}${t.air ? " · " + T("รถแอร์", "air-con") : ""}${t.late ? " · " + T(`ล่าช้า ${t.late} นาที`, `delayed ${t.late} min`) : ""}${uncOf(t.no) ? " · ⚠ " + T("ข้อมูลยังไม่ยืนยัน", "unconfirmed") : ""}${!i && spare < 10 ? " · " + T("เผื่อเวลาน้อย ควรดูขบวนสำรอง", "tight, consider the backup") : ""}</small></div>`;
+        };
+        seth(
+          "planOut",
+          ok.length
+            ? ok.slice(0, 2).map(card).join("")
+            : `<div class="pick alt2">${T("ไม่มีขบวนที่ไปถึงทันเวลานี้", "No train arrives in time")}<small>${off ? T("ลองเลือกเวลาที่ช้ากว่านี้", "Try a later time") : T("ลองเลือกพรุ่งนี้ เลือกเวลาที่ช้ากว่านี้ หรือใช้สายสีแดง", "Try tomorrow, a later time, or the Red Line")}</small></div>`,
+        );
+      }
+      let heroNo = "",
+        staggerT = 0;
+      function stagger() {
+        const t = $("table");
+        t.classList.remove("enter");
+        void t.offsetWidth;
+        t.classList.add("enter");
+        clearTimeout(staggerT);
+        staggerT = setTimeout(() => t.classList.remove("enter"), 900);
+      }
+      function ics() {
+        const th = new Date(nowMs() + 7 * 3600e3),
+          t = cal.t,
+          z = (m) => new Date(m).toISOString().replace(/[-:]|\.\d{3}/g, ""),
+          base =
+            Date.UTC(
+              th.getUTCFullYear(),
+              th.getUTCMonth(),
+              th.getUTCDate() + cal.off,
+            ) -
+            7 * 3600e3;
+        const s = z(base + secs(t.depS) * 1000),
+          e = z(base + secs(t.arrS) * 1000),
+          route = way === "out" ? "บางซื่อ → เชียงราก" : "เชียงราก → บางซื่อ",
+          al = (m) =>
+            `BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:ขบวน ${t.no} ใกล้ออก\r\nTRIGGER:-PT${m}M\r\nEND:VALARM\r\n`;
+        const body = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//train//TH\r\nBEGIN:VEVENT\r\nUID:${t.no}-${s}@train\r\nDTSTAMP:${z(Date.now())}\r\nDTSTART:${s}\r\nDTEND:${e}\r\nSUMMARY:ขบวน ${t.no} ออก ${t.depS} (${route})\r\nDESCRIPTION:เวลาตามตาราง ตรวจสอบกับการรถไฟฯ โทร 1690\r\n${al(30)}${al(15)}END:VEVENT\r\nEND:VCALENDAR\r\n`;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([body], { type: "text/calendar" }),
+        );
+        a.download = `train-${t.no}.ics`;
+        a.click();
+      }
+      function init(j) {
+        DATA = j;
+        if (
+          (j.holidays || []).includes(
+            new Date(nowMs() + 7 * 3600e3).toISOString().slice(0, 10),
+          )
+        )
+          holOn = true;
+        if (
+          j.notice &&
+          new Date(nowMs() + 7 * 3600e3).toISOString().slice(0, 10) <=
+            j.notice.until
+        ) {
+          $("notice").textContent = j.notice.text;
+          $("notice").hidden = false;
+        }
+      }
+      applyLang();
+      const load = () =>
+        fetch("trains.json", { cache: "no-store" }).then((r) => {
+          if (!r.ok) throw 0;
+          return r.json();
+        });
+      syncTime()
+        .then(load)
+        .then((j) => {
+          init(j);
+          document.querySelectorAll("[data-w]").forEach(
+            (b) =>
+              (b.onclick = () => {
+                way = b.dataset.w;
+                picked = sim = null;
+                tableHtml = "";
+                try {
+                  localStorage.setItem("way", way);
+                } catch (e) {}
+                tick();
+                stagger();
+              }),
+          );
+          $("air").onclick = () => {
+            airOn = !airOn;
+            picked = sim = null;
+            try {
+              localStorage.setItem("air", airOn ? "1" : "0");
+            } catch (e) {}
+            tick();
+            stagger();
+          };
+          $("holiday").onclick = () => {
+            holOn = !holOn;
+            tick();
+          };
+          $("lang").onclick = () => {
+            lang = lang === "en" ? "th" : "en";
+            try {
+              localStorage.setItem("lang", lang);
+            } catch (e) {}
+            applyLang();
+            tick();
+            stagger();
+          };
+          $("table").onclick = (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            if ("past" in b.dataset) {
+              showPast = !showPast;
+              tick();
+            } else {
+              picked = picked === b.dataset.no ? null : b.dataset.no;
+              sim = null;
+              tick();
+              $("board").scrollIntoView({ behavior: "smooth" });
+            }
+          };
+          $("demo").onclick = () => {
+            picked = focus.no;
+            sim = secs(focus.depS) - 1200;
+            tick();
+            $("board").scrollIntoView({ behavior: "smooth" });
+          };
+          $("remind").onclick = () => {
+            if (remind) remind = null;
+            else {
+              remind = { no: next.no, at: secs(next.depS) - 900 };
+              try {
+                Notification.requestPermission();
+              } catch (e) {}
+            }
+            tick();
+          };
+          $("ics").onclick = ics;
+          $("arriveBy").oninput = renderPlan;
+          $("planDay").onchange = renderPlan;
+          $("tClose").onclick = () => {
+            if (toastKind === "red") closed.add(toastKey);
+            hideToast();
+          };
+          $("tGo").onclick = () => {
+            closed.add(toastKey);
+            hideToast();
+            $("alt").scrollIntoView({ behavior: "smooth" });
+          };
+          tick();
+          stagger();
+          setInterval(tick, 1000);
+          setInterval(
+            () =>
+              load()
+                .then((x) => {
+                  DATA = x;
+                })
+                .catch(() => {}),
+            60000,
+          );
+        })
+        .catch(() => {
+          $("nextTitle").textContent =
+            "โหลด trains.json ไม่สำเร็จ ต้องเปิดผ่านเว็บเซิร์ฟเวอร์ และวางไฟล์ไว้โฟลเดอร์เดียวกัน";
+        });
+      try {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      } catch (e) {}
+    </script>
+  </body>
+</html>

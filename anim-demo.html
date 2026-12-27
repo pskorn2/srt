@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>ลองอนิเมชันเว็บรถไฟ</title>
+    <meta
+      name="claude:search"
+      content="หน้าทดลองอนิเมชัน CSS สำหรับป้ายเวลารถไฟ เปรียบเทียบแบบเดิมกับแบบใหม่เคียงกัน เช่น ข้อความจางข้ามกัน เปลี่ยนหน้า แสงเรือง และสปริง"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        box-sizing: border-box;
+        --bg: #f3f7f9;
+        --ink: #17324d;
+        --card: #fff;
+        --line: #d5e0e8;
+        --spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @supports (animation-timing-function: linear(0, 1)) {
+        :root {
+          --spring: linear(
+            0,
+            0.08,
+            0.27 8%,
+            0.58 17%,
+            0.82 26%,
+            0.96 35%,
+            1.03 45%,
+            1.04 52%,
+            1.02 65%,
+            1 80%,
+            1
+          );
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0d1722;
+          --ink: #e6eef5;
+          --card: #172534;
+          --line: #2d4256;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0d1722;
+        --ink: #e6eef5;
+        --card: #172534;
+        --line: #2d4256;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font-family: "IBM Plex Sans Thai", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        padding: 16px 12px;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 720px;
+        margin: auto;
+        display: grid;
+        gap: 14px;
+      }
+      h1 {
+        font-size: 1.3rem;
+      }
+      h2 {
+        font-size: 1rem;
+      }
+      p {
+        font-size: 0.85rem;
+        opacity: 0.8;
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .two > div > small {
+        display: block;
+        font-size: 0.75rem;
+        opacity: 0.7;
+        margin-bottom: 4px;
+      }
+      .box {
+        background: #000;
+        color: #fff;
+        border-radius: 8px;
+        height: 92px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-weight: 700;
+        overflow: hidden;
+        position: relative;
+      }
+      .stack {
+        display: grid;
+      }
+      .stack > span {
+        grid-area: 1/1;
+        align-self: center;
+      }
+      .new .stack > span {
+        transition: opacity 0.3s ease;
+      }
+      .stack > span + span {
+        opacity: 0;
+      }
+      .stack.on > span:first-child {
+        opacity: 0;
+      }
+      .stack.on > span + span {
+        opacity: 1;
+      }
+      .big {
+        font-size: 1.4rem;
+        color: #ffb000;
+      }
+      .strip {
+        position: absolute;
+        inset: auto 0 0;
+        height: 34px;
+        font-size: 0.75rem;
+      }
+      .strip > span {
+        display: grid;
+        place-items: center;
+        height: 34px;
+        background: #b5121b;
+      }
+      .strip > span + span {
+        background: #0b3d38;
+        color: #7fe3d6;
+      }
+      .pg {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      .old .pg {
+        opacity: 0;
+      }
+      .old .pg.show {
+        opacity: 1;
+        animation: in 0.5s ease-out;
+      }
+      .new .pg {
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+      }
+      .new .pg.show {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 0.3s ease-out 0.2s,
+          transform 0.3s ease-out 0.2s;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+        }
+      }
+      .brd {
+        width: 86%;
+        padding: 10px;
+        border-radius: 8px;
+        background: #3d2f00;
+        color: #ffc21c;
+      }
+      .old .brd {
+        box-shadow: inset 0 0 0 3px #ffc21c;
+        animation: glow 1.4s ease-in-out infinite alternate;
+      }
+      .new .brd {
+        box-shadow: inset 0 0 0 3px #ffc21c;
+      }
+      .new .brd.go {
+        animation: glow 0.7s ease-in-out 6 alternate;
+      }
+      @keyframes glow {
+        to {
+          box-shadow:
+            inset 0 0 0 3px #ffc21c,
+            0 0 22px #ffc21c;
+        }
+      }
+      .fc {
+        width: 86%;
+        padding: 10px;
+        border-radius: 8px;
+        position: relative;
+        isolation: isolate;
+      }
+      .old .fc {
+        animation: flash 1.4s ease-in-out infinite;
+      }
+      @keyframes flash {
+        0%,
+        100% {
+          background: #2b0606;
+        }
+        50% {
+          background: #c4161f;
+        }
+      }
+      .new .fc {
+        background: #2b0606;
+      }
+      .new .fc::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 8px;
+        background: #c4161f;
+        z-index: -1;
+        animation: op 1.4s ease-in-out infinite;
+      }
+      @keyframes op {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      .rows {
+        width: 90%;
+        display: grid;
+        gap: 4px;
+        font-size: 0.8rem;
+      }
+      .rows i {
+        font-style: normal;
+        background: #1d1d1d;
+        border-radius: 4px;
+        padding: 1px 8px;
+        text-align: left;
+      }
+      .rows.run i {
+        animation: row 0.35s ease-out both;
+        animation-delay: calc(var(--i) * 70ms);
+      }
+      .old .rows.run i {
+        animation: in 0.5s ease-out;
+      }
+      @keyframes row {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+      button {
+        font: inherit;
+        font-size: 0.85rem;
+        border: 0;
+        border-radius: 8px;
+        background: #ffc857;
+        color: #17324d;
+        padding: 8px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .new button {
+        transition: transform 0.5s var(--spring);
+      }
+      .new button:active {
+        transform: scale(0.93);
+        transition-duration: 0.08s;
+      }
+      .toast {
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        bottom: 6px;
+        background: #fff;
+        color: #17324d;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        padding: 4px;
+        transform: translateY(150%);
+      }
+      .old .toast.show {
+        transform: none;
+        transition: transform 0.35s ease-out;
+      }
+      .new .toast.show {
+        transform: none;
+        transition: transform 0.7s var(--spring);
+      }
+      .box.tall {
+        height: 100px;
+        align-content: start;
+        padding-top: 14px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <h1>ลองอนิเมชันก่อนใส่จริง</h1>
+        <p>ซ้ายคือแบบในเว็บตอนนี้ (จำลอง) ขวาคือแบบที่เสนอ เล่นวนเอง</p>
+        <p id="rm"></p>
+      </div>
+      <div id="list"></div>
+    </main>
+    <script>
+      const D = [
+        [
+          "1. สลับภาษา",
+          "จางข้ามกันแทนการตัดฉับ แนะนำมาก",
+          () =>
+            '<div class="box"><div class="stack sw"><span class="big">หัวลำโพง</span><span class="big">Hua Lamphong</span></div></div>',
+        ],
+        [
+          "2. แถบล่างสลับ",
+          "สายสีแดง ↔ ขาเข้า แนะนำมาก",
+          () =>
+            '<div class="box"><div class="stack sw strip"><span>สายสีแดง ทุก 15 นาที</span><span>← ขาเข้า 301 17:56</span></div></div>',
+        ],
+        [
+          "3. เปลี่ยนหน้า",
+          "หน้าเก่าออกก่อน หน้าใหม่ลอยเข้า แนะนำ",
+          () =>
+            '<div class="box"><div class="pg show big">ขาออก 207</div><div class="pg big" style="color:#7fe3d6">ขาเข้า 301</div></div>',
+        ],
+        [
+          "4. Boarding",
+          "เรือง 3 ครั้งแล้วค้างกรอบ แนะนำ",
+          () => '<div class="box"><div class="brd go">เตรียมขึ้นรถ</div></div>',
+        ],
+        [
+          "5. Final call",
+          "หน้าตาเหมือนเดิม แต่วิธีใหม่กินแรงเครื่องน้อยกว่า",
+          () => '<div class="box"><div class="fc">รีบขึ้นรถ</div></div>',
+        ],
+        [
+          "6. รายการเปลี่ยน",
+          "แถวเข้าไล่กันทีละแถว (ใส่หรือไม่ก็ได้)",
+          () =>
+            '<div class="box"><div class="rows run"><i style="--i:0">207 · 14:44</i><i style="--i:1">301 · 17:08</i><i style="--i:2">341 · 17:24</i></div></div>',
+        ],
+        [
+          "7. ปุ่มและป๊อปอัป (หน้าหลัก)",
+          "สปริงนุ่มๆ ลองกดปุ่มดู",
+          () =>
+            '<div class="box tall"><button>แชร์ในไลน์</button><div class="toast">ลองสายสีแดง?</div></div>',
+        ],
+      ];
+      document.getElementById("list").style.cssText = "display:grid;gap:14px";
+      document.getElementById("list").innerHTML = D.map(
+        ([t, d, h]) =>
+          `<section><h2>${t}</h2><p>${d}</p><div class="two"><div class="old"><small>ตอนนี้</small>${h()}</div><div class="new"><small>แบบใหม่</small>${h()}</div></div></section>`,
+      ).join("");
+      const all = (s) => document.querySelectorAll(s);
+      const replay = (el, c) => {
+        el.classList.remove(c);
+        void el.offsetWidth;
+        el.classList.add(c);
+      };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.getElementById("rm").textContent =
+          "เครื่องนี้ตั้ง “ลดการเคลื่อนไหว” ไว้ อนิเมชันจึงถูกปิด";
+      let n = 0;
+      setInterval(() => {
+        n++;
+        all(".sw").forEach((e) => e.classList.toggle("on"));
+        all(".pg").forEach((e) => e.classList.toggle("show"));
+        all(".toast").forEach((e) => e.classList.toggle("show"));
+        if (n % 2 === 0) all(".rows").forEach((e) => replay(e, "run"));
+        if (n % 3 === 0) all(".new .brd").forEach((e) => replay(e, "go"));
+      }, 2200);
+    </script>
+  </body>
+</html>

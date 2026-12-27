@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>แอดมิน | สถานะรถ บางซื่อ ⇄ เชียงราก</title>
+    <meta name="theme-color" content="#0c1826" />
+    <style>
+      @font-face {
+        font-family: "IBM Plex Sans Thai";
+        src: url(plex-400.woff2) format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans Thai";
+        src: url(plex-600.woff2) format("woff2");
+        font-weight: 600;
+        font-display: swap;
+      }
+      .box textarea,
+      .box input[type="datetime-local"] {
+        font: inherit;
+        color: inherit;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        width: 100%;
+      }
+      #emD summary {
+        font-weight: 600;
+        color: var(--red);
+      }
+      .box .bar {
+        margin-top: 10px;
+      }
+      :root {
+        --ink: #17324d;
+        --bg: #f3f7f9;
+        --card: #fff;
+        --line: #d5e0e8;
+        --red: #c8462f;
+        --amber: #ffc857;
+        --late: #ff8c32;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e6eef5;
+          --bg: #0d1722;
+          --card: #172534;
+          --line: #2d4256;
+          --red: #ef7a62;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font-family: "IBM Plex Sans Thai", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        padding: 20px 14px 90px;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 680px;
+        margin: auto;
+        display: grid;
+        gap: 14px;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      h2 {
+        font-size: 1rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      small {
+        opacity: 0.75;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #clock {
+        font-size: 1.3rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      summary {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 12px;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--amber);
+      }
+      .days {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .days button {
+        line-height: 1.3;
+        padding: 8px 4px;
+      }
+      .days button[aria-pressed="true"] {
+        border: 2px solid var(--ink);
+        font-weight: 600;
+      }
+      .days small {
+        display: block;
+      }
+      .days i {
+        font-style: normal;
+        background: var(--late);
+        color: #000;
+        border-radius: 99px;
+        font-size: 0.75rem;
+        padding: 0 7px;
+        margin-left: 4px;
+      }
+      .board {
+        background: #0c1826;
+        color: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        --c: #4cc57a;
+        --on: #0c1826;
+      }
+      .board.has {
+        --c: #ff8c32;
+      }
+      .flag {
+        background: var(--c);
+        color: var(--on);
+        padding: 10px 14px;
+        text-align: center;
+      }
+      .flag b {
+        display: block;
+        font:
+          600 clamp(1.6rem, 8vw, 2.6rem)/1.2 ui-monospace,
+          monospace;
+        letter-spacing: 0.04em;
+      }
+      .sum {
+        padding: 10px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        min-height: 3rem;
+      }
+      .sum span {
+        border-radius: 8px;
+        padding: 2px 10px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .sum .l {
+        background: var(--late);
+        color: #000;
+      }
+      .sum .c {
+        background: #d9382b;
+      }
+      .chip {
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 5px;
+        padding: 1px 8px;
+        background: #ff8a1f;
+        color: #000;
+      }
+      .chip.air {
+        background: #2f7df6;
+        color: #fff;
+      }
+      .r {
+        display: grid;
+        grid-template-columns: 4.2rem 1fr;
+        grid-template-areas: "no info" "ctl ctl";
+        gap: 6px 12px;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-top: 8px;
+        border-left: 6px solid var(--line);
+      }
+      .r.late {
+        border-left-color: var(--late);
+      }
+      .r.cx {
+        border-left-color: #d9382b;
+        background: color-mix(in srgb, #d9382b 12%, var(--card));
+      }
+      .r.off {
+        opacity: 0.5;
+      }
+      .no {
+        grid-area: no;
+        font-size: 1.5rem;
+        font-weight: 600;
+        text-align: center;
+        background: #fff;
+        color: #000;
+        border: 2px solid #0c1826;
+        border-radius: 8px;
+        line-height: 1.5;
+      }
+      .info {
+        grid-area: info;
+        font-weight: 600;
+      }
+      .info small {
+        font-weight: 400;
+      }
+      .ctl {
+        grid-area: ctl;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .ctl input {
+        font: inherit;
+        color: inherit;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px;
+        width: 4.8rem;
+        text-align: center;
+      }
+      .ctl button[aria-pressed="true"] {
+        background: #d9382b;
+        color: #fff;
+        border-color: #d9382b;
+      }
+      .ctl [data-x] {
+        margin-left: auto;
+      }
+      .box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 16px;
+      }
+      .box label {
+        display: grid;
+        gap: 2px;
+        font-size: 0.9rem;
+        margin-top: 8px;
+      }
+      .box input[type="text"],
+      .box input[type="password"] {
+        font: inherit;
+        color: inherit;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        width: 100%;
+      }
+      .actions {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+        z-index: 5;
+      }
+      .actions .main {
+        background: var(--ink);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      #msg {
+        min-height: 1.5rem;
+      }
+      #report ul,
+      #chkOut ul {
+        margin: 6px 0 0 18px;
+        font-size: 0.85rem;
+      }
+      .rep-ok {
+        color: #2e8b57;
+        font-weight: 600;
+      }
+      .rep-err {
+        color: var(--red);
+        font-weight: 600;
+      }
+      .rep-warn {
+        color: #b8860b;
+        font-weight: 600;
+      }
+      #msg.err {
+        color: var(--red);
+      }
+      #msg.ok {
+        color: #2e8b57;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>แผงควบคุมสถานะรถ</h1>
+          <small>แจ้งล่าช้า / ยกเลิกขบวน บางซื่อ ⇄ เชียงราก</small>
+        </div>
+        <div>
+          <div id="clock"></div>
+          <button id="load">โหลดตารางใหม่</button>
+        </div>
+      </header>
+      <nav class="days" id="days" aria-label="เลือกวัน"></nav>
+      <section class="board" id="board">
+        <div class="flag">
+          <b id="en">ALL ON TIME</b
+          ><span id="thai">ยังไม่มีการแจ้งเปลี่ยนแปลง</span>
+        </div>
+        <div class="sum" id="sum"></div>
+      </section>
+      <section class="box">
+        <details id="emD">
+          <summary>⚠ ข้อความฉุกเฉินเต็มจอ</summary>
+          <label
+            >ข้อความ (ไทย)<textarea
+              id="emTh"
+              rows="2"
+              placeholder="เช่น ปิดชานชาลาชั่วคราว โปรดฟังเจ้าหน้าที่"
+            ></textarea>
+          </label>
+          <label
+            >English (ไม่บังคับ)<input type="text" id="emEn" autocomplete="off"
+          /></label>
+          <label
+            >ให้หายเองเมื่อ (ไม่บังคับ เวลาไทย)<input
+              type="datetime-local"
+              id="emUntil"
+          /></label>
+          <small
+            >ทับทุกหน้าของจอชานชาลาและขึ้นแถบแดงบนหน้าหลัก
+            กว่าจะขึ้นจอใช้เวลาราว 2–11 นาที
+            จึง<b>ไม่ใช้แทนการประกาศเสียง</b>ในเหตุที่ต้องแจ้งทันที</small
+          >
+          <div class="bar">
+            <button id="emCopy">คัดลอกบรรทัด emergency</button
+            ><button id="emClear">ลบข้อความ</button>
+          </div>
+        </details>
+      </section>
+      <section class="box" id="report" hidden></section>
+      <section class="box">
+        <details>
+          <summary>ตรวจไฟล์ trains.json ก่อนวางบน GitHub</summary>
+          <label
+            >วางข้อความทั้งไฟล์ที่นี่<textarea
+              id="chk"
+              rows="8"
+              spellcheck="false"
+              style="
+                font: inherit;
+                font-size: 0.8rem;
+                color: inherit;
+                background: var(--bg);
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                padding: 8px;
+                width: 100%;
+              "
+            ></textarea>
+          </label>
+          <div class="bar">
+            <button class="main" id="chkBtn">ตรวจไฟล์</button>
+          </div>
+          <div id="chkOut"></div>
+        </details>
+      </section>
+      <div id="rows"></div>
+      <section class="box">
+        <details>
+          <summary>บันทึกขึ้น GitHub โดยตรง (ต้องใช้ token)</summary>
+          <label
+            >รีโพ (ชื่อผู้ใช้/ชื่อรีโพ)<input
+              type="text"
+              id="repo"
+              autocomplete="off"
+          /></label>
+          <label>Branch<input type="text" id="branch" value="main" /></label>
+          <label
+            >Token (fine-grained, Contents: Read and write เฉพาะรีโพนี้)<input
+              type="password"
+              id="token"
+              autocomplete="off"
+          /></label>
+          <label style="display: flex; gap: 6px"
+            ><input type="checkbox" id="remember" /> จำ token ในเครื่องนี้
+            (อย่าเปิดบนเครื่องที่ใช้ร่วมกัน)</label
+          >
+          <small
+            >ไม่ใช้ token ก็ได้ กด "คัดลอกบรรทัด delay" ด้านล่างแล้วไปวางใน
+            trains.json เอง</small
+          >
+        </details>
+      </section>
+      <p id="msg" role="status"></p>
+    </main>
+    <div class="actions">
+      <button class="main" id="copy">คัดลอกบรรทัด delay</button
+      ><button id="save">บันทึกขึ้น GitHub</button
+      ><button id="clear">ล้างวันนี้</button>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      //<pure>
+      const DAYMS = 864e5,
+        thNow = () => new Date(Date.now() + 7 * 3600e3),
+        dateOf = (i) =>
+          new Date(thNow().getTime() + i * DAYMS).toISOString().slice(0, 10);
+      function b64(text) {
+        const b = new TextEncoder().encode(text);
+        let s = "";
+        b.forEach((c) => (s += String.fromCharCode(c)));
+        return btoa(s);
+      }
+      function unb64(c) {
+        return new TextDecoder().decode(
+          Uint8Array.from(atob(c.replace(/\s/g, "")), (ch) => ch.charCodeAt(0)),
+        );
+      }
+      function normDelay(d, from) {
+        d = d || {};
+        const o =
+            d.date !== undefined ? { [d.date]: d.trains || {} } : { ...d },
+          r = {};
+        for (const k of Object.keys(o).sort())
+          if (k >= from && Object.keys(o[k] || {}).length) r[k] = o[k];
+        return r;
+      }
+      function replaceDelay(raw, obj) {
+        const line = '"delay": ' + JSON.stringify(obj);
+        let out;
+        if (/^\s*"delay"\s*:.*$/m.test(raw))
+          out = raw.replace(
+            /^(\s*)"delay"\s*:.*$/m,
+            (m, sp) => sp + line + ",",
+          );
+        else
+          out = raw.replace(
+            /^(\s*)"out"/m,
+            (m, sp) => sp + line + ",\n" + sp + '"out"',
+          );
+        const j = JSON.parse(out);
+        if (JSON.stringify(j.delay) !== JSON.stringify(obj))
+          throw new Error("รูปแบบ delay ในไฟล์ไม่ตรงที่คาดไว้ ให้แก้ด้วยมือ");
+        return out;
+      }
+
+      const CODES = ["days", "time", "conflict", "estimate"],
+        TIME = /^([01]\d|2[0-3]):[0-5]\d$/,
+        ISO = /^\d{4}-\d{2}-\d{2}$/;
+      const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3),
+        validDate = (s) =>
+          ISO.test(s) &&
+          !isNaN(Date.parse(s + "T00:00:00Z")) &&
+          new Date(s + "T00:00:00Z").toISOString().slice(0, 10) === s;
+      function parseError(text, e) {
+        const m = String(e.message);
+        let line = null,
+          col = null,
+          a = m.match(/line (\d+) column (\d+)/);
+        if (a) {
+          line = +a[1];
+          col = +a[2];
+        } else {
+          a = m.match(/position (\d+)/);
+          if (a) {
+            const b = text.slice(0, +a[1]).split("\n");
+            line = b.length;
+            col = b[b.length - 1].length + 1;
+          }
+        }
+        const lines = text.split("\n");
+        return {
+          line,
+          col,
+          msg: m,
+          ctx: line
+            ? [line > 1 ? lines[line - 2] : "", lines[line - 1] || ""]
+            : [],
+        };
+      }
+      function validate(text, today) {
+        const E = [],
+          W = [],
+          res = () => ({ errors: E, warnings: W, data: D, ok: !E.length });
+        let D = null;
+        try {
+          D = JSON.parse(text);
+        } catch (e) {
+          const p = parseError(text, e);
+          E.push(
+            `รูปแบบ JSON ผิด${p.line ? ` ที่บรรทัด ${p.line} คอลัมน์ ${p.col}` : ""}: มักเกิดจากจุลภาค (,) เกิน/ขาด หรือเครื่องหมายคำพูดไม่ครบ ให้ตรวจบรรทัดนี้และบรรทัดก่อนหน้า${
+              p.ctx.length
+                ? ` | ${p.ctx
+                    .filter(Boolean)
+                    .map((x) => x.trim().slice(0, 80))
+                    .join(" ⏎ ")}`
+                : ""
+            }`,
+          );
+          return res();
+        }
+        if (!D || typeof D !== "object" || Array.isArray(D)) {
+          E.push("ไฟล์ต้องเป็นออบเจ็กต์ { ... }");
+          return res();
+        }
+        const seen = {},
+          all = [];
+        today =
+          today || new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+        const rows = (key, list, bn) => {
+          if (!Array.isArray(list)) {
+            E.push(`"${key}" ต้องเป็นรายการ [ ... ]`);
+            return;
+          }
+          list.forEach((r, i) => {
+            const at = `${key} แถวที่ ${i + 1}`;
+            if (!Array.isArray(r) || r.length < (bn ? 4 : 4)) {
+              E.push(
+                `${at}: ต้องเป็น [ขบวน, ออก, ถึง, ${bn ? "วันวิ่ง" : "เฉพาะวันทำงาน"}, ...]`,
+              );
+              return;
+            }
+            const no = String(r[0]);
+            if (!/^\d{2,4}$/.test(no))
+              E.push(
+                `${at}: เลขขบวน "${r[0]}" ควรเป็นตัวเลข 2–4 หลัก (ใส่ในเครื่องหมายคำพูด)`,
+              );
+            if (seen[no]) E.push(`${at}: เลขขบวน ${no} ซ้ำกับ ${seen[no]}`);
+            else seen[no] = at;
+            all.push(no);
+            const ok1 = TIME.test(r[1]),
+              ok2 = TIME.test(r[2]);
+            if (!ok1)
+              E.push(
+                `${at} (ขบวน ${no}): เวลาออก "${r[1]}" ต้องเป็น HH:MM เช่น 04:35`,
+              );
+            if (!ok2)
+              E.push(`${at} (ขบวน ${no}): เวลาถึง "${r[2]}" ต้องเป็น HH:MM`);
+            if (ok1 && ok2) {
+              const d = mins(r[2]) - mins(r[1]);
+              if (d <= 0)
+                E.push(
+                  `ขบวน ${no}: เวลาถึง (${r[2]}) ไม่หลังเวลาออก (${r[1]})`,
+                );
+              else if (d < 10 || d > 180)
+                W.push(
+                  `ขบวน ${no}: ใช้เวลาเดินทาง ${d} นาที ดูผิดปกติ ตรวจอีกครั้ง`,
+                );
+            }
+            if (bn) {
+              if (!["all", "wd", "we"].includes(r[3]))
+                E.push(
+                  `ขบวน ${no}: วันวิ่ง "${r[3]}" ต้องเป็น "all", "wd" หรือ "we"`,
+                );
+            } else {
+              if (typeof r[3] !== "boolean")
+                E.push(
+                  `ขบวน ${no}: ช่องที่ 4 ต้องเป็น true หรือ false (ไม่ใส่เครื่องหมายคำพูด)`,
+                );
+              if (r[5] != null) {
+                if (!TIME.test(r[5]))
+                  E.push(
+                    `ขบวน ${no}: เวลาหัวลำโพง "${r[5]}" ต้องเป็น HH:MM หรือ null`,
+                  );
+                else if (ok1 && ok2) {
+                  const g =
+                    key === "out"
+                      ? mins(r[1]) - mins(r[5])
+                      : mins(r[5]) - mins(r[2]);
+                  if (g < 5 || g > 90)
+                    W.push(
+                      `ขบวน ${no}: เวลาหัวลำโพงห่างจากบางซื่อ ${g} นาที ดูผิดปกติ`,
+                    );
+                }
+              }
+            }
+          });
+        };
+        rows("out", D.out);
+        rows("back", D.back);
+        if (D.bnex) {
+          rows("bnex.out", D.bnex.out, 1);
+          rows("bnex.back", D.bnex.back, 1);
+        }
+        if (D.dest && D.out && Array.isArray(D.out))
+          D.out.forEach((r) => {
+            if (Array.isArray(r) && !D.dest[r[0]])
+              W.push(
+                `ขบวน ${r[0]}: ยังไม่มีปลายทางใน "dest" (จอจะขึ้น "เชียงราก" แทน)`,
+              );
+          });
+        if (!Array.isArray(D.holidays || []))
+          E.push('"holidays" ต้องเป็นรายการ');
+        else {
+          (D.holidays || []).forEach((h) => {
+            if (!validDate(h))
+              E.push(
+                `วันหยุด "${h}" ต้องเป็นปี ค.ศ. รูปแบบ ปปปป-ดด-วว เช่น 2027-04-13`,
+              );
+          });
+          const y = +today.slice(0, 4),
+            mo = +today.slice(5, 7);
+          if (
+            mo >= 11 &&
+            !(D.holidays || []).some((h) => String(h).startsWith(String(y + 1)))
+          )
+            W.push(`ยังไม่มีวันหยุดของปี ${y + 1} ใน "holidays"`);
+          if (!(D.holidays || []).some((h) => String(h) >= today))
+            W.push(
+              '"holidays" ไม่มีวันหยุดที่ยังไม่ถึงเลย ควรเพิ่มวันหยุดข้างหน้า',
+            );
+        }
+        const d0 = D.delay || {},
+          dd = d0.date !== undefined ? { [d0.date]: d0.trains || {} } : d0;
+        for (const k of Object.keys(dd)) {
+          if (!validDate(k)) E.push(`delay: วันที่ "${k}" ต้องเป็น ปปปป-ดด-วว`);
+          for (const [no, v] of Object.entries(dd[k] || {})) {
+            if (!all.includes(no))
+              E.push(`delay ${k}: ไม่พบขบวน ${no} ในตาราง`);
+            if (
+              !(v === "cancel" || (typeof v === "number" && v >= 0 && v <= 600))
+            )
+              E.push(
+                `delay ${k} ขบวน ${no}: ค่า "${v}" ต้องเป็นจำนวนนาที (0–600) หรือ "cancel"`,
+              );
+          }
+        }
+        if (D.notice) {
+          if (!validDate(D.notice.until))
+            E.push("notice.until ต้องเป็น ปปปป-ดด-วว (ค.ศ.)");
+          if (!D.notice.text) W.push("notice ไม่มี text");
+        }
+        if (D.fare != null && typeof D.fare !== "number")
+          E.push('"fare" ต้องเป็นตัวเลขหรือ null');
+        if (D.bnexFare != null && typeof D.bnexFare !== "number")
+          E.push('"bnexFare" ต้องเป็นตัวเลขหรือ null');
+        if (D.unconfirmed)
+          for (const [no, c] of Object.entries(D.unconfirmed)) {
+            if (!all.includes(no))
+              W.push(`unconfirmed: ไม่พบขบวน ${no} ในตาราง`);
+            if (!CODES.includes(c))
+              E.push(
+                `unconfirmed ขบวน ${no}: รหัส "${c}" ต้องเป็น ${CODES.join(" / ")}`,
+              );
+          }
+        if (D.confirmed) {
+          if (!Array.isArray(D.confirmed)) E.push('"confirmed" ต้องเป็นรายการ');
+          else
+            D.confirmed.forEach((no) => {
+              if (!all.includes(String(no)))
+                W.push(`confirmed: ไม่พบขบวน ${no} ในตาราง`);
+              if (D.unconfirmed && D.unconfirmed[no])
+                W.push(
+                  `ขบวน ${no} อยู่ทั้ง confirmed และ unconfirmed ให้เหลืออย่างเดียว`,
+                );
+            });
+        }
+        if (D.platforms) {
+          for (const [k, m] of Object.entries(D.platforms)) {
+            if (!["bangsue", "chiangrak", "hualamphong", "aphiwat"].includes(k))
+              E.push(`platforms: ไม่รู้จักสถานี "${k}"`);
+            for (const [no, v] of Object.entries(m || {})) {
+              if (!all.includes(no))
+                W.push(`platforms ${k}: ไม่พบขบวน ${no} ในตาราง`);
+              if (
+                !["string", "number"].includes(typeof v) ||
+                String(v).length > 4
+              )
+                E.push(
+                  `platforms ${k} ขบวน ${no}: เลขชานชาลาควรสั้นๆ เช่น "2"`,
+                );
+            }
+          }
+        }
+        if (D.report && D.report.url && !/^(https:|mailto:)/.test(D.report.url))
+          E.push("report.url ต้องขึ้นต้นด้วย https: หรือ mailto:");
+        if (D.emergency != null) {
+          const m = D.emergency;
+          if (typeof m !== "object" || typeof m.text !== "string" || !m.text)
+            E.push('emergency ต้องเป็น null หรือ {"text": "..."}');
+          else {
+            if (m.until && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(m.until))
+              E.push("emergency.until ต้องเป็น ปปปป-ดด-ววTชช:นน");
+            W.push(
+              "มีข้อความฉุกเฉินอยู่ในไฟล์ จอชานชาลาจะขึ้นเต็มจอ (ถ้ายังไม่ถึงเวลาหมดอายุ)",
+            );
+          }
+        }
+        if (!D.checked) W.push('ไม่มี "checked" (วันที่ตรวจตารางล่าสุด)');
+        if (D.checkedOn && !validDate(D.checkedOn))
+          E.push("checkedOn ต้องเป็น ปปปป-ดด-วว");
+        const ck =
+          D.checkedOn && validDate(D.checkedOn)
+            ? Date.parse(D.checkedOn + "T00:00:00Z")
+            : null;
+        if (ck !== null) {
+          const age = Math.floor(
+            (Date.parse(today + "T00:00:00Z") - ck) / 864e5,
+          );
+          if (age > 30)
+            W.push(
+              `ตรวจตารางล่าสุดเมื่อ ${age} วันที่แล้ว หน้าเว็บจะขึ้นเตือนว่าอาจล้าสมัย`,
+            );
+        }
+        return res();
+      }
+      function replaceKey(raw, key, val) {
+        const line = `"${key}": ${JSON.stringify(val)}`,
+          re = new RegExp(`^(\\s*)"${key}"\\s*:.*$`, "m");
+        let out;
+        if (re.test(raw))
+          out = raw.replace(
+            re,
+            (m, sp) => sp + line + (/,\s*$/.test(m) ? "," : ""),
+          );
+        else
+          out = raw.replace(
+            /^(\s*)"out"/m,
+            (m, sp) => sp + line + ",\n" + sp + '"out"',
+          );
+        if (JSON.stringify(JSON.parse(out)[key]) !== JSON.stringify(val))
+          throw new Error(`รูปแบบ ${key} ในไฟล์ไม่ตรงที่คาดไว้ ให้แก้ด้วยมือ`);
+        return out;
+      }
+      //</pure>
+      let raw,
+        data,
+        edits = {},
+        cur = 0;
+      let emgDirty = false;
+      function emergencyValue() {
+        const t = $("emTh").value.trim();
+        if (!t) return null;
+        const o = { text: t },
+          en = $("emEn").value.trim(),
+          u = $("emUntil").value;
+        if (en) o.textEn = en;
+        if (u) o.until = u;
+        return o;
+      }
+      function fillEmg() {
+        const e = data.emergency || {};
+        $("emTh").value = e.text || "";
+        $("emEn").value = e.textEn || "";
+        $("emUntil").value = e.until || "";
+        emgDirty = false;
+        if (e.text) $("emD").open = true;
+      }
+      function report(res, box) {
+        const e = res.errors,
+          w = res.warnings,
+          li = (a) =>
+            a.length
+              ? `<ul>${a.map((x) => `<li>${String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</li>`).join("")}</ul>`
+              : "";
+        box.hidden = false;
+        box.innerHTML =
+          (e.length
+            ? `<div class="rep-err">❌ พบข้อผิดพลาด ${e.length} ข้อ</div>${li(e)}`
+            : `<div class="rep-ok">✓ ไม่พบข้อผิดพลาด</div>`) +
+          (w.length
+            ? `<div class="rep-warn" style="margin-top:6px">⚠ คำเตือน ${w.length} ข้อ</div>${li(w)}`
+            : "");
+      }
+      const host = location.hostname.endsWith(".github.io")
+        ? location.hostname.split(".")[0] +
+          "/" +
+          (location.pathname.split("/")[1] || "")
+        : "";
+      try {
+        $("repo").value = localStorage.getItem("adm_repo") || host;
+        $("token").value =
+          localStorage.getItem("adm_tok") ||
+          sessionStorage.getItem("adm_tok") ||
+          "";
+        $("remember").checked = !!localStorage.getItem("adm_tok");
+      } catch (e) {
+        $("repo").value = host;
+      }
+      const say = (t, c) => {
+        $("msg").textContent = t;
+        $("msg").className = c || "";
+      };
+      const label = (i) => ["วันนี้", "พรุ่งนี้", "มะรืนนี้"][i],
+        short = (d) =>
+          new Date(d + "T00:00:00Z").toLocaleDateString("th-TH", {
+            timeZone: "UTC",
+            day: "numeric",
+            month: "short",
+          });
+      const isRest = (d) =>
+        [0, 6].includes(new Date(d + "T00:00:00Z").getUTCDay()) ||
+        (data.holidays || []).includes(d);
+      const runs = (days, d) => days === "all" || (days === "wd") !== isRest(d);
+      const groups = () =>
+        [
+          [
+            "ขาไป บางซื่อ → เชียงราก",
+            "พัดลม",
+            0,
+            data.out.map((r) => [r[0], r[1], r[2], r[3] ? "wd" : "all"]),
+          ],
+          [
+            "ขากลับ เชียงราก → บางซื่อ",
+            "พัดลม",
+            0,
+            data.back.map((r) => [r[0], r[1], r[2], r[3] ? "wd" : "all"]),
+          ],
+          [
+            "BNEX ขาไป",
+            "แอร์",
+            1,
+            (data.bnex?.out || []).map((r) => [r[0], r[1], r[2], r[3]]),
+          ],
+          [
+            "BNEX ขากลับ",
+            "แอร์",
+            1,
+            (data.bnex?.back || []).map((r) => [r[0], r[1], r[2], r[3]]),
+          ],
+        ].filter((g) => g[3].length);
+      const get = (no) => (edits[dateOf(cur)] || {})[no];
+      function setVal(no, v) {
+        const d = dateOf(cur);
+        edits[d] = edits[d] || {};
+        if (v === undefined || v === 0 || v === "" || v === null)
+          delete edits[d][no];
+        else edits[d][no] = v;
+      }
+      function collect() {
+        const o = {};
+        for (const k of Object.keys(edits).sort())
+          if (k >= dateOf(0) && Object.keys(edits[k]).length) o[k] = edits[k];
+        return o;
+      }
+      function render() {
+        const d = dateOf(cur),
+          n = (k) => Object.keys(edits[k] || {}).length;
+        $("days").innerHTML = [0, 1, 2]
+          .map(
+            (i) =>
+              `<button data-day="${i}" aria-pressed="${i === cur}">${label(i)}${n(dateOf(i)) ? `<i>${n(dateOf(i))}</i>` : ""}<small>${short(dateOf(i))}</small></button>`,
+          )
+          .join("");
+        $("rows").innerHTML = groups()
+          .map(
+            ([t, type, air, rows]) =>
+              `<h2>${t} <span class="chip${air ? " air" : ""}">${type}</span></h2>` +
+              rows
+                .map(([no, dep, arr, days]) => {
+                  const v = get(no),
+                    off = !runs(days, d),
+                    late = +v > 0;
+                  return `<div class="r${v === "cancel" ? " cx" : late ? " late" : ""}${off ? " off" : ""}" data-no="${no}"><div class="no">${no}</div><div class="info">${dep} → ${arr}${days === "wd" ? " <small>จ–ศ</small>" : days === "we" ? " <small>ส–อา/วันหยุด</small>" : ""}${off ? " <small>ไม่วิ่งวันนี้</small>" : ""}</div>
+  <div class="ctl"><button data-s="${no}:-5" ${off ? "disabled" : ""}>−5</button><input type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0" data-d="${no}" value="${late ? +v : ""}" ${off || v === "cancel" ? "disabled" : ""} aria-label="ล่าช้า ขบวน ${no} (นาที)"><span>นาที</span><button data-s="${no}:5" ${off ? "disabled" : ""}>+5</button><button data-s="${no}:15" ${off ? "disabled" : ""}>+15</button><button data-x="${no}" aria-pressed="${v === "cancel"}" ${off ? "disabled" : ""}>ยกเลิก</button></div></div>`;
+                })
+                .join(""),
+          )
+          .join("");
+        summary();
+      }
+      function summary() {
+        const all = collect(),
+          items = Object.keys(all).flatMap((k) =>
+            Object.keys(all[k]).map((no) => [k, no, all[k][no]]),
+          );
+        $("board").className = "board" + (items.length ? " has" : "");
+        $("en").textContent = items.length
+          ? "CHANGES " + items.length
+          : "ALL ON TIME";
+        $("thai").textContent = items.length
+          ? "รายการที่จะส่งขึ้นเว็บ"
+          : "ยังไม่มีการแจ้งเปลี่ยนแปลง";
+        $("sum").innerHTML = items
+          .map(
+            ([k, no, v]) =>
+              `<span class="${v === "cancel" ? "c" : "l"}">${k === dateOf(0) ? "" : short(k) + " "}${no} ${v === "cancel" ? "ยกเลิก" : "+" + v + " น."}</span>`,
+          )
+          .join("");
+      }
+      $("days").onclick = (e) => {
+        const b = e.target.closest("[data-day]");
+        if (b) {
+          cur = +b.dataset.day;
+          render();
+        }
+      };
+      $("rows").addEventListener("click", (e) => {
+        const s = e.target.dataset.s,
+          x = e.target.dataset.x;
+        if (s) {
+          const [no, n] = s.split(":"),
+            v = Math.max(0, (+get(no) || 0) + +n);
+          setVal(no, v);
+          render();
+        } else if (x) {
+          setVal(x, get(x) === "cancel" ? 0 : "cancel");
+          render();
+        }
+      });
+      $("rows").addEventListener("input", (e) => {
+        const no = e.target.dataset.d;
+        if (!no) return;
+        const v = Math.max(0, Math.round(+e.target.value || 0));
+        setVal(no, v);
+        const r = e.target.closest(".r");
+        r.classList.toggle("late", v > 0);
+        summary();
+        $("days")
+          .querySelectorAll("i")
+          .forEach(() => {});
+      });
+      $("clear").onclick = () => {
+        delete edits[dateOf(cur)];
+        render();
+      };
+      $("copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(
+            '"delay": ' + JSON.stringify(collect()) + ",",
+          );
+          say(
+            'คัดลอกแล้ว นำไปแทนบรรทัด "delay" ใน trains.json บน GitHub',
+            "ok",
+          );
+        } catch (e) {
+          say("คัดลอกไม่สำเร็จ", "err");
+        }
+      };
+      async function loadPublic() {
+        try {
+          const r = await fetch("trains.json", { cache: "no-store" });
+          if (!r.ok) throw 0;
+          raw = await r.text();
+        } catch (e) {
+          say(
+            "โหลด trains.json ไม่สำเร็จ ต้องเปิดผ่านเว็บ (ไม่ใช่ดับเบิลคลิกไฟล์) และวางไว้โฟลเดอร์เดียวกัน",
+            "err",
+          );
+          return;
+        }
+        const v = validate(raw);
+        report(v, $("report"));
+        if (!v.data) {
+          ["rows", "days", "board"].forEach((id) => ($(id).hidden = true));
+          document.querySelector(".actions").hidden = true;
+          say(
+            'ไฟล์ trains.json บนเว็บอ่านไม่ได้ ดูรายละเอียดด้านบน แก้แล้วกด "โหลดตารางใหม่"',
+            "err",
+          );
+          return;
+        }
+        ["rows", "days", "board"].forEach((id) => ($(id).hidden = false));
+        document.querySelector(".actions").hidden = false;
+        data = v.data;
+        edits = normDelay(data.delay, dateOf(0));
+        say("");
+        render();
+        fillEmg();
+      }
+      $("load").onclick = loadPublic;
+      loadPublic();
+      ["emTh", "emEn", "emUntil"].forEach((id) =>
+        $(id).addEventListener("input", () => {
+          emgDirty = true;
+        }),
+      );
+      $("emClear").onclick = () => {
+        $("emTh").value = $("emEn").value = $("emUntil").value = "";
+        emgDirty = true;
+        say(
+          'ลบแล้วในหน้านี้ กด "บันทึกขึ้น GitHub" หรือ "คัดลอกบรรทัด emergency" เพื่อเอาออกจากจอ',
+        );
+      };
+      $("emCopy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(
+            '"emergency": ' + JSON.stringify(emergencyValue()) + ",",
+          );
+          say(
+            'คัดลอกแล้ว นำไปแทนบรรทัด "emergency" ใน trains.json บน GitHub',
+            "ok",
+          );
+        } catch (e) {
+          say("คัดลอกไม่สำเร็จ", "err");
+        }
+      };
+      $("chkBtn").onclick = () => {
+        const t = $("chk").value;
+        if (!t.trim()) {
+          $("chkOut").textContent = "วางข้อความไฟล์ก่อน";
+          return;
+        }
+        report(validate(t), $("chkOut"));
+      };
+      setInterval(() => {
+        $("clock").textContent = thNow().toISOString().slice(11, 19);
+      }, 1000);
+      const api = (path, opt = {}) =>
+        fetch(
+          `https://api.github.com/repos/${$("repo").value.trim()}/contents/${path}` +
+            (opt.q || ""),
+          {
+            method: opt.method || "GET",
+            body: opt.body,
+            headers: {
+              Authorization: "Bearer " + $("token").value.trim(),
+              Accept: "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+            },
+          },
+        );
+      $("save").onclick = async () => {
+        const tok = $("token").value.trim(),
+          repo = $("repo").value.trim(),
+          br = $("branch").value.trim();
+        if (!tok || !repo.includes("/")) {
+          say(
+            'ใส่ชื่อรีโพและ token ก่อน (เปิดหัวข้อ "บันทึกขึ้น GitHub โดยตรง") หรือใช้ปุ่ม "คัดลอกบรรทัด delay" แทน',
+            "err",
+          );
+          return;
+        }
+        try {
+          localStorage.removeItem("adm_tok");
+          sessionStorage.removeItem("adm_tok");
+          localStorage.setItem("adm_repo", repo);
+          ($("remember").checked ? localStorage : sessionStorage).setItem(
+            "adm_tok",
+            tok,
+          );
+        } catch (e) {}
+        try {
+          say("กำลังบันทึก...");
+          const g = await api("trains.json", {
+            q: "?ref=" + encodeURIComponent(br),
+          });
+          if (g.status === 401) {
+            say("Token ไม่ถูกต้องหรือหมดอายุ", "err");
+            return;
+          }
+          if (!g.ok) {
+            say(
+              "อ่านไฟล์จาก GitHub ไม่ได้ ตรวจชื่อรีโพ branch และสิทธิ์ของ token รหัส " +
+                g.status,
+              "err",
+            );
+            return;
+          }
+          const gj = await g.json(),
+            base = replaceDelay(unb64(gj.content), collect()),
+            text = emgDirty
+              ? replaceKey(base, "emergency", emergencyValue())
+              : base;
+          const r = await api("trains.json", {
+            method: "PUT",
+            body: JSON.stringify({
+              message: "อัปเดตสถานะรถ " + dateOf(0),
+              content: b64(text),
+              sha: gj.sha,
+              branch: br,
+            }),
+          });
+          if (r.ok) {
+            raw = text;
+            data = JSON.parse(text);
+            say("บันทึกแล้ว เว็บหลักจะอัปเดตใน 1–10 นาที", "ok");
+          } else if (r.status === 409 || r.status === 422)
+            say("ไฟล์ถูกแก้ไปแล้วระหว่างนั้น ลองกดบันทึกอีกครั้ง", "err");
+          else
+            say(
+              "บันทึกไม่ได้: token ต้องมีสิทธิ์ Contents (Read and write) ในรีโพนี้ รหัส " +
+                r.status,
+              "err",
+            );
+        } catch (e) {
+          say(e.message, "err");
+        }
+      };
+    </script>
+  </body>
+</html>

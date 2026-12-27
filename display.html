@@ -1,0 +1,1758 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>จอชานชาลา</title>
+    <style>
+      @font-face {
+        font-family: "IBM Plex Sans Thai";
+        src: url(plex-400.woff2) format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans Thai";
+        src: url(plex-600.woff2) format("woff2");
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans Thai";
+        src: url(plex-700.woff2) format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+      #dbg {
+        position: fixed;
+        left: 6px;
+        bottom: 6px;
+        z-index: 60;
+        background: #000d;
+        color: #7cfc7c;
+        font: 12px/1.5 monospace;
+        padding: 5px 9px;
+        border-radius: 6px;
+        max-width: 96vw;
+      }
+      #emg {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: #b5121b;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4vh 5vw;
+        gap: 2.5vh;
+      }
+      #emgIcon {
+        font-size: min(12vw, 16vh);
+        line-height: 1;
+      }
+      #emgTh {
+        font-size: min(7vw, 11vh);
+        font-weight: 700;
+        line-height: 1.3;
+        white-space: pre-wrap;
+      }
+      #emgEn {
+        font-size: min(3.8vw, 6vh);
+        white-space: pre-wrap;
+      }
+      #emgFoot {
+        font-size: min(2.6vw, 4vh);
+        opacity: 0.85;
+      }
+      #emg.long #emgTh {
+        font-size: min(4.6vw, 7vh);
+      }
+      #emg.long #emgEn {
+        font-size: min(3vw, 4.6vh);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        font-size: min(1.25vw, 2.2vh);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        font-family: "IBM Plex Sans Thai", sans-serif;
+        background: #000;
+        color: #fff;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.3;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        background: #fff;
+        color: #111;
+        padding: 0.4rem 1.5rem;
+        border-bottom: 0.8rem solid #00a84d;
+        transition: border-color 0.5s;
+      }
+      header h1 {
+        font-size: 2.8rem;
+        flex: 1;
+      }
+      #pf {
+        font-size: 2.6rem;
+        font-weight: 700;
+        background: #111;
+        color: #fff;
+        padding: 0 0.9rem;
+        border-radius: 0.3rem;
+      }
+      #pf:empty {
+        display: none;
+      }
+      #clock {
+        font-size: 3.4rem;
+        font-weight: 700;
+      }
+      .pg {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .enter {
+        animation: pg-in 0.3s ease-out;
+      }
+      @keyframes pg-in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      @keyframes row-in {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+      .g {
+        display: grid;
+        grid-template-columns: 10rem 12rem 13rem 1fr 17rem;
+        grid-template-areas: "type no time dest st";
+        gap: 1rem;
+        align-items: center;
+        padding: 0 1.5rem;
+      }
+      .head {
+        background: #262626;
+        color: #bbb;
+        font-size: 1.2rem;
+        padding-block: 0.25rem;
+      }
+      #list,
+      #alist {
+        flex: 1;
+        display: grid;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        min-height: 0;
+      }
+      .row {
+        border-bottom: 0.2rem solid #333;
+      }
+      .row:nth-child(even) {
+        background: #0d0d0d;
+      }
+      .type {
+        grid-area: type;
+        font-size: 2.2rem;
+        font-weight: 700;
+        text-align: center;
+        border-radius: 0.4rem;
+        padding: 0.5rem 0;
+        background: #ff8a1f;
+        color: #000;
+      }
+      .air .type {
+        background: #2f7df6;
+        color: #fff;
+      }
+      .no {
+        grid-area: no;
+        font-size: 5rem;
+        font-weight: 700;
+        text-align: center;
+        background: #fff;
+        color: #000;
+        border-radius: 0.5rem;
+        line-height: 1.25;
+      }
+      .time {
+        grid-area: time;
+        font-size: 5rem;
+        font-weight: 700;
+      }
+      .dest {
+        grid-area: dest;
+        font-size: 3.6rem;
+        font-weight: 700;
+        color: #ffb000;
+        line-height: 1.15;
+      }
+      .dest small {
+        display: block;
+        font-size: 1.4rem;
+        color: #ddd;
+        font-weight: 400;
+      }
+      .dest small.other {
+        color: #000;
+        background: #ffe14d;
+        display: block;
+        width: fit-content;
+        margin-top: 0.3rem;
+        padding: 0 0.4rem;
+        font-weight: 700;
+      }
+      .st {
+        grid-area: st;
+        text-align: center;
+        font-size: 2.4rem;
+        font-weight: 700;
+      }
+      .st small {
+        display: block;
+        font-size: 1.6rem;
+        color: #fff;
+      }
+      .sched {
+        color: #3ddc84;
+      }
+      .open {
+        color: #3fd0c0;
+      }
+      .board {
+        color: #ffc21c;
+      }
+      .late {
+        color: #ff8c32;
+      }
+      .final,
+      .cancel {
+        color: #ff4d42;
+      }
+      .go {
+        color: #4d94ff;
+      }
+      .row.board,
+      .fp[data-s="board"] .band {
+        background: #3d2f00;
+        box-shadow: inset 0 0 0 0.3rem #ffc21c;
+        animation: glow 0.7s ease-in-out 6 alternate;
+      }
+      .fp[data-s="board"] .band {
+        background: #ffc21c;
+        color: #000;
+      }
+      .row.final,
+      .fp[data-s="final"] .band,
+      .fp[data-s="final"] .top {
+        position: relative;
+        isolation: isolate;
+        background: #2b0606;
+      }
+      .row.final::before,
+      .fp[data-s="final"] .band::before,
+      .fp[data-s="final"] .top::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #c4161f;
+        z-index: -1;
+        animation: op 1.4s ease-in-out infinite;
+      }
+      @keyframes op {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      .row.final .time,
+      .row.final .st,
+      .row.final .st small {
+        color: #fff;
+      }
+      .fp[data-s="final"] .band {
+        color: #fff;
+      }
+      .row.past {
+        opacity: 0.5;
+      }
+      .row.past .st {
+        color: #9ab;
+      }
+      @keyframes glow {
+        to {
+          box-shadow:
+            inset 0 0 0 0.3rem #ffc21c,
+            0 0 2rem #ffc21c;
+        }
+      }
+      .lab {
+        background: #262626;
+        color: #bbb;
+        font-size: 1.5rem;
+        padding: 0.3rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+      }
+      .lab b {
+        color: #fff;
+      }
+      .top {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: calc(0.4rem * var(--k, 1));
+        padding: 0.6rem 1.5rem;
+      }
+      .grp {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: calc(1.6rem * var(--k, 1));
+        white-space: nowrap;
+      }
+      .top .type {
+        font-size: calc(2.6rem * var(--k, 1));
+        padding: calc(0.8rem * var(--k, 1)) calc(1.4rem * var(--k, 1));
+      }
+      .fp .top {
+        flex: 1;
+      }
+      .fno,
+      .ftm {
+        font-size: calc(9rem * var(--k, 1));
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .fno {
+        background: #fff;
+        color: #000;
+        border-radius: 0.5rem;
+        padding: 0 calc(1.2rem * var(--k, 1));
+      }
+      .fdest {
+        font-size: calc(7rem * var(--k, 1));
+        font-weight: 700;
+        color: #ffb000;
+        padding: 0;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+      .fdest small {
+        display: block;
+        width: fit-content;
+        font-size: calc(2.2rem * var(--k, 1));
+        color: #000;
+        background: #ffe14d;
+        padding: 0 0.6rem;
+        margin-top: 0.3rem;
+        border-radius: 0.3rem;
+      }
+      .closed {
+        font-size: calc(8rem * var(--k, 1));
+        font-weight: 700;
+        line-height: 1.1;
+        color: #fff;
+      }
+      .closed small {
+        display: block;
+        font-size: calc(3rem * var(--k, 1));
+        font-weight: 400;
+        color: #b8c6da;
+        margin-top: 0.6rem;
+      }
+      .fp[data-s="closed"] .top {
+        flex: 1;
+      }
+      .band.closed {
+        background: #1a2635;
+        color: #b8c6da;
+        font-size: calc(2.8rem * var(--k, 1));
+      }
+      .band.closed small {
+        font-size: calc(2.2rem * var(--k, 1));
+      }
+      .band {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.7rem 1.5rem;
+        font-size: calc(4.8rem * var(--k, 1));
+        font-weight: 700;
+        background: #111;
+      }
+      .band small {
+        font-size: calc(3.2rem * var(--k, 1));
+        font-weight: 400;
+      }
+      .band.sched {
+        color: #3ddc84;
+      }
+      .band.open {
+        color: #3fd0c0;
+      }
+      .band.late {
+        color: #ff8c32;
+      }
+      .band.go {
+        color: #4d94ff;
+      }
+      .band.cancel {
+        color: #ff4d42;
+      }
+      .rtitle {
+        background: #b5121b;
+        font-size: 2.8rem;
+        font-weight: 700;
+        padding: 0.5rem 1.5rem;
+      }
+      .rtitle small {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 400;
+      }
+      #rlist {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .rl {
+        font-size: 1.8rem;
+        color: #bbb;
+        min-width: 14rem;
+      }
+      .r1 {
+        flex: 1.4;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 0 1.5rem;
+        border-bottom: 0.2rem solid #333;
+      }
+      .r1 b {
+        font-size: 9rem;
+        color: #ffb000;
+      }
+      .r1 span:last-child {
+        font-size: 3.4rem;
+      }
+      .r2 {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        padding: 0 1.5rem;
+      }
+      .r2 div b {
+        font-size: 4.5rem;
+        display: block;
+        line-height: 1.2;
+      }
+      .r2 small {
+        font-size: 1.5rem;
+        color: #ccc;
+      }
+      .rinfo {
+        background: #262626;
+        padding: 0.4rem 1.5rem;
+        font-size: 1.5rem;
+        color: #ddd;
+      }
+      #red {
+        background: #b5121b;
+        padding: 0.5rem 1.5rem;
+        font-size: 1.8rem;
+        font-weight: 700;
+        text-align: center;
+        min-height: 3.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #red.far {
+        font-size: 2.6rem;
+        padding-block: 1rem;
+        min-height: 5.4rem;
+        border-top: 0.4rem solid #ffe14d;
+      }
+      #red.arrstrip {
+        background: #0b3d38;
+        color: #7fe3d6;
+        justify-content: flex-start;
+        gap: 0.3rem 2rem;
+        font-size: 2rem;
+        text-align: left;
+        flex-wrap: wrap;
+      }
+      #red.arrstrip b {
+        color: #fff;
+      }
+      #red .no2 {
+        background: #fff;
+        color: #000;
+        border-radius: 0.4rem;
+        padding: 0 0.7rem;
+      }
+      #red .r {
+        margin-left: auto;
+      }
+      #red.arrstrip.now {
+        background: #06322d;
+        box-shadow: inset 0 0 0 0.3rem #3fd0c0;
+        animation: glow2 0.7s ease-in-out 6 alternate;
+      }
+      body.compact #nlab {
+        display: none;
+      }
+
+      footer {
+        white-space: nowrap;
+        overflow: hidden;
+        background: #111;
+        color: #ffb000;
+        font-size: 1.6rem;
+        padding: 0.3rem 0;
+      }
+      footer span {
+        display: inline-block;
+        padding-left: 100%;
+        animation: run 35s linear infinite;
+      }
+      @keyframes run {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        font-size: 1.2rem;
+        padding: 0.3rem;
+        background: #222;
+      }
+      nav a {
+        color: #fff;
+      }
+      :root:fullscreen nav {
+        display: none;
+      }
+      @media (orientation: portrait) {
+        html {
+          font-size: min(3.6vw, 1.7vh);
+        }
+        header h1 {
+          font-size: 1.8rem;
+        }
+        #clock {
+          font-size: 2rem;
+        }
+        .g {
+          grid-template-columns: 6rem 1fr 1fr;
+          grid-template-areas: "type no time" "dest dest st";
+          gap: 0.3rem 0.7rem;
+          padding: 0 0.7rem;
+        }
+        .head {
+          display: none;
+        }
+        .type {
+          font-size: 1.4rem;
+        }
+        .no,
+        .time {
+          font-size: 3rem;
+        }
+        .dest {
+          font-size: 2rem;
+        }
+        .st {
+          font-size: 1.4rem;
+        }
+        .st small,
+        .dest small {
+          font-size: 1rem;
+        }
+        .row {
+          align-content: center;
+        }
+        .closed {
+          font-size: calc(3.6rem * var(--k, 1));
+        }
+        .closed small {
+          font-size: calc(1.4rem * var(--k, 1));
+        }
+        .band.closed {
+          font-size: calc(1.5rem * var(--k, 1));
+        }
+        .band.closed small {
+          font-size: calc(1.1rem * var(--k, 1));
+        }
+        .grp {
+          gap: calc(0.8rem * var(--k, 1));
+        }
+        .top .type {
+          font-size: calc(1.6rem * var(--k, 1));
+        }
+        .fno,
+        .ftm {
+          font-size: calc(4.6rem * var(--k, 1));
+        }
+        .fdest {
+          font-size: calc(3.4rem * var(--k, 1));
+        }
+        .fdest small {
+          font-size: calc(1.2rem * var(--k, 1));
+        }
+        .band {
+          font-size: calc(2.4rem * var(--k, 1));
+        }
+        .band small {
+          font-size: calc(1.6rem * var(--k, 1));
+        }
+        .rtitle {
+          font-size: 1.6rem;
+        }
+        .r1 b {
+          font-size: 5rem;
+        }
+        .r1 span:last-child {
+          font-size: 1.8rem;
+        }
+        .r2 {
+          gap: 1.2rem;
+        }
+        .r2 div b {
+          font-size: 2.6rem;
+        }
+        .rl {
+          min-width: 0;
+          font-size: 1.1rem;
+        }
+        .r1,
+        .r2 {
+          flex-wrap: wrap;
+          gap: 0.5rem 1rem;
+        }
+        #red,
+        #red.far {
+          font-size: 1.2rem;
+        }
+      }
+      .row.board,
+      .row.arrnow {
+        animation-delay: calc(var(--t, 0) * -1s);
+      }
+      .row.fade {
+        animation: row-in 0.35s ease-out both;
+        animation-delay: calc(var(--i, 0) * 70ms);
+      }
+      #p-next[data-s="final"]:not([hidden]) ~ #red:not(.arrstrip) {
+        background: #222;
+        border-top: 0.3rem solid #ffe14d;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before {
+          animation: none !important;
+        }
+        .row.final,
+        .fp[data-s="final"] .band,
+        .fp[data-s="final"] .top {
+          background: #b5121b;
+        }
+        footer {
+          white-space: normal;
+          text-align: center;
+        }
+        footer span {
+          padding: 0 1rem;
+        }
+      }
+      .arrlab {
+        background: #0b3d38;
+      }
+      .arrrow .dest {
+        font-size: 3rem;
+        color: #7fe3d6;
+      }
+      .arrrow .dest small {
+        font-size: 1.4rem;
+      }
+      .arrnow {
+        color: #3fd0c0;
+      }
+      .row.arrnow .time {
+        color: #fff;
+      }
+      .row.arrnow {
+        background: #06322d;
+        box-shadow: inset 0 0 0 0.3rem #3fd0c0;
+        animation: glow2 0.7s ease-in-out 6 alternate;
+      }
+      @keyframes glow2 {
+        to {
+          box-shadow:
+            inset 0 0 0 0.3rem #3fd0c0,
+            0 0 2rem #3fd0c0;
+        }
+      }
+      .deplab {
+        background: #4a3500;
+      }
+      .deplab b,
+      .arrlab b {
+        font-size: 2.2rem;
+      }
+      .deplab b {
+        color: #ffb000;
+      }
+      .arrlab b {
+        color: #7fe3d6;
+      }
+      #nlab {
+        background: #4a3500;
+      }
+      #nlab b {
+        color: #ffb000;
+      }
+      .fp[data-s="closed"] #nlab {
+        background: #262626;
+      }
+      .fp[data-s="closed"] #nlab b {
+        color: #fff;
+      }
+      @media (orientation: portrait) {
+        .deplab b,
+        .arrlab b {
+          font-size: 1.4rem;
+        }
+        #red.arrstrip {
+          font-size: 1.1rem;
+        }
+      }
+      .time small.uncs {
+        display: block;
+        font-size: 1.3rem;
+        font-weight: 400;
+        color: #ffb000;
+        line-height: 1.1;
+      }
+      .type small.plat {
+        display: block;
+        font-size: 1.25rem;
+        background: #000;
+        color: #fff;
+        border-radius: 0.3rem;
+        margin: 0.3rem 0.4rem 0;
+        padding: 0 0.2rem;
+      }
+      .plat.big {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: calc(1.6rem * var(--k, 1));
+        background: #111;
+        border: 0.15rem solid #fff;
+        border-radius: 0.6rem;
+        padding: 0 calc(1rem * var(--k, 1));
+        line-height: 1.2;
+      }
+      .plat.big b {
+        font-size: calc(4.6rem * var(--k, 1));
+      }
+      #snd {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 55;
+        background: #ffc857;
+        color: #000;
+        font-weight: 700;
+        border-radius: 0.6rem;
+        padding: 0.4rem 1rem;
+        font-size: 1.6rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="hdr">
+      <div id="pf"></div>
+      <h1 id="station">กำลังโหลด</h1>
+      <div id="clock"></div>
+    </header>
+    <section class="pg fp" id="p-next" hidden>
+      <div class="lab" id="nlab"></div>
+      <div class="top" id="ntop"></div>
+      <div class="band" id="nband"></div>
+    </section>
+    <section class="pg" id="p-all" hidden>
+      <div class="lab deplab" id="dlab"></div>
+      <div class="g head" id="head"></div>
+      <div id="list"></div>
+    </section>
+    <section class="pg" id="p-arr" hidden>
+      <div class="lab arrlab" id="alab"></div>
+      <div class="g head" id="ahead"></div>
+      <div id="alist"></div>
+    </section>
+    <section class="pg" id="p-red" hidden>
+      <div class="rtitle" id="rtitle"></div>
+      <div id="rlist"></div>
+      <div class="rinfo" id="rinfo"></div>
+    </section>
+    <div id="red"></div>
+    <div id="emg" role="alert" hidden>
+      <div id="emgIcon">⚠</div>
+      <div id="emgTh"></div>
+      <div id="emgEn"></div>
+      <div id="emgFoot"></div>
+    </div>
+    <div id="dbg" hidden></div>
+    <div id="snd" hidden>🔇 แตะจอ 1 ครั้งเพื่อเปิดเสียงเตือน</div>
+    <footer><span id="ticker"></span></footer>
+    <nav>
+      <a href="index.html" data-th="‹ หน้าหลัก" data-en="‹ Home">‹ หน้าหลัก</a
+      ><a href="?station=bangsue" data-th="บางซื่อ" data-en="Bang Sue"
+        >บางซื่อ</a
+      ><a href="?station=chiangrak" data-th="เชียงราก" data-en="Chiang Rak"
+        >เชียงราก</a
+      ><a href="?station=hualamphong" data-th="หัวลำโพง" data-en="Hua Lamphong"
+        >หัวลำโพง</a
+      ><a
+        href="?station=aphiwat"
+        data-th="อภิวัฒน์ (แอร์)"
+        data-en="Aphiwat (air-con)"
+        >อภิวัฒน์ (แอร์)</a
+      >
+    </nav>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        q = new URLSearchParams(location.search),
+        DAY = 864e5,
+        MIN = 60000;
+      // ---- เวลา: เทียบกับเซิร์ฟเวอร์ + ตัวช่วยเทสผ่านลิงก์ (debug=1, skew=300, at=2026-12-18T17:46:00, freeze=1) ----
+      const QS = new URLSearchParams(location.search),
+        SKEW = (+QS.get("skew") || 0) * 1000,
+        FREEZE = QS.get("freeze") === "1",
+        DEBUG = QS.get("debug") === "1";
+      const AT = (() => {
+          const a = QS.get("at");
+          if (!a) return null;
+          const t = Date.parse((a.length === 16 ? a + ":00" : a) + "Z");
+          return isNaN(t) ? null : t - 7 * 3600e3;
+        })(),
+        T0 = Date.now();
+      let OFFSET = 0,
+        SRV = null,
+        SYNC = "ยังไม่ได้เทียบ";
+      const devNow = () => Date.now() + SKEW,
+        nowMs = () =>
+          AT !== null ? AT + (FREEZE ? 0 : Date.now() - T0) : devNow() + OFFSET;
+      async function syncTime() {
+        if (AT !== null) {
+          SYNC = "โหมดจำลองเวลา (at=)";
+          return;
+        }
+        try {
+          const t1 = Date.now(),
+            r = await fetch("trains.json?ts=" + t1, {
+              method: "HEAD",
+              cache: "no-store",
+            }),
+            t2 = Date.now(),
+            d = Date.parse(r.headers.get("date"));
+          if (!r.ok || isNaN(d)) throw 0;
+          const base = d + 500 + (t2 - t1) / 2,
+            age = (+r.headers.get("age") || 0) * 1000,
+            dev = devNow(),
+            fine = [base, base + age].some((x) => Math.abs(x - dev) <= 30000); // นาฬิกาที่ต่างไม่เกิน 30 วิ ถือว่าตรง
+          SRV = base + age - dev;
+          OFFSET = fine ? 0 : SRV;
+          SYNC = fine ? "นาฬิกาเครื่องตรง" : "แก้เวลาให้แล้ว";
+        } catch (e) {
+          SYNC = "เทียบไม่ได้ (ออฟไลน์) ใช้ค่าเดิม";
+        }
+      }
+      function dbg() {
+        if (!DEBUG) return;
+        const f = (m) => new Date(m + 7 * 3600e3).toISOString().slice(11, 19),
+          d = SRV === null ? null : Math.round(-SRV / 1000),
+          e = document.getElementById("dbg");
+        e.hidden = false;
+        e.textContent = `เครื่อง ${f(devNow())} | จอใช้ ${f(nowMs())} | เครื่องต่างจากเซิร์ฟเวอร์ ${d === null ? "-" : (d > 0 ? "+" : "") + d + " วิ"} | ${SYNC}`;
+      }
+      function emergencyOf(D) {
+        const e = D && D.emergency;
+        if (!e || !e.text) return null;
+        if (e.until) {
+          const t = Date.parse(e.until + ":00Z");
+          if (!isNaN(t) && nowMs() + 7 * 3600e3 > t) return null;
+        }
+        return e;
+      }
+      setInterval(syncTime, 600000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncTime();
+      });
+      const ST = {
+        bangsue: "ชุมทางบางซื่อ",
+        chiangrak: "เชียงราก",
+        hualamphong: "หัวลำโพง",
+        aphiwat: "กรุงเทพอภิวัฒน์",
+      };
+      const EN = {
+        บางซื่อ: "Bang Sue",
+        ชุมทางบางซื่อ: "Bang Sue Jn.",
+        เชียงราก: "Chiang Rak",
+        หัวลำโพง: "Hua Lamphong",
+        กรุงเทพอภิวัฒน์: "Krung Thep Aphiwat",
+        ลพบุรี: "Lop Buri",
+        พิษณุโลก: "Phitsanulok",
+        บ้านตาคลี: "Ban Takhli",
+        นครสวรรค์: "Nakhon Sawan",
+        ชุมทางแก่งคอย: "Kaeng Khoi Jn.",
+        ชุมทางบ้านภาชี: "Ban Phachi Jn.",
+        อยุธยา: "Ayutthaya",
+        รังสิต: "Rangsit",
+      };
+      const st = ST[q.get("station")] ? q.get("station") : "bangsue",
+        useAir = q.get("air") !== "0";
+      const OPEN_BEFORE_MIN = 90; // ปิดสถานีไว้จนเหลือกี่นาทีก่อนรถขบวนแรกของวัน (แก้ตัวเลข 90 ตรงนี้)
+      const UNC = {
+        days: ["วันวิ่งยังไม่ยืนยัน", "Running days not confirmed"],
+        time: ["เวลายังไม่ยืนยัน", "Time not confirmed"],
+        conflict: ["เวลามีข้อมูลขัดกัน", "Sources disagree on the time"],
+        estimate: ["เวลาเป็นค่าประมาณ", "Time is an estimate"],
+      };
+      const STALE_DAYS = 30; // เตือนว่าตารางอาจล้าสมัยเมื่อตรวจล่าสุดเกินกี่วัน (แก้ตัวเลข 30 ตรงนี้)
+      const THM = [
+        "ม.ค.",
+        "ก.พ.",
+        "มี.ค.",
+        "เม.ย.",
+        "พ.ค.",
+        "มิ.ย.",
+        "ก.ค.",
+        "ส.ค.",
+        "ก.ย.",
+        "ต.ค.",
+        "พ.ย.",
+        "ธ.ค.",
+      ];
+      function checkedDate(D) {
+        if (D.checkedOn && /^\d{4}-\d{2}-\d{2}$/.test(D.checkedOn))
+          return Date.parse(D.checkedOn + "T00:00:00Z");
+        const m = String(D.checked || "").match(/(\d{1,2})\s*(\S+?)\s*(\d{4})/);
+        if (!m) return null;
+        const mo = THM.indexOf(m[2]);
+        if (mo < 0) return null;
+        let y = +m[3];
+        if (y > 2400) y -= 543;
+        return Date.UTC(y, mo, +m[1]);
+      }
+      function ageDays(D) {
+        const c = checkedDate(D);
+        return c === null
+          ? null
+          : Math.floor((nowMs() + 7 * 3600e3 - c) / 864e5);
+      }
+      const platOf = (t) => {
+        const p = DATA.platforms && DATA.platforms[t.from ? "aphiwat" : st];
+        return p && p[t.no] ? String(p[t.no]) : "";
+      };
+      const typeCell = (t) =>
+        `<span class="type">${t.air ? T("แอร์", "Air-con") : T("พัดลม", "Fan")}${platOf(t) ? `<small class="plat">${T("ชานชาลา", "Platform")} ${esc(platOf(t))}</small>` : ""}</span>`;
+      const platBig = (t) =>
+        platOf(t)
+          ? `<span class="plat big">${T("ชานชาลา", "Platform")}<b>${esc(platOf(t))}</b></span>`
+          : "";
+      const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      // เสียงเตือน Final call (เปิดด้วย sound=1 ในลิงก์ ปรับความดัง vol=0 ถึง 1)
+      const SOUND = q.get("sound") === "1",
+        VOL = Math.min(1, Math.max(0.01, +(q.get("vol") || 0.6)));
+      let actx = null,
+        rung = "",
+        clickedSound = false;
+      try {
+        if (SOUND) actx = new AudioContext();
+      } catch (e) {}
+      function chime() {
+        if (!actx || actx.state !== "running") return false;
+        const t = actx.currentTime;
+        [
+          [880, 0],
+          [659, 0.4],
+          [880, 1.1],
+          [659, 1.5],
+        ].forEach(([f, d]) => {
+          const o = actx.createOscillator(),
+            g = actx.createGain();
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.001, t + d);
+          g.gain.exponentialRampToValueAtTime(VOL, t + d + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t + d + 0.6);
+          o.connect(g);
+          g.connect(actx.destination);
+          o.start(t + d);
+          o.stop(t + d + 0.65);
+        });
+        return true;
+      }
+      const uncMark = (t) => {
+        const c = DATA.unconfirmed && DATA.unconfirmed[t.no];
+        return c
+          ? `<small class="uncs">⚠ ${c === "estimate" ? T("ประมาณ", "Estimated") : T("ยังไม่ยืนยัน", "Unconfirmed")}</small>`
+          : "";
+      };
+      const ARR_SHOW_MIN = 15; // แถบขาเข้าใต้หน้า next จะขึ้นเมื่อรถเหลืออีกกี่นาทีก่อนถึง (แก้ตัวเลข 15 ตรงนี้)
+      const RELOAD_AT = "03:30"; // เวลารีโหลดหน้าอัตโนมัติ (เวลาไทย)
+      const ARR_FOCUS_MIN = 5; // รถขาเข้าเหลือกี่นาทีก่อนถึง จอจะหมุนเฉพาะหน้า next กับหน้าขาเข้า (แก้ตัวเลข 5 ตรงนี้)
+      const DUR = { next: 10, all: 12, arr: 12, red: 8 },
+        PAGES = (q.get("pages") || "next,all,arr,red")
+          .split(",")
+          .filter((p) => DUR[p]);
+      let DATA,
+        stale = false,
+        demo = null,
+        key = "",
+        akey = "",
+        last = {},
+        en = 0,
+        pi = 0,
+        pStart = Date.now(),
+        shown = "";
+      const T = (a, b) => (en ? b : a),
+        N = (v) => (en ? EN[v] || v : v);
+      const secs = (t) => {
+          const [h, m] = t.split(":");
+          return h * 3600 + m * 60;
+        },
+        iso = (ms) => new Date(ms).toISOString();
+      const isRest = (ms) =>
+        new Date(ms).getUTCDay() % 6 === 0 ||
+        (DATA.holidays || []).includes(iso(ms).slice(0, 10));
+      const delayFor = (date) => {
+        const d = DATA.delay || {};
+        return d.date !== undefined
+          ? d.date === date
+            ? d.trains || {}
+            : {}
+          : d[date] || {};
+      };
+      const hrs = (ms) => (ms % DAY) / 1000,
+        open = (ms) => hrs(ms) >= 5 * 3600;
+      const peak = (ms) =>
+        !isRest(ms) &&
+        ((hrs(ms) >= 25200 && hrs(ms) < 34200) ||
+          (hrs(ms) >= 61200 && hrs(ms) < 70200));
+      function source() {
+        const air = (w, dest, from) =>
+          useAir
+            ? DATA.bnex[w].map(([no, dep, , days]) => ({
+                no,
+                dep,
+                days,
+                dest,
+                from,
+                air: true,
+              }))
+            : [];
+        const fan = (w, i, dest) =>
+          DATA[w]
+            .filter((r) => r[i])
+            .map((r) => ({
+              no: r[0],
+              dep: r[i],
+              days: r[3] ? "wd" : "all",
+              dest: dest || DATA.dest[r[0]] || "เชียงราก",
+            }));
+        if (st === "aphiwat") return air("out", "อยุธยา");
+        if (st === "hualamphong") return fan("out", 5);
+        if (st === "chiangrak")
+          return fan("back", 1, "หัวลำโพง").concat(
+            air("back", "กรุงเทพอภิวัฒน์"),
+          );
+        return fan("out", 1).concat(air("out", "อยุธยา", "กรุงเทพอภิวัฒน์"));
+      }
+      function upcoming(now, src = source) {
+        const out = [],
+          start = Math.floor(now / DAY) * DAY;
+        for (let i = 0; i < 3; i++) {
+          const day = start + i * DAY,
+            date = iso(day).slice(0, 10),
+            rest = isRest(day);
+          for (const t of src()) {
+            if (t.days !== "all" && (t.days === "wd") === rest) continue;
+            const d = delayFor(date)[t.no],
+              cancel = d === "cancel",
+              late = cancel ? 0 : +d || 0,
+              at = day + secs(t.dep) * 1000 + late * MIN;
+            if (at > now - 10 * MIN && !(cancel && at <= now))
+              out.push({ ...t, at, late, cancel, day: i });
+          }
+        }
+        return out.sort((a, b) => a.at - b.at);
+      }
+      function arrSource() {
+        const fan = (w, i, org, go) =>
+          DATA[w]
+            .filter((r) => r[i])
+            .map((r) => ({
+              no: r[0],
+              dep: r[i],
+              days: r[3] ? "wd" : "all",
+              org,
+              go: go === 1 ? DATA.dest[r[0]] || null : go,
+            }));
+        const air = (w, org, go, from) =>
+          useAir
+            ? DATA.bnex[w].map(([no, , arr, days]) => ({
+                no,
+                dep: arr,
+                days,
+                org,
+                go,
+                from,
+                air: true,
+              }))
+            : [];
+        if (st === "aphiwat") return air("back", "อยุธยา", null);
+        if (st === "hualamphong") return fan("back", 5, "เชียงราก", null);
+        if (st === "chiangrak")
+          return fan("out", 2, "บางซื่อ", 1).concat(
+            air("out", "กรุงเทพอภิวัฒน์", "อยุธยา"),
+          );
+        return fan("back", 2, "เชียงราก", "หัวลำโพง").concat(
+          air("back", "เชียงราก", null, "กรุงเทพอภิวัฒน์"),
+        );
+      }
+      function astatus(t, left) {
+        if (t.cancel) return ["cancel", "ยกเลิก", "Cancelled"];
+        if (left <= 0) return ["go", "ถึงแล้ว", "Arrived"];
+        if (left <= 120) return ["arrnow", "กำลังเข้าสถานี", "Arriving now"];
+        if (t.late)
+          return ["late", `ล่าช้า ${t.late} นาที`, `Delayed ${t.late} min`];
+        if (left <= 600) return ["open", "ใกล้ถึง", "Arriving soon"];
+        return ["sched", "ตามตาราง", "Scheduled"];
+      }
+      function firstToday(now) {
+        const day = Math.floor(now / DAY) * DAY,
+          date = iso(day).slice(0, 10),
+          rest = isRest(day);
+        let m = Infinity;
+        for (const t of source()) {
+          if (t.days !== "all" && (t.days === "wd") === rest) continue;
+          const d = delayFor(date)[t.no];
+          if (d === "cancel") continue;
+          m = Math.min(m, day + secs(t.dep) * 1000 + (+d || 0) * MIN);
+        }
+        return m;
+      }
+      function status(t, left) {
+        if (t.cancel) return ["cancel", "ยกเลิก", "Cancelled"];
+        if (left <= 0) return ["go", "ออกไปแล้ว", "Departed"];
+        if (left <= 180) return ["final", "รีบขึ้นรถ", "Final call"];
+        if (t.late)
+          return ["late", `ล่าช้า ${t.late} นาที`, `Delayed ${t.late} min`];
+        if (left <= 900) return ["board", "เตรียมขึ้นรถ", "Boarding"];
+        if (left <= 1800) return ["open", "ไปที่ชานชาลา", "Get ready"];
+        return ["sched", "ตามตาราง", "Scheduled"];
+      }
+      function sub(t, left) {
+        const m = Math.ceil(left / 60);
+        if (t.cancel) return "";
+        if (left <= 0) {
+          const a = Math.max(1, Math.floor(-left / 60));
+          return T(`${a} นาทีที่แล้ว`, `${a} min ago`);
+        }
+        if (t.day)
+          return T(
+            t.day === 1 ? "พรุ่งนี้" : "มะรืนนี้",
+            t.day === 1 ? "Tomorrow" : "In 2 days",
+          );
+        return (
+          T("อีก ", "in ") +
+          (m >= 60 ? Math.floor(m / 60) + T(" ชม. ", " h ") : "") +
+          (m % 60) +
+          T(" นาที", " min")
+        );
+      }
+      // ข้อความจางออกก่อน แล้วค่อยเปลี่ยนและจางเข้า (ตอนสลับภาษาและสลับแถบล่าง)
+      const FADE = !(
+        window.matchMedia &&
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      );
+      let wasEn = 0,
+        langSwap = false;
+      function swapOut(el, apply) {
+        if (!FADE || !el.animate || el.closest("[hidden]")) {
+          apply();
+          return;
+        }
+        const a = el.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 180,
+          easing: "ease-in",
+          fill: "forwards",
+        });
+        a.onfinish = () => {
+          apply();
+          a.cancel();
+          el.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 280,
+            easing: "ease-out",
+          });
+          fit();
+        };
+      }
+      const put = (id, html) => {
+        if (last[id] === html) return;
+        last[id] = html;
+        const el = $(id);
+        if (langSwap && id !== "clock")
+          swapOut(el, () => {
+            el.innerHTML = last[id];
+          });
+        else el.innerHTML = html;
+      };
+      const since = {},
+        glowAge = (k, c) =>
+          c === "board" || c === "arrnow"
+            ? Math.min(
+                5,
+                Math.round((Date.now() - (since[k] ??= Date.now())) / 1000),
+              )
+            : 0;
+
+      function redTimes(now, n) {
+        const o = [];
+        if (!open(now)) return o;
+        const end = Math.floor(now / DAY) * DAY + DAY;
+        for (
+          let t = Math.floor(now / MIN) * MIN + MIN;
+          o.length < n && t <= end;
+          t += MIN
+        ) {
+          const m = new Date(t).getUTCMinutes();
+          if (m % (peak(t) ? 10 : 15) === 0) o.push(t);
+        }
+        return o;
+      }
+      function tick() {
+        if (!source().length) {
+          put(
+            "station",
+            T(
+              "ไม่มีขบวนให้แสดงสำหรับตัวเลือกนี้ (ตรวจ station และ air ในลิงก์)",
+              "No trains to show for these options",
+            ),
+          );
+          return;
+        }
+        let now = nowMs() + 7 * 3600e3;
+        if (q.has("demo")) {
+          if (demo === null)
+            demo = upcoming(now).find((t) => t.at > now).at - 20 * MIN;
+          now = demo += 20000;
+        }
+        en = Math.floor(Date.now() / 6000) % 2;
+        langSwap = en !== wasEn;
+        wasEn = en;
+        try {
+          document.querySelectorAll("nav a").forEach((x) => {
+            const v = en ? x.dataset.en : x.dataset.th;
+            if (x.textContent !== v) x.textContent = v;
+          });
+        } catch (e) {}
+        const all = upcoming(now),
+          hero = all.find((t) => t.at > now && !t.cancel),
+          left = (hero.at - now) / 1000,
+          [hc, hth, hen] = status(hero, left);
+        const rows = [
+            ...all.filter((t) => t.at <= now).slice(-1),
+            ...all.filter((t) => t.at > now),
+          ].slice(0, 3),
+          newKey = rows.map((t) => t.no + t.at).join(),
+          flip = newKey !== key ? " fade" : "";
+        {
+          const e = emergencyOf(DATA),
+            box = $("emg");
+          box.hidden = !e;
+          if (e) {
+            box.className = e.text.length > 60 ? "long" : "";
+            const set = (id, v) => {
+              if ($(id).textContent !== v) $(id).textContent = v;
+            };
+            set("emgTh", e.text);
+            set("emgEn", e.textEn || "");
+            set("emgFoot", "สถานี" + ST[st] + " · " + iso(now).slice(11, 16));
+          }
+        }
+        dbg();
+        if (SOUND) {
+          $("snd").hidden = !!(actx && actx.state === "running");
+          if (
+            left > 0 &&
+            left <= 180 &&
+            !hero.cancel &&
+            !hero.from &&
+            !emergencyOf(DATA)
+          ) {
+            const k = hero.no + iso(hero.at).slice(0, 10);
+            if (k !== rung && chime()) rung = k;
+          }
+        }
+        // รีโหลดหน้าคืนละครั้งตอนตี 3:30 กันจอค้าง (ข้ามถ้ากำลังเต็มจอแบบกดจอ เพราะรีโหลดแล้วจะหลุดเต็มจอ) ปิดได้ด้วย reload=0
+        {
+          const hm = iso(now).slice(11, 16);
+          if (
+            q.get("reload") !== "0" &&
+            AT === null &&
+            hm >= RELOAD_AT &&
+            hm <
+              RELOAD_AT.slice(0, 3) +
+                String(+RELOAD_AT.slice(3) + 5).padStart(2, "0") &&
+            performance.now() > 600000 &&
+            !document.fullscreenElement &&
+            !clickedSound &&
+            navigator.onLine !== false
+          ) {
+            const day = iso(now).slice(0, 10);
+            try {
+              if (sessionStorage.getItem("rl") !== day) {
+                sessionStorage.setItem("rl", day);
+                location.reload();
+              }
+            } catch (e) {}
+          }
+        }
+        put("pf", (q.get("platform") || "").replace(/\D/g, ""));
+        put(
+          "station",
+          T("สถานี", "") +
+            N(ST[st]) +
+            (q.has("demo") ? T(" (ตัวอย่าง)", " (demo)") : ""),
+        );
+        put("clock", iso(now).slice(11, 19));
+        // page: next
+        const gone = all.filter((t) => t.at <= now).slice(-1)[0],
+          cx = all.find((t) => t.cancel && t.at > now && t.at - now < 3600e3);
+        const ended = !all.some((t) => t.day === 0 && t.at > now && !t.cancel),
+          early = !ended && now < firstToday(now) - OPEN_BEFORE_MIN * MIN,
+          closed = ended || early;
+        if (closed) {
+          const m = Math.ceil(left / 60);
+          put(
+            "nlab",
+            `<span><b>${early ? T("ยังไม่เปิดให้บริการ", "NOT YET OPEN") : T("ปิดให้บริการวันนี้", "SERVICE ENDED")}</b></span><span>${gone ? T(`ขบวนสุดท้าย ${gone.no} ออกไปแล้ว ${sub(gone, (gone.at - now) / 1000)}`, `Last train ${gone.no} departed ${sub(gone, (gone.at - now) / 1000)}`) : ""}</span>`,
+          );
+          put(
+            "ntop",
+            `<span class="closed">${early ? T("ยังไม่เปิดให้บริการ", "Not yet open") : T("ปิดให้บริการแล้ว", "Service ended")}<small>${early ? T("รอขบวนแรกของวันนี้", "Waiting for the first train of the day") : T("วันนี้ไม่มีรถไฟอีกแล้ว", "No more trains today")}</small></span>`,
+          );
+          put(
+            "nband",
+            `<span>${early ? T("ขบวนแรกวันนี้", "First train today") : hero.day === 1 ? T("ขบวนแรกพรุ่งนี้", "First train tomorrow") : T("ขบวนแรกมะรืนนี้", "First train in 2 days")} ${iso(hero.at).slice(11, 16)}</span><small>${T("ขบวน", "Train")} ${hero.no} · ${N(hero.dest)}${hero.from ? " · " + T("ขึ้นที่ ", "board at ") + N(hero.from) : ""} · ${T("อีก ", "in ") + (m >= 60 ? Math.floor(m / 60) + T(" ชม. ", " h ") : "") + (m % 60) + T(" นาที", " min")}</small>`,
+          );
+          $("nband").className = "band closed";
+          $("p-next").dataset.s = "closed";
+        } else {
+          put(
+            "nlab",
+            `<span><b>${T("→ ขบวนขาออกถัดไป", "→ NEXT DEPARTURE")}</b> ${hero.day ? sub(hero, left) : ""}</span><span>${gone ? T(`ขบวน ${gone.no} ออกไปแล้ว ${sub(gone, (gone.at - now) / 1000)}`, `Train ${gone.no} departed ${sub(gone, (gone.at - now) / 1000)}`) : cx ? T(`ขบวน ${cx.no} ยกเลิก`, `Train ${cx.no} cancelled`) : DATA.unconfirmed && DATA.unconfirmed[hero.no] ? T(`⚠ ขบวน ${hero.no}: ${(UNC[DATA.unconfirmed[hero.no]] || UNC.time)[0]}`, `⚠ Train ${hero.no}: ${(UNC[DATA.unconfirmed[hero.no]] || UNC.time)[1]}`) : ""}</span>`,
+          );
+          put(
+            "ntop",
+            `<span class="grp"><span class="type ${hero.air ? "air" : ""}" style="${hero.air ? "background:#2f7df6;color:#fff" : ""}">${hero.air ? T("แอร์", "Air-con") : T("พัดลม", "Fan")}</span>${platBig(hero)}<span class="fno">${hero.no}</span><span class="ftm">${iso(hero.at).slice(11, 16)}</span></span><span class="fdest">${N(hero.dest)}${hero.from ? `<small>${T("ขึ้นที่ ", "Board at ") + N(hero.from)}</small>` : ""}</span>`,
+          );
+          put(
+            "nband",
+            `<span>${T(hth, hen)}</span><small>${hc === "cancel" ? "" : sub(hero, left)}</small>`,
+          );
+          $("nband").className = "band " + hc;
+          $("p-next").dataset.s = hc;
+        }
+        // page: all
+
+        const aAll = upcoming(now, arrSource),
+          aRows = [
+            ...aAll.filter((t) => t.at <= now).slice(-1),
+            ...aAll.filter((t) => t.at > now),
+          ].slice(0, 3),
+          aKey = aRows.map((t) => t.no + t.at).join(),
+          aflip = aKey !== akey ? " fade" : "";
+        put(
+          "dlab",
+          `<span><b>${T("→ ขบวนขาออก", "→ DEPARTURES")}</b></span><span>${T("ออกจากสถานี", "From")} ${N(ST[st])}</span>`,
+        );
+        put(
+          "alab",
+          `<span><b>${T("← ขบวนขาเข้า", "← ARRIVALS")}</b></span><span>${T("เข้าสถานี", "To")} ${N(ST[st])}</span>`,
+        );
+        put(
+          "ahead",
+          [
+            ["type", "ประเภท", "Type"],
+            ["no", "ขบวน", "Train"],
+            ["time", "เวลาถึง", "Arrives"],
+            ["dest", "มาจาก", "From"],
+            ["st", "สถานะ", "Status"],
+          ]
+            .map(
+              ([a, b, c]) => `<span style="grid-area:${a}">${T(b, c)}</span>`,
+            )
+            .join(""),
+        );
+        put(
+          "alist",
+          aRows
+            .map((t, i) => {
+              const l = (t.at - now) / 1000,
+                [c, th, e] = astatus(t, l);
+              return `<div class="g row arrrow ${c}${t.air ? " air" : ""}${l <= 0 ? " past" : ""}${aflip}" style="--i:${i};--t:${glowAge("a" + t.no + c, c)}">${typeCell(t)}<span class="no">${t.no}</span><span class="time">${iso(t.at).slice(11, 16)}${uncMark(t)}</span><span class="dest">${T("จาก ", "From ") + N(t.org)}<br>${t.from ? `<small class="other">${T("สิ้นสุดที่ ", "Terminates at ") + N(t.from)}</small>` : `<small>${t.go ? T("ไปต่อ ", "Continues to ") + N(t.go) : T("สิ้นสุดที่สถานีนี้", "Terminates here")}</small>`}</span><span class="st ${c}"><b>${T(th, e)}</b><small>${sub(t, l)}</small></span></div>`;
+            })
+            .join(""),
+        );
+        akey = aKey;
+        const na =
+          aAll.find((t) => t.at <= now && now - t.at < 180000 && !t.cancel) ||
+          aAll.find((t) => t.at > now && !t.cancel);
+        let arrHtml = "",
+          arrNow = false;
+        if (na) {
+          const l = (na.at - now) / 1000,
+            [c, th, e] = astatus(na, l);
+          arrNow = c === "arrnow";
+          arrHtml = `<b>${T("← ขาเข้า", "← ARRIVING")}</b><span class="no2">${na.no}</span><span>${T("จาก ", "From ") + N(na.org)}</span><span>${iso(na.at).slice(11, 16)}</span><span class="r">${T(th, e)} · ${sub(na, l)}</span>`;
+        }
+        put(
+          "head",
+          [
+            ["type", "ประเภท", "Type"],
+            ["no", "ขบวน", "Train"],
+            ["time", "เวลาออก", "Time"],
+            ["dest", "ปลายทาง", "For"],
+            ["st", "สถานะ", "Status"],
+          ]
+            .map(
+              ([a, b, c]) => `<span style="grid-area:${a}">${T(b, c)}</span>`,
+            )
+            .join(""),
+        );
+        put(
+          "list",
+          rows
+            .map((t, i) => {
+              const l = (t.at - now) / 1000,
+                [c, th, e] = status(t, l);
+              return `<div class="g row ${c}${t.air ? " air" : ""}${l <= 0 ? " past" : ""}${flip}" style="--i:${i};--t:${glowAge(t.no + c, c)}">${typeCell(t)}<span class="no">${t.no}</span><span class="time">${iso(t.at).slice(11, 16)}${uncMark(t)}</span><span class="dest">${N(t.dest)}${t.from ? `<br><small class="other">${T("ขึ้นที่ ", "Board at ") + N(t.from)}</small>` : ""}</span><span class="st ${c}"><b>${T(th, e)}</b><small>${sub(t, l)}</small></span></div>`;
+            })
+            .join(""),
+        );
+        key = newKey;
+        // page: red
+        const org = st === "chiangrak" ? "รังสิต" : "กรุงเทพอภิวัฒน์",
+          via = {
+            bangsue: "ต่อรถไปเชียงราก",
+            aphiwat: "ต่อรถไปเชียงราก",
+            chiangrak: "ต่อรถไปรังสิตก่อน",
+            hualamphong: "นั่ง MRT ไปบางซื่อก่อน",
+          }[st];
+        put(
+          "rtitle",
+          `${T("สายสีแดง", "SRT Red Line")} ${T(`${org} → ${org === "รังสิต" ? "กรุงเทพอภิวัฒน์" : "รังสิต"}`, `${N(org)} → ${org === "รังสิต" ? "Krung Thep Aphiwat" : "Rangsit"}`)}<small>${T(via, "")}</small>`,
+        );
+        const rt = redTimes(now, 4),
+          endMs = Math.floor(now / DAY) * DAY + DAY,
+          hh = (t) => {
+            const s = iso(t).slice(11, 16);
+            return s === "00:00" ? "24:00" : s;
+          },
+          lastT = (t) =>
+            t === endMs ? T(" · เที่ยวสุดท้าย", " · last train") : "",
+          mm = (t) => {
+            const m = Math.ceil((t - now) / MIN);
+            return (
+              T("อีก ", "in ") +
+              (m >= 60 ? Math.floor(m / 60) + T(" ชม. ", " h ") : "") +
+              (m % 60) +
+              T(" นาที", " min")
+            );
+          };
+        put(
+          "rlist",
+          rt.length
+            ? `<div class="r1"><span class="rl">${T("ขบวนต่อไป", "Next train")}</span><b>${hh(rt[0])}</b><span>${mm(rt[0])}${lastT(rt[0])}</span></div><div class="r2">${
+                rt.length > 1
+                  ? `<span class="rl">${T("สามขบวนถัดไป", "Following 3")}</span>` +
+                    rt
+                      .slice(1)
+                      .map(
+                        (t) =>
+                          `<div><b>${hh(t)}</b><small>${mm(t)}${lastT(t)}</small></div>`,
+                      )
+                      .join("")
+                  : `<span class="rl">${T("นี่คือเที่ยวสุดท้ายของวัน", "This is the last train of the day")}</span>`
+              }</div>`
+            : `<div class="r1">${T("สายสีแดงปิดให้บริการช่วงนี้ เที่ยวแรก 05:00 น.", "Red Line closed. First train 05:00")}</div>`,
+        );
+        put(
+          "rinfo",
+          T(
+            `ออกทุก ${peak(now) ? 10 : 15} นาที ตอนนี้${peak(now) ? "เป็นช่วงเร่งด่วน" : "นอกช่วงเร่งด่วน"} | เที่ยวแรก 05:00 เที่ยวสุดท้าย 24:00 น. | ค่าโดยสารสูงสุด 42 บาท`,
+            `Every ${peak(now) ? 10 : 15} min | First 05:00, last 24:00 | Fare up to 42 baht`,
+          ),
+        );
+        // strip + rotation
+        const far = open(now) && hero.at - now > 3600e3;
+        const redHtml = open(now)
+          ? `${far ? T("รอนาน? ", "Long wait? ") : ""}${T("สายสีแดง", "SRT Red Line")}: ${T(`ออกทุกประมาณ ${peak(now) ? 10 : 15} นาที`, `every about ${peak(now) ? 10 : 15} min`)} | ${T("เที่ยวสุดท้าย 24:00", "last train 24:00")}`
+          : T(
+              "สายสีแดงปิดให้บริการ เที่ยวแรก 05:00 น.",
+              "Red Line closed. First train 05:00",
+            );
+        const act = PAGES.filter(
+            (p) => (p !== "red" || rt.length) && (p !== "arr" || aAll.length),
+          ),
+          arrFocus = aAll.some(
+            (t) =>
+              !t.cancel &&
+              (t.at - now) / 1000 <= ARR_FOCUS_MIN * 60 &&
+              now - t.at < 120000,
+          ),
+          focusPages = arrFocus
+            ? act.filter((p) => p === "next" || p === "arr")
+            : [],
+          pages = focusPages.length > 1 ? focusPages : act.length ? act : PAGES;
+        const kk = pages.indexOf(shown);
+        if (kk >= 0) pi = kk;
+        else {
+          pi = 0;
+          pStart = 0;
+        }
+        if (Date.now() - pStart > DUR[pages[pi]] * 1000) {
+          pi = (pi + 1) % pages.length;
+          pStart = Date.now();
+        }
+        const pin = left <= 180 && pages.includes("next"),
+          cur = pin ? "next" : pages[pi];
+        const arrSoon = na && (na.at - now) / 1000 <= ARR_SHOW_MIN * 60,
+          useArr =
+            cur === "next" &&
+            arrHtml &&
+            arrSoon &&
+            !document.body.classList.contains("compact") &&
+            (arrNow || Math.floor(Date.now() / 7000) % 2 === 1);
+        {
+          const red = $("red"),
+            mode = useArr ? "a" : "r",
+            html = useArr ? arrHtml : redHtml,
+            cls =
+              (useArr ? "arrstrip" + (arrNow ? " now" : "") : "") +
+              (far ? " far" : "");
+          const apply = () => {
+            if (last.red !== html) red.innerHTML = last.red = html;
+            red.className = cls;
+          };
+          if (
+            red.dataset.m &&
+            (red.dataset.m !== mode || (langSwap && last.red !== html))
+          )
+            swapOut(red, apply);
+          else apply();
+          red.dataset.m = mode;
+        }
+        if (cur !== shown) {
+          const prev = shown;
+          shown = cur;
+          const show = () => {
+            for (const p of ["next", "all", "arr", "red"]) {
+              $("p-" + p).hidden = p !== cur;
+            }
+            $("red").hidden = cur === "red";
+            $("hdr").style.borderBottomColor = {
+              next: "#ffb000",
+              all: "#ffb000",
+              arr: "#3fd0c0",
+              red: "#d9382b",
+            }[cur];
+            const el = $("p-" + cur);
+            el.classList.remove("enter");
+            fit();
+            void el.offsetWidth;
+            el.classList.add("enter");
+          };
+          const old = prev && $("p-" + prev);
+          if (old && FADE && old.animate) {
+            const a = old.animate([{ opacity: 1 }, { opacity: 0 }], {
+              duration: 200,
+              easing: "ease-in",
+              fill: "forwards",
+            });
+            a.onfinish = () => {
+              show();
+              a.cancel();
+            };
+          } else show();
+        }
+        const n =
+          DATA.notice && iso(now).slice(0, 10) <= DATA.notice.until
+            ? DATA.notice.text +
+              (DATA.notice.textEn ? "  •  " + DATA.notice.textEn : "") +
+              "  •  "
+            : "";
+        const age = ageDays(DATA),
+          old = age !== null && age > STALE_DAYS,
+          oldTxt = old
+            ? "⚠ ตารางตรวจล่าสุดเมื่อ " +
+              DATA.checked +
+              " อาจล้าสมัย / Timetable last checked " +
+              DATA.checked +
+              ", may be out of date  •  "
+            : "";
+        put(
+          "ticker",
+          oldTxt +
+            n +
+            "เวลาตามตาราง ไม่ใช่ตำแหน่งรถจริง โปรดฟังประกาศจากเจ้าหน้าที่  •  Times follow the timetable, not live train positions. Please listen to staff announcements." +
+            (st === "hualamphong" && DATA.out.some((r) => !r[5])
+              ? "  •  ยังไม่มีเวลาหัวลำโพงของขบวน / No Hua Lamphong departure time: " +
+                DATA.out
+                  .filter((r) => !r[5])
+                  .map((r) => r[0])
+                  .join(", ")
+              : "") +
+            (st === "hualamphong" && DATA.back.some((r) => !r[5])
+              ? "  •  ยังไม่มีเวลาเข้าหัวลำโพงของขบวน / No Hua Lamphong arrival time: " +
+                DATA.back
+                  .filter((r) => !r[5])
+                  .map((r) => r[0])
+                  .join(", ")
+              : "") +
+            (stale ? "  •  ข้อมูลอาจไม่อัปเดต / Data may be out of date" : ""),
+        );
+      }
+      function fit() {
+        try {
+          const de = document.documentElement,
+            pg = document.querySelector(".pg:not([hidden])");
+          if (!pg) return;
+          de.style.fontSize = "";
+          document.body.classList.remove("compact");
+          const base = parseFloat(getComputedStyle(de).fontSize),
+            gp = pg.querySelector(".grp"),
+            ok = () =>
+              pg.scrollHeight <= pg.clientHeight + 1 &&
+              pg.scrollWidth <= pg.clientWidth + 1 &&
+              (!gp ||
+                gp.getBoundingClientRect().right <=
+                  pg.getBoundingClientRect().right - 20),
+            setK = (k) => pg.style.setProperty("--k", k);
+          if (pg.id === "p-next") {
+            let lo = 0.3,
+              hi = 1.8;
+            setK(hi);
+            if (!ok()) {
+              for (let i = 0; i < 9; i++) {
+                const m = (lo + hi) / 2;
+                setK(m);
+                if (ok()) lo = m;
+                else hi = m;
+              }
+              setK(Math.floor(lo * 50) / 50);
+            }
+          }
+          if (ok()) return;
+          const go = (min) => {
+            for (let sc = 1; sc >= min; sc *= 0.95) {
+              de.style.fontSize = base * sc + "px";
+              if (ok()) return sc;
+            }
+            return 0;
+          };
+          if (!go(0.5)) {
+            document.body.classList.add("compact");
+            const sc = go(0.3) || 0.3;
+            de.style.fontSize = base * sc + "px";
+          }
+        } catch (e) {}
+      }
+      addEventListener("resize", fit);
+      const load = () =>
+        fetch("trains.json", { cache: "no-store" })
+          .then((r) => {
+            if (!r.ok) throw 0;
+            return r.json();
+          })
+          .then((j) => {
+            DATA = j;
+            stale = false;
+          });
+      function start() {
+        syncTime()
+          .then(load)
+          .then(() => {
+            tick();
+            fit();
+            setInterval(() => {
+              tick();
+              fit();
+            }, 1000);
+            setInterval(() => load().catch(() => (stale = true)), 60000);
+          })
+          .catch(() => {
+            $("station").textContent = "โหลดตารางไม่สำเร็จ กำลังลองใหม่";
+            setTimeout(start, 15000);
+          });
+      }
+      const awake = () => navigator.wakeLock?.request("screen").catch(() => {});
+      document.onclick = (e) => {
+        if (!e.target.closest("a")) {
+          if (SOUND && actx && actx.state !== "running") {
+            clickedSound = true;
+            actx.resume().then(() => {
+              chime();
+              $("snd").hidden = true;
+            });
+          }
+          document.documentElement.requestFullscreen?.();
+          awake();
+        }
+      };
+      document.onvisibilitychange = () => {
+        if (!document.hidden) awake();
+      };
+      try {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      } catch (e) {}
+      awake();
+      start();
+    </script>
+  </body>
+</html>
