@@ -48,98 +48,155 @@
         border-radius: 6px;
         max-width: 96vw;
       }
-      #emgBox {
-        background: #b5121b;
-        color: #fff;
-        border-color: #b5121b;
-        font-weight: 600;
-        font-size: 1.1rem;
-        white-space: pre-wrap;
-      }
+      /* ทิศทาง: ป้ายสถานีรถไฟ ตรงไปตรงมา แม่นยำ | กลางเป็นเทา สีแดงรถธรรมดาใช้เท่าที่จำเป็น | จุดเด่นเดียวคือป้ายขบวนถัดไป | ลายเซ็นคือเส้นทางสถานี */
       :root {
-        --ink: #17324d;
-        --bg: #f3f7f9;
-        --card: #fff;
-        --sky: #dcecf5;
-        --line: #d5e0e8;
-        --red: #c8462f;
-        --amber: #ffc857;
+        --bg: #f4f5f7;
+        --surface: #fff;
+        --ink: #171a1f;
+        --ink2: #444b55;
+        --mut: #69717d;
+        --line: #171a1f1a;
+        --acc: #b42318;
+        --warn: #8f5200;
+        --blue: #1d5fa8;
+        --e: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E");
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --ink: #e6eef5;
-          --bg: #0d1722;
-          --card: #172534;
-          --sky: #1d3346;
-          --line: #2d4256;
-          --red: #ef7a62;
+          --bg: #0f1115;
+          --surface: #171a20;
+          --ink: #eceef1;
+          --ink2: #c3c8d0;
+          --mut: #8f96a1;
+          --line: #ffffff1a;
+          --acc: #f0685c;
+          --warn: #e9b566;
+          --blue: #83b4ee;
         }
       }
       * {
         box-sizing: border-box;
         margin: 0;
       }
+      [hidden] {
+        display: none !important;
+      }
       body {
         font-family: "IBM Plex Sans Thai", sans-serif;
         background: var(--bg);
         color: var(--ink);
-        padding: 20px 14px;
-        line-height: 1.6;
+        padding: 0 16px 32px;
+        line-height: 1.5;
+        font-variant-numeric: tabular-nums;
       }
       main {
         max-width: 680px;
         margin: auto;
         display: grid;
-        gap: 14px;
+        gap: 16px;
       }
       h1 {
-        font-size: 1.5rem;
+        font-size: 1.125rem;
+        font-weight: 600;
       }
       h2 {
         font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 8px;
       }
       small {
-        opacity: 0.75;
+        font-size: 0.8125rem;
+        color: var(--mut);
+      }
+      b {
+        font-weight: 600;
       }
       a {
         color: inherit;
       }
-      [hidden] {
-        display: none !important;
-      }
-      button {
+      button,
+      select,
+      input {
         font: inherit;
         color: inherit;
-        background: var(--card);
+        background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 9px 14px;
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+      button {
         cursor: pointer;
+        transition:
+          background-color 0.16s var(--e),
+          transform 0.16s var(--e);
+      }
+      button:active,
+      a.btn:active,
+      .chip:active {
+        transform: scale(0.98);
       }
       button:focus-visible,
-      a:focus-visible {
-        outline: 3px solid var(--amber);
-      }
-      button[aria-pressed="true"] {
-        border: 2px solid var(--ink);
-        font-weight: 600;
+      a:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--acc);
+        outline-offset: 2px;
       }
       header {
         display: flex;
         justify-content: space-between;
-        align-items: end;
-        gap: 8px;
-        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+        padding: 20px 0 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      header small {
+        display: block;
+        font-size: 0.75rem;
       }
       #clock {
-        font-size: 1.3rem;
-        font-variant-numeric: tabular-nums;
-        font-weight: 600;
+        font-size: 1rem;
+        white-space: nowrap;
+        color: var(--ink2);
       }
       .ways {
+        position: relative;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        background: var(--line);
+        border-radius: 10px;
+        padding: 2px;
+      }
+      .ways::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        bottom: 2px;
+        left: 2px;
+        width: calc(50% - 2px);
+        background: var(--surface);
+        border-radius: 8px;
+        transition: transform 0.24s var(--e);
+      }
+      .ways.back::before {
+        transform: translateX(100%);
+      }
+      .ways button {
+        position: relative;
+        background: transparent;
+        border: 0;
+        font-size: 0.875rem;
+        color: var(--mut);
+      }
+      .ways button[aria-pressed="true"] {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) {
+        .ways::before {
+          background: #343b47;
+        }
       }
       .chips {
         display: flex;
@@ -148,155 +205,173 @@
         margin-top: 8px;
       }
       .chip {
-        border-radius: 99px;
-        padding: 4px 12px;
-        font-size: 0.85rem;
-        text-decoration: none;
-        background: var(--card);
+        background: transparent;
         border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 4px 12px;
+        font-size: 0.8125rem;
+        text-decoration: none;
+        color: var(--ink2);
       }
       .chip[aria-pressed="true"] {
         background: var(--ink);
+        border-color: var(--ink);
         color: var(--bg);
       }
+      .cols,
+      .left,
+      .right {
+        display: grid;
+        gap: 16px;
+        align-content: start;
+        min-width: 0;
+      }
+      @media (min-width: 960px) {
+        main {
+          max-width: 1040px;
+        }
+        .cols {
+          grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+          gap: 32px;
+        }
+      }
+      /* ป้ายขบวนถัดไป */
       .board {
-        background: #0c1826;
-        color: #fff;
-        border-radius: 18px;
+        --c: #aab1bc;
+        background: #171d26;
+        color: #f2f3f5;
+        border-radius: 16px;
         overflow: hidden;
-        text-align: center;
-        --c: #8296aa;
-        --on: #0c1826;
-        scroll-margin-top: 10px;
+        scroll-margin-top: 12px;
+        border-top: 4px solid var(--c);
+      }
+      .s-open {
+        --c: #63bfae;
+      }
+      .s-board {
+        --c: #efb04c;
+      }
+      .s-final {
+        --c: #e5544a;
+      }
+      .s-go {
+        --c: #7fb0ea;
+      }
+      .s-arr {
+        --c: #57c08c;
+      }
+      .s-late {
+        --c: #ee8f52;
+      }
+      .s-cancel {
+        --c: #e5544a;
       }
       .flag {
-        background: var(--c);
-        color: var(--on);
-        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 16px 20px 0;
       }
-      .flag b {
-        display: block;
-        font:
-          600 clamp(2rem, 11vw, 3.8rem)/1.15 ui-monospace,
-          monospace;
-        letter-spacing: 0.04em;
-      }
-      .flag span {
-        font-size: 1.15rem;
+      #thai {
+        font-size: 1.5rem;
         font-weight: 600;
+        color: var(--c);
+        line-height: 1.3;
+      }
+      #en {
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: #aab1bc;
+        text-transform: lowercase;
+        display: block;
+        white-space: nowrap;
+      }
+      #en::first-letter {
+        text-transform: uppercase;
+      }
+      .s-final .flag {
+        background: #9f221b;
+        padding-bottom: 12px;
+      }
+      .s-final #thai,
+      .s-final #en {
+        color: #fff;
+      }
+      .s-final #thai::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #fff;
+        margin-right: 8px;
+        animation: live 1.4s var(--e) infinite;
+      }
+      @keyframes live {
+        50% {
+          opacity: 0.2;
+        }
       }
       .info {
-        padding: 14px 16px 16px;
+        padding: 8px 20px 20px;
+      }
+      #nextTitle {
+        font-size: 0.875rem;
+        color: #aab1bc;
+      }
+      .info.swap > * {
+        animation: rise 0.24s var(--e) both;
       }
       .times {
         display: flex;
-        justify-content: center;
-        gap: 44px;
-        margin: 6px 0;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 12px;
+        font-size: 0.8125rem;
+        color: #aab1bc;
+      }
+      .times > div:last-child {
+        text-align: right;
       }
       .times b {
         display: block;
-        font-size: 2rem;
-        font-variant-numeric: tabular-nums;
-        line-height: 1.2;
+        font-size: 2.75rem;
+        line-height: 1.15;
+        color: #fff;
+      }
+      .count {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        border-top: 1px solid #ffffff1f;
+        margin-top: 8px;
+        padding-top: 12px;
+        color: #aab1bc;
+        font-size: 0.875rem;
       }
       .big {
-        font-size: clamp(2.6rem, 13vw, 4.2rem);
+        font-size: 1.875rem;
         font-weight: 600;
-        color: #ffc857;
-        font-variant-numeric: tabular-nums;
-        line-height: 1.2;
-      }
-      .board ol {
-        display: flex;
-        gap: 6px;
-        list-style: none;
-        padding: 0;
-        margin: 12px 0 8px;
-        font-size: 0.85rem;
-      }
-      .board li {
-        flex: 1;
-      }
-      .board li::before {
-        content: "";
-        display: block;
-        height: 10px;
-        border-radius: 5px;
-        margin-bottom: 4px;
-        background: linear-gradient(
-          90deg,
-          var(--c) calc(var(--f, 0) * 100%),
-          #ffffff2e 0
-        );
-      }
-      .board button {
-        background: transparent;
-        color: #fff;
-        border-color: #ffffff66;
-        margin: 8px 4px 0;
-      }
-      .s-open {
-        --c: #3fd0c0;
-      }
-      .s-board {
-        --c: #ffc857;
-      }
-      .s-final {
-        --c: #d9382b;
-        --on: #fff;
-      }
-      .s-go {
-        --c: #4d94ff;
-      }
-      .s-arr {
-        --c: #4cc57a;
-      }
-      .s-late {
-        --c: #ff8c32;
-      }
-      .s-cancel {
-        --c: #d9382b;
-        --on: #fff;
-      }
-      .s-final .flag {
-        position: relative;
-        isolation: isolate;
-      }
-      .s-final .flag::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: #fff;
-        z-index: -1;
-        animation: op 1.4s ease-in-out infinite;
-      }
-      @keyframes op {
-        0%,
-        100% {
-          opacity: 0;
-        }
-        50% {
-          opacity: 0.35;
-        }
+        color: var(--c);
       }
       .scene {
         position: relative;
-        height: 150px;
-        border-radius: 18px;
+        height: 88px;
+        margin-top: 4px;
         overflow: hidden;
-        background: var(--sky);
       }
       .sleepers {
         position: absolute;
         left: 0;
         width: 200%;
-        bottom: 36px;
-        height: 5px;
+        bottom: 28px;
+        height: 2px;
         background: repeating-linear-gradient(
           90deg,
-          var(--ink) 0 14px,
-          transparent 14px 20px
+          #ffffff55 0 16px,
+          #ffffff22 16px 24px
         );
         animation: go 3s linear infinite paused;
       }
@@ -313,10 +388,10 @@
       }
       .train {
         position: absolute;
-        bottom: 41px;
-        --w: min(330px, 76%);
+        bottom: 30px;
+        --w: min(250px, 70%);
         width: var(--w);
-        left: calc(var(--p, 0) * (100% - var(--w) - 20px) + 10px);
+        left: calc(var(--p, 0) * (100% - var(--w)));
         transition: left 1s linear;
       }
       .back .train svg {
@@ -324,118 +399,353 @@
       }
       .stops {
         position: absolute;
-        bottom: 6px;
-        left: 14px;
-        right: 14px;
+        bottom: 0;
+        left: 0;
+        right: 0;
         display: flex;
         justify-content: space-between;
-        font-size: 0.85rem;
+        font-size: 0.75rem;
+        color: #aab1bc;
+      }
+      .stops span {
+        position: relative;
+        padding-top: 4px;
+      }
+      .stops span::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        margin-left: -4px;
+        border-radius: 50%;
+        background: #171d26;
+        border: 2px solid #aab1bc;
+      }
+      .board ol {
+        display: flex;
+        gap: 4px;
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 12px;
+        font-size: 0.75rem;
+        color: #aab1bc;
+      }
+      .board li {
+        flex: 1;
+      }
+      .board li::before {
+        content: "";
+        display: block;
+        height: 4px;
+        border-radius: 2px;
+        margin-bottom: 6px;
+        background: linear-gradient(
+          90deg,
+          var(--c) calc(var(--f, 0) * 100%),
+          #ffffff24 0
+        );
+      }
+      #where {
+        font-size: 0.875rem;
+      }
+      .board small {
+        display: block;
+        color: #8f97a3;
+        font-size: 0.75rem;
+        margin-top: 4px;
+      }
+      .acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .acts button,
+      .acts a.btn {
+        background: transparent;
+        color: #f2f3f5;
+        border: 1px solid #ffffff40;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 0.875rem;
+        text-decoration: none;
+        transition:
+          background-color 0.16s var(--e),
+          transform 0.16s var(--e);
+      }
+      .acts > *:hover {
+        background: #ffffff14;
+      }
+      em {
+        font-style: normal;
+        font-size: 0.6875rem;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 6px;
+        color: var(--mut);
+        white-space: nowrap;
+        margin-left: 4px;
+      }
+      em.air {
+        color: var(--blue);
+        border-color: currentColor;
+      }
+      em.unc {
+        color: var(--warn);
+        border-color: currentColor;
+        border-style: dashed;
+      }
+      em.ok {
+        color: #2e8b57;
+        border-color: currentColor;
+      }
+      .board em {
+        color: #f2f3f5;
+        border-color: #ffffff40;
+        margin: 0 4px 0 0;
+      }
+      #uncLine:not(:empty),
+      #stale,
+      #emgBox,
+      .warn {
+        position: relative;
+        padding-left: 24px;
+      }
+      #uncLine:not(:empty)::before,
+      #stale::before,
+      #emgBox::before,
+      .warn::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.25em;
+        width: 16px;
+        height: 16px;
+        background: currentColor;
+        -webkit-mask: var(--ic) center/contain no-repeat;
+        mask: var(--ic) center/contain no-repeat;
+      }
+      #uncLine {
+        color: #e9b566;
+        font-size: 0.8125rem;
+        margin-top: 8px;
+      }
+      /* กล่องแจ้งเตือนและเครื่องมือ */
+      .box,
+      #alt {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      #stale,
+      #emgBox {
+        padding-left: 44px;
+        font-size: 0.875rem;
+      }
+      #stale::before,
+      #emgBox::before {
+        left: 16px;
+        top: 18px;
+      }
+      #stale {
+        color: var(--warn);
+      }
+      #emgBox {
+        background: #9f221b;
+        color: #fff;
+        border-color: #9f221b;
         font-weight: 600;
+        white-space: pre-wrap;
+      }
+      #notice {
+        font-size: 0.875rem;
+        color: var(--ink2);
+      }
+      #alt h2 {
+        color: var(--acc);
+      }
+      #alt ol {
+        padding-left: 20px;
+        font-size: 0.875rem;
+      }
+      #alt p {
+        font-size: 0.8125rem;
+        color: var(--mut);
+        margin-top: 8px;
+      }
+      .planrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+      .pick {
+        border-top: 1px solid var(--line);
+        padding: 12px 0 0;
+        margin-top: 12px;
+        font-size: 0.9375rem;
+        animation: rise 0.24s var(--e);
+      }
+      .pick small {
+        display: block;
+      }
+      .pick.alt2 {
+        color: var(--ink2);
+      }
+      /* ตารางเวลา: เส้นทางสถานี */
+      .tt > small {
+        display: block;
+        margin-bottom: 8px;
+      }
+      .tt > small em {
+        margin-left: 0;
       }
       .row {
         display: grid;
-        grid-template-columns: 4.5em 1fr auto;
-        gap: 8px;
+        grid-template-columns: 4.25rem 12px minmax(0, 1fr) auto;
+        gap: 12px;
         width: 100%;
         text-align: left;
-        margin-top: 6px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        padding: 12px 8px;
+      }
+      button.row:hover {
+        background: var(--surface);
+      }
+      .row.head {
+        font-size: 0.75rem;
+        color: var(--mut);
+        padding: 4px 8px;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+      }
+      .when b {
+        display: block;
+        font-size: 1.25rem;
+        line-height: 1.3;
+      }
+      .when small,
+      .who small {
+        display: block;
+      }
+      .who b {
+        font-weight: 600;
+      }
+      .rail {
+        position: relative;
+      }
+      .rail::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: -12px;
+        bottom: -24px;
+        width: 2px;
+        background: var(--line);
+      }
+      .rail::after {
+        content: "";
+        position: absolute;
+        left: 1px;
+        top: 7px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--mut);
+      }
+      .row.isair .rail::after {
+        border-color: var(--blue);
+      }
+      .pill {
+        font-size: 0.8125rem;
+        color: var(--mut);
+        white-space: nowrap;
+        padding-top: 2px;
+      }
+      .row.next {
+        background: var(--surface);
+      }
+      .row.next .rail::after {
+        background: var(--acc);
+        border-color: var(--acc);
+      }
+      .row.next .pill {
+        color: var(--acc);
+        font-weight: 600;
       }
       .row.done,
       .row.off,
       .row.move {
         opacity: 0.55;
       }
-      .row.cancel {
-        color: var(--red);
+      .row.cancel .when b {
+        text-decoration: line-through;
       }
-      .row.next {
-        border: 2px solid #e6a817;
-        font-weight: 600;
-        opacity: 1;
+      .row.cancel .pill,
+      .who .warn {
+        color: var(--acc);
       }
-      .extra {
-        grid-column: 2/-1;
+      .row[aria-pressed="true"] {
+        box-shadow: inset 0 0 0 1px var(--line);
       }
-      .warn {
-        grid-column: 1/-1;
-        font-size: 0.8rem;
-        color: var(--red);
+      .now {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--acc);
+        font-size: 0.75rem;
+        padding: 4px 8px;
+      }
+      .now::after {
+        content: "";
+        height: 1px;
+        background: currentColor;
+        flex: 1;
       }
       .past {
         width: 100%;
-        margin-top: 6px;
-        font-size: 0.85rem;
+        margin: 8px 0 4px;
+        font-size: 0.8125rem;
+        color: var(--mut);
         background: transparent;
-        border-style: dashed;
       }
-      .head {
-        font-size: 0.8rem;
-        opacity: 0.7;
-        padding: 0 15px;
-        margin-top: 6px;
+      #table.enter .row {
+        animation: rise 0.24s var(--e) both;
+        animation-delay: calc(var(--i, 0) * 30ms);
       }
-      .box {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 14px 16px;
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
       }
-      #notice {
-        border-color: var(--red);
+      .facts {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        font-size: 0.875rem;
+        color: var(--ink2);
+        display: grid;
+        gap: 8px;
       }
-      em {
-        font-style: normal;
-        font-size: 0.75rem;
-        font-weight: 600;
-        background: #ffc857;
-        color: #17324d;
-        border-radius: 5px;
-        padding: 1px 6px;
-        white-space: nowrap;
+      .facts h2 {
+        margin: 0;
+        color: var(--ink);
       }
-      em.air {
-        background: #2f6fdb;
-        color: #fff;
+      #reportLink {
+        justify-self: start;
       }
-      em.unc {
+      #demo {
+        justify-self: start;
+        font-size: 0.8125rem;
+        color: var(--mut);
         background: transparent;
-        border: 1px dashed var(--red);
-        color: var(--red);
-      }
-      em.ok {
-        background: #2e8b57;
-        color: #fff;
-      }
-      #uncLine {
-        color: #ffc857;
-        font-size: 0.9rem;
-        font-weight: 600;
-        margin-top: 4px;
-      }
-      #stale {
-        border-color: var(--red);
-        color: var(--red);
-        font-weight: 600;
-      }
-      #alt {
-        background: var(--card);
-        border: 3px solid #d9382b;
-        border-radius: 16px;
-        overflow: hidden;
-        scroll-margin-top: 10px;
-      }
-      #alt h2 {
-        background: #d9382b;
-        color: #fff;
-        padding: 10px 16px;
-        font-size: 1.2rem;
-      }
-      #alt ol {
-        padding: 10px 16px 4px 36px;
-      }
-      #alt p {
-        padding: 0 16px 12px;
-        font-size: 0.85rem;
       }
       #toast {
         position: fixed;
@@ -444,504 +754,34 @@
         bottom: calc(12px + env(safe-area-inset-bottom, 0px));
         max-width: 460px;
         margin: auto;
-        background: #fff;
-        color: #17324d;
-        border-top: 8px solid #d9382b;
-        border-radius: 14px;
-        padding: 12px 16px 14px;
-        box-shadow: 0 8px 30px #0006;
-        z-index: 20;
-        animation: up 0.7s var(--spring);
-      }
-      #toast b {
-        font-size: 1.15rem;
-        color: #c22d22;
-      }
-      #toast button {
-        background: #fff;
-      }
-      #tGo {
-        background: #d9382b !important;
-        color: #fff;
-        border-color: #d9382b;
-      }
-      @keyframes up {
-        from {
-          transform: translateY(120%);
-        }
-      }
-      :root {
-        --spring: cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
-      @supports (animation-timing-function: linear(0, 1)) {
-        :root {
-          --spring: linear(
-            0,
-            0.08,
-            0.27 8%,
-            0.58 17%,
-            0.82 26%,
-            0.96 35%,
-            1.03 45%,
-            1.04 52%,
-            1.02 65%,
-            1 80%,
-            1
-          );
-        }
-      }
-      button,
-      .chip,
-      .board a.btn {
-        transition: transform 0.5s var(--spring);
-      }
-      button:active,
-      .chip:active,
-      .board a.btn:active {
-        transform: scale(0.95);
-        transition-duration: 0.08s;
-      }
-      .pick {
-        animation: pick 0.5s var(--spring);
-      }
-      @keyframes pick {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before {
-          animation: none !important;
-          transition: none !important;
-        }
-        .s-final .flag::before {
-          opacity: 0.2;
-        }
-      }
-      .board a.btn {
-        display: inline-block;
-        color: #fff;
-        border: 1px solid #ffffff66;
-        border-radius: 10px;
-        padding: 9px 14px;
-        margin: 8px 4px 0;
-        text-decoration: none;
-        background: #06c75533;
-      }
-      .planrow {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        align-items: center;
-        margin: 8px 0;
-      }
-      .planrow select,
-      .planrow input {
-        font: inherit;
-        color: inherit;
-        background: var(--bg);
+        background: var(--surface);
+        color: var(--ink);
         border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 6px 10px;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 8px 24px #0003;
+        z-index: 20;
+        animation: rise 0.24s var(--e);
       }
-      .pick {
-        border-left: 5px solid #2e8b57;
-        background: var(--bg);
-        border-radius: 8px;
-        padding: 8px 12px;
-        margin-top: 8px;
+      #toast p {
+        font-size: 0.875rem;
+        color: var(--ink2);
+        margin: 4px 0 12px;
       }
-      .pick.alt2 {
-        border-left-color: var(--line);
-      }
-      .pick small {
-        display: block;
-      }
-      #reportLink {
-        justify-self: start;
-      }
-      /* ---- ดีไซน์หน้าหลัก: โทนรถไฟไทย (แดงรถธรรมดา กรมท่า เหลืองไฟสัญญาณ) ---- */
-      :root {
-        --ink: #14243a;
-        --bg: #eef2f6;
-        --card: #fff;
-        --line: #dbe3ec;
-        --red: #b8322a;
-        --green: #1f8a5b;
-        --blue: #2563c9;
-        --amber: #f2b134;
-        --sky: #dbeaf5;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --ink: #e8eef6;
-          --bg: #0b1420;
-          --card: #121f31;
-          --line: #243650;
-          --red: #f07468;
-          --green: #4ccd8f;
-          --blue: #6ea8ff;
-          --sky: #1b3148;
-        }
-      }
-      body {
-        padding: 0 14px 28px;
-      }
-      main {
-        gap: 16px;
-      }
-      h2 {
-        font-size: 1.1rem;
-        margin-bottom: 6px;
-      }
-      header {
-        margin: 0 -14px;
-        padding: 14px 16px 12px;
-        background: var(--red);
-        color: #fff;
-        align-items: center;
-        border-radius: 0 0 18px 18px;
-      }
-      @media (prefers-color-scheme: dark) {
-        header {
-          background: #8e241e;
-        }
-      }
-      header h1 {
-        font-size: 1.25rem;
-        line-height: 1.3;
-      }
-      header small {
-        opacity: 0.85;
-        font-size: 0.72rem;
-        display: block;
-      }
-      #clock {
-        background: #0000002e;
-        border-radius: 10px;
-        padding: 2px 12px;
-        font-size: 1.05rem;
-      }
-      .ways {
-        position: relative;
-        gap: 0;
-        background: var(--line);
-        border-radius: 14px;
-        padding: 4px;
-      }
-      .ways::before {
-        content: "";
-        position: absolute;
-        top: 4px;
-        bottom: 4px;
-        left: 4px;
-        width: calc(50% - 4px);
-        background: var(--card);
-        border-radius: 11px;
-        box-shadow: 0 1px 4px #0002;
-        transition: transform 0.55s var(--spring);
-      }
-      .ways.back::before {
-        transform: translateX(100%);
-      }
-      .ways button {
-        position: relative;
-        background: transparent;
-        border: 0;
-        font-size: 0.9rem;
-        padding: 9px 4px;
-      }
-      .ways button[aria-pressed="true"] {
-        border: 0;
-      }
-      .chip {
-        box-shadow: 0 1px 2px #0000000d;
-      }
-      .cols {
-        display: grid;
-        gap: 16px;
-      }
-      .left,
-      .right {
-        display: grid;
-        gap: 16px;
-        align-content: start;
-        min-width: 0;
+      body:has(#toast:not([hidden])) {
+        padding-bottom: 200px;
       }
       @media (min-width: 960px) {
-        main {
-          max-width: 1060px;
-        }
-        .cols {
-          grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-        }
-        header {
-          border-radius: 0 0 22px 22px;
+        #toast {
+          left: auto;
+          right: 24px;
+          margin: 0;
+          width: 360px;
         }
       }
-      .board {
-        background: #0f2036;
-        border-radius: 22px;
-        box-shadow: 0 10px 30px #0f203633;
-      }
-      .info {
-        position: relative;
-        padding-top: 20px;
-      }
-      .info::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 18px;
-        right: 18px;
-        border-top: 2px dashed #ffffff38;
-      }
-      .info::after {
-        content: "";
-        position: absolute;
-        top: -11px;
-        left: -11px;
-        right: -11px;
-        height: 22px;
-        background:
-          radial-gradient(circle at 11px 11px, var(--bg) 11px, #0000 11.5px),
-          radial-gradient(
-            circle at calc(100% - 11px) 11px,
-            var(--bg) 11px,
-            #0000 11.5px
-          );
-        pointer-events: none;
-      }
-      .info.swap > * {
-        animation: rowin 0.5s var(--spring) both;
-      }
-      @keyframes rowin {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-      }
-      .times {
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        align-items: end;
-        gap: 14px;
-        margin: 10px 6px;
-      }
-      .times > div:first-child {
-        grid-area: 1/1;
-        text-align: left;
-      }
-      .times > div:last-child {
-        grid-area: 1/3;
-        text-align: right;
-      }
-      .times::after {
-        content: "";
-        grid-area: 1/2;
-        height: 12px;
-        margin-bottom: 12px;
-        background:
-          radial-gradient(circle, #fff 5px, #0000 6px) left/12px 12px no-repeat,
-          radial-gradient(circle, var(--amber) 5px, #0000 6px) right/12px 12px
-            no-repeat,
-          linear-gradient(#ffffff55, #ffffff55) center/100% 2px no-repeat;
-      }
-      .times b {
-        font-size: 2.3rem;
-      }
-      .scene {
-        border: 1px solid var(--line);
-      }
-      .box,
-      #alt {
-        box-shadow: 0 1px 3px #0000000f;
-      }
-      .box {
-        border-radius: 18px;
-      }
-      #planOut .pick {
-        border-radius: 12px;
-      }
-      .tt {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 16px 12px;
-        box-shadow: 0 1px 3px #0000000f;
-      }
-      .row {
-        grid-template-columns: 4.4rem 14px minmax(0, 1fr) auto;
-        gap: 10px;
-        margin: 0;
-        align-items: stretch;
-        border: 0;
-        border-radius: 12px;
-        background: transparent;
-        padding: 10px 6px;
-      }
-      .row.head {
-        padding: 4px 6px;
-        opacity: 0.6;
-      }
-      button.row:hover {
-        background: var(--bg);
-      }
-      .when b {
-        display: block;
-        font-size: 1.25rem;
-        font-variant-numeric: tabular-nums;
-        line-height: 1.3;
-      }
-      .when small,
-      .who small {
-        display: block;
-        font-size: 0.76rem;
-      }
-      .rail {
-        position: relative;
-      }
-      .rail::before {
-        content: "";
-        position: absolute;
-        left: 6px;
-        top: -10px;
-        bottom: -10px;
-        width: 2px;
-        background: var(--line);
-      }
-      .rail::after {
-        content: "";
-        position: absolute;
-        left: 1px;
-        top: 6px;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--card);
-        border: 3px solid var(--red);
-      }
-      .row.isair .rail::after {
-        border-color: var(--blue);
-      }
-      .row.next .rail::after {
-        background: var(--amber);
-        border-color: var(--amber);
-      }
-      .who b {
-        margin-right: 4px;
-      }
-      .who .warn {
-        color: var(--red);
-        opacity: 1;
-      }
-      .extra {
-        grid-column: auto;
-      }
-      .pill {
-        align-self: start;
-        font-size: 0.75rem;
-        font-weight: 600;
-        border-radius: 99px;
-        padding: 3px 10px;
-        background: var(--bg);
-        white-space: nowrap;
-      }
-      .row.next {
-        border: 0;
-        background: color-mix(in srgb, var(--amber) 16%, transparent);
-        box-shadow: inset 0 0 0 2px var(--amber);
-      }
-      .row.next .pill {
-        background: var(--amber);
-        color: #14243a;
-      }
-      .row.boarding .pill::before {
-        content: "";
-        display: inline-block;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--red);
-        margin-right: 5px;
-        animation: ping 1.4s ease-out infinite;
-      }
-      @keyframes ping {
-        0% {
-          box-shadow: 0 0 0 0 var(--red);
-        }
-        100% {
-          box-shadow: 0 0 0 7px #0000;
-        }
-      }
-      .row.move .pill {
-        background: color-mix(in srgb, var(--blue) 18%, transparent);
-      }
-      .row.done .pill {
-        background: color-mix(in srgb, var(--green) 18%, transparent);
-      }
-      .row.cancel .pill {
-        background: var(--red);
-        color: #fff;
-      }
-      .row.cancel .when b {
-        text-decoration: line-through;
-      }
-      .now {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--red);
-        font-size: 0.75rem;
-        font-weight: 600;
-        padding: 2px 6px;
-      }
-      .now::before,
-      .now::after {
-        content: "";
-        height: 2px;
-        background: var(--red);
-        flex: 1;
-        border-radius: 2px;
-      }
-      .now::before {
-        max-width: 24px;
-      }
-      .past {
-        border-radius: 12px;
-        margin: 0 0 6px;
-      }
-      #table.enter .row {
-        animation: rowin 0.45s var(--spring) both;
-        animation-delay: calc(var(--i, 0) * 35ms);
-      }
-      em {
-        border-radius: 99px;
-        padding: 1px 8px;
-        background: color-mix(in srgb, var(--amber) 30%, transparent);
-        color: var(--ink);
-      }
-      em.air {
-        background: color-mix(in srgb, var(--blue) 18%, transparent);
-        color: var(--blue);
-      }
-      em.unc {
-        background: transparent;
-      }
-      @media (prefers-color-scheme: dark) {
-        .ways::before {
-          background: #3b5580;
-        }
-      }
-      .board em {
-        background: var(--amber);
-        color: #14243a;
-      }
-      .board em.air {
-        background: #2f7df6;
-        color: #fff;
+      #tGo {
+        background: var(--ink);
+        color: var(--bg);
       }
       @media (prefers-reduced-motion: reduce) {
         *,
@@ -995,228 +835,244 @@
         <div class="left">
           <section class="board s-sched" id="board">
             <div class="flag" aria-live="polite">
-              <b id="en">LOADING</b><span id="thai"></span>
+              <span id="thai"></span><b id="en">LOADING</b>
             </div>
             <div class="info">
               <div id="nextTitle"></div>
-              <div id="where"></div>
               <div class="times">
                 <div><span data-t="dep"></span><b id="tDep">--:--</b></div>
                 <div><span data-t="arr"></span><b id="tArr">--:--</b></div>
               </div>
-              <div id="bigLabel"></div>
-              <div class="big" id="big">--:--:--</div>
+              <div class="count">
+                <span id="bigLabel"></span
+                ><span class="big" id="big">--:--:--</span>
+              </div>
+              <div id="app">
+                <div class="scene">
+                  <div class="sleepers"></div>
+                  <div class="train" id="train">
+                    <svg
+                      viewBox="0 0 332 50"
+                      width="100%"
+                      aria-label="รถไฟ 4 ตู้"
+                    >
+                      <rect
+                        x="0"
+                        y="10"
+                        width="76"
+                        height="30"
+                        rx="4"
+                        fill="#f6e7bd"
+                      />
+                      <path d="M0 28h76v12h-76z" fill="#c8462f" />
+                      <path d="M3 7h70l3 5h-76z" fill="#7b8c9c" />
+                      <path
+                        d="M14 17h9v9h-9zM27 17h9v9h-9zM40 17h9v9h-9zM53 17h9v9h-9z"
+                        fill="#17324d"
+                      />
+                      <path d="M3 16h7v24h-7zM66 16h7v24h-7z" fill="#8f3021" />
+                      <path d="M76 34h5v4h-5z" fill="#556" />
+                      <circle
+                        cx="12"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="24"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="52"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="64"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="81"
+                        y="10"
+                        width="76"
+                        height="30"
+                        rx="4"
+                        fill="#f6e7bd"
+                      />
+                      <path d="M81 28h76v12h-76z" fill="#c8462f" />
+                      <path d="M84 7h70l3 5h-76z" fill="#7b8c9c" />
+                      <path
+                        d="M95 17h9v9h-9zM108 17h9v9h-9zM121 17h9v9h-9zM134 17h9v9h-9z"
+                        fill="#17324d"
+                      />
+                      <path
+                        d="M84 16h7v24h-7zM147 16h7v24h-7z"
+                        fill="#8f3021"
+                      />
+                      <path d="M157 34h5v4h-5z" fill="#556" />
+                      <circle
+                        cx="93"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="105"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="133"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="145"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="162"
+                        y="10"
+                        width="76"
+                        height="30"
+                        rx="4"
+                        fill="#f6e7bd"
+                      />
+                      <path d="M162 28h76v12h-76z" fill="#c8462f" />
+                      <path d="M165 7h70l3 5h-76z" fill="#7b8c9c" />
+                      <path
+                        d="M176 17h9v9h-9zM189 17h9v9h-9zM202 17h9v9h-9zM215 17h9v9h-9z"
+                        fill="#17324d"
+                      />
+                      <path
+                        d="M165 16h7v24h-7zM228 16h7v24h-7z"
+                        fill="#8f3021"
+                      />
+                      <path d="M238 34h5v4h-5z" fill="#556" />
+                      <circle
+                        cx="174"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="186"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="214"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="226"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M243 8h62l8 9h11q6 2 6 9v14h-87z"
+                        fill="#c8462f"
+                      />
+                      <path d="M243 31h87v4h-87z" fill="#f2b63c" />
+                      <path d="M296 13h9l7 10h-16z" fill="#dcecf5" />
+                      <path
+                        d="M250 15h4v13h-4zM258 15h4v13h-4zM266 15h4v13h-4zM274 15h4v13h-4z"
+                        fill="#8f3021"
+                      />
+                      <circle cx="325" cy="27" r="2.5" fill="#fff6c2" />
+                      <path d="M262 4h20v4h-20z" fill="#556" />
+                      <circle
+                        cx="260"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="272"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="300"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="312"
+                        cy="44"
+                        r="5"
+                        fill="#2b3a48"
+                        stroke="#9fb0bf"
+                        stroke-width="1.5"
+                      />
+                    </svg>
+                  </div>
+                  <div class="stops" id="stops"></div>
+                </div>
+              </div>
               <ol>
                 <li data-t="s1"></li>
                 <li data-t="s2"></li>
                 <li data-t="s3"></li>
               </ol>
+              <div id="where"></div>
               <div id="uncLine"></div>
-              <small id="nextSub"></small><br /><button
-                id="remind"
-                hidden
-              ></button
-              ><button id="ics" hidden></button
-              ><a class="btn" id="share" target="_blank" rel="noopener"></a>
+              <small id="nextSub"></small>
+              <div class="acts">
+                <button id="remind" hidden></button
+                ><button id="ics" hidden></button
+                ><a class="btn" id="share" target="_blank" rel="noopener"></a>
+              </div>
             </div>
           </section>
           <div id="alt" hidden></div>
           <div class="box" id="notice" hidden></div>
-          <div id="app">
-            <div class="scene">
-              <div class="sleepers"></div>
-              <div class="train" id="train">
-                <svg viewBox="0 0 332 50" width="100%" aria-label="รถไฟ 4 ตู้">
-                  <rect
-                    x="0"
-                    y="10"
-                    width="76"
-                    height="30"
-                    rx="4"
-                    fill="#f6e7bd"
-                  />
-                  <path d="M0 28h76v12h-76z" fill="#c8462f" />
-                  <path d="M3 7h70l3 5h-76z" fill="#7b8c9c" />
-                  <path
-                    d="M14 17h9v9h-9zM27 17h9v9h-9zM40 17h9v9h-9zM53 17h9v9h-9z"
-                    fill="#17324d"
-                  />
-                  <path d="M3 16h7v24h-7zM66 16h7v24h-7z" fill="#8f3021" />
-                  <path d="M76 34h5v4h-5z" fill="#556" />
-                  <circle
-                    cx="12"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="24"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="52"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="64"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <rect
-                    x="81"
-                    y="10"
-                    width="76"
-                    height="30"
-                    rx="4"
-                    fill="#f6e7bd"
-                  />
-                  <path d="M81 28h76v12h-76z" fill="#c8462f" />
-                  <path d="M84 7h70l3 5h-76z" fill="#7b8c9c" />
-                  <path
-                    d="M95 17h9v9h-9zM108 17h9v9h-9zM121 17h9v9h-9zM134 17h9v9h-9z"
-                    fill="#17324d"
-                  />
-                  <path d="M84 16h7v24h-7zM147 16h7v24h-7z" fill="#8f3021" />
-                  <path d="M157 34h5v4h-5z" fill="#556" />
-                  <circle
-                    cx="93"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="105"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="133"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="145"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <rect
-                    x="162"
-                    y="10"
-                    width="76"
-                    height="30"
-                    rx="4"
-                    fill="#f6e7bd"
-                  />
-                  <path d="M162 28h76v12h-76z" fill="#c8462f" />
-                  <path d="M165 7h70l3 5h-76z" fill="#7b8c9c" />
-                  <path
-                    d="M176 17h9v9h-9zM189 17h9v9h-9zM202 17h9v9h-9zM215 17h9v9h-9z"
-                    fill="#17324d"
-                  />
-                  <path d="M165 16h7v24h-7zM228 16h7v24h-7z" fill="#8f3021" />
-                  <path d="M238 34h5v4h-5z" fill="#556" />
-                  <circle
-                    cx="174"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="186"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="214"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="226"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <path d="M243 8h62l8 9h11q6 2 6 9v14h-87z" fill="#c8462f" />
-                  <path d="M243 31h87v4h-87z" fill="#f2b63c" />
-                  <path d="M296 13h9l7 10h-16z" fill="#dcecf5" />
-                  <path
-                    d="M250 15h4v13h-4zM258 15h4v13h-4zM266 15h4v13h-4zM274 15h4v13h-4z"
-                    fill="#8f3021"
-                  />
-                  <circle cx="325" cy="27" r="2.5" fill="#fff6c2" />
-                  <path d="M262 4h20v4h-20z" fill="#556" />
-                  <circle
-                    cx="260"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="272"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="300"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                  <circle
-                    cx="312"
-                    cy="44"
-                    r="5"
-                    fill="#2b3a48"
-                    stroke="#9fb0bf"
-                    stroke-width="1.5"
-                  />
-                </svg>
-              </div>
-              <div class="stops" id="stops"></div>
-            </div>
-          </div>
+
           <section class="box" id="plan">
             <h2 data-t="planT"></h2>
             <div class="planrow">
@@ -1242,7 +1098,7 @@
           </section>
         </div>
       </div>
-      <section class="box">
+      <section class="facts">
         <h2 data-t="tfare"></h2>
         <p id="fare"></p>
         <p data-t="fare2"></p>
@@ -1705,11 +1561,7 @@
         {
           const e = emergencyOf(DATA);
           $("emgBox").hidden = !e;
-          if (e)
-            set(
-              "emgBox",
-              "⚠ " + (lang === "en" && e.textEn ? e.textEn : e.text),
-            );
+          if (e) set("emgBox", lang === "en" && e.textEn ? e.textEn : e.text);
         }
         dbg();
         set("clock", T("เวลา ", "Time ") + hms(real));
@@ -1736,11 +1588,10 @@
           set(
             "uncLine",
             uc
-              ? "⚠ " +
-                  T(
-                    `ขบวน ${show.no}: ${u[0]} โปรดตรวจสอบกับ รฟท. โทร 1690`,
-                    `Train ${show.no}: ${u[1]}. Please check with SRT, tel. 1690.`,
-                  )
+              ? T(
+                  `ขบวน ${show.no}: ${u[0]} โปรดตรวจสอบกับ รฟท. โทร 1690`,
+                  `Train ${show.no}: ${u[1]}. Please check with SRT, tel. 1690.`,
+                )
               : "",
           );
         }
@@ -2018,8 +1869,8 @@
             set(
               "stale",
               T(
-                `⚠ ตารางตรวจล่าสุดเมื่อ ${DATA.checked} (${age} วันที่แล้ว) อาจล้าสมัย โปรดตรวจสอบกับ รฟท. โทร 1690`,
-                `⚠ Timetable last checked ${DATA.checked} (${age} days ago) and may be out of date. Please check with SRT, tel. 1690.`,
+                `ตารางตรวจล่าสุดเมื่อ ${DATA.checked} (${age} วันที่แล้ว) อาจล้าสมัย โปรดตรวจสอบกับ รฟท. โทร 1690`,
+                `Timetable last checked ${DATA.checked} (${age} days ago) and may be out of date. Please check with SRT, tel. 1690.`,
               ),
             );
         }
@@ -2120,7 +1971,7 @@
                   ? T("สถานีกลางกรุงเทพอภิวัฒน์", "Krung Thep Aphiwat")
                   : T("ชุมทางบางซื่อ", "Bang Sue Junction")
                 : T("สถานีเชียงราก", "Chiang Rak");
-          return `<div class="pick${i ? " alt2" : ""}"><b>${i ? T("สำรอง: ขบวนก่อนหน้า", "Backup: the earlier train") : T("แนะนำ", "Best")} · ${T("ขบวน", "Train")} ${t.no}</b> ${hm(t.d)} → ${hm(t.a)}<small>${T(`ถึงก่อนเวลา ${spare} นาที`, `Arrives ${spare} min early`)} · ${T("ขึ้นที่ ", "board at ")}${from}${t.air ? " · " + T("รถแอร์", "air-con") : ""}${t.late ? " · " + T(`ล่าช้า ${t.late} นาที`, `delayed ${t.late} min`) : ""}${uncOf(t.no) ? " · ⚠ " + T("ข้อมูลยังไม่ยืนยัน", "unconfirmed") : ""}${!i && spare < 10 ? " · " + T("เผื่อเวลาน้อย ควรดูขบวนสำรอง", "tight, consider the backup") : ""}</small></div>`;
+          return `<div class="pick${i ? " alt2" : ""}"><b>${i ? T("สำรอง: ขบวนก่อนหน้า", "Backup: the earlier train") : T("แนะนำ", "Best")} · ${T("ขบวน", "Train")} ${t.no}</b> ${hm(t.d)} → ${hm(t.a)}<small>${T(`ถึงก่อนเวลา ${spare} นาที`, `Arrives ${spare} min early`)} · ${T("ขึ้นที่ ", "board at ")}${from}${t.air ? " · " + T("รถแอร์", "air-con") : ""}${t.late ? " · " + T(`ล่าช้า ${t.late} นาที`, `delayed ${t.late} min`) : ""}${uncOf(t.no) ? " · " + T("ข้อมูลยังไม่ยืนยัน", "unconfirmed") : ""}${!i && spare < 10 ? " · " + T("เผื่อเวลาน้อย ควรดูขบวนสำรอง", "tight, consider the backup") : ""}</small></div>`;
         };
         seth(
           "planOut",
