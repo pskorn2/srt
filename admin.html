@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>แอดมิน | สถานะรถ บางซื่อ ⇄ เชียงราก</title>
-    <meta name="theme-color" content="#0c1826" />
+    <meta name="theme-color" content="#1c2027" />
     <style>
       @font-face {
         font-family: "IBM Plex Sans Thai";
@@ -19,316 +19,517 @@
         font-weight: 600;
         font-display: swap;
       }
-      .box textarea,
-      .box input[type="datetime-local"] {
-        font: inherit;
-        color: inherit;
-        background: var(--bg);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 8px 10px;
-        width: 100%;
-      }
-      #emD summary {
-        font-weight: 600;
-        color: var(--red);
-      }
-      .box .bar {
-        margin-top: 10px;
-      }
       :root {
-        --ink: #17324d;
-        --bg: #f3f7f9;
+        --bg: #f3f4f6;
         --card: #fff;
-        --line: #d5e0e8;
-        --red: #c8462f;
-        --amber: #ffc857;
-        --late: #ff8c32;
+        --ink: #181b20;
+        --ink2: #4b515b;
+        --mut: #737a85;
+        --line: #181b2018;
+        --dark: #1c2027;
+        --ok: #17805a;
+        --late: #b35c00;
+        --cx: #b42318;
+        --acc: #b42318;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --ink: #e6eef5;
-          --bg: #0d1722;
-          --card: #172534;
-          --line: #2d4256;
-          --red: #ef7a62;
+          --bg: #0f1115;
+          --card: #171a20;
+          --ink: #eceef1;
+          --ink2: #c3c8d0;
+          --mut: #8f96a1;
+          --line: #ffffff18;
+          --dark: #232934;
+          --ok: #46c48d;
+          --late: #f0a14e;
+          --cx: #f0685c;
+          --acc: #f0685c;
         }
       }
       * {
         box-sizing: border-box;
         margin: 0;
       }
+      [hidden] {
+        display: none !important;
+      }
       body {
         font-family: "IBM Plex Sans Thai", sans-serif;
         background: var(--bg);
         color: var(--ink);
-        padding: 20px 14px 90px;
-        line-height: 1.6;
-      }
-      main {
-        max-width: 680px;
-        margin: auto;
-        display: grid;
-        gap: 14px;
-      }
-      h1 {
-        font-size: 1.5rem;
-      }
-      h2 {
-        font-size: 1rem;
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        margin-top: 10px;
-      }
-      small {
-        opacity: 0.75;
-      }
-      [hidden] {
-        display: none !important;
-      }
-      header {
-        display: flex;
-        justify-content: space-between;
-        align-items: end;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      #clock {
-        font-size: 1.3rem;
-        font-weight: 600;
+        line-height: 1.5;
         font-variant-numeric: tabular-nums;
+        padding-bottom: 140px;
       }
       button,
+      input,
+      textarea,
       summary {
         font: inherit;
         color: inherit;
-        cursor: pointer;
       }
       button {
+        cursor: pointer;
         background: var(--card);
         border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 8px 12px;
+        border-radius: 8px;
+        padding: 6px 12px;
+        transition:
+          background-color 0.16s,
+          transform 0.16s;
       }
-      button:focus-visible,
-      input:focus-visible,
-      summary:focus-visible {
-        outline: 3px solid var(--amber);
+      button:active {
+        transform: scale(0.98);
       }
-      .days {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
       }
-      .days button {
-        line-height: 1.3;
-        padding: 8px 4px;
+      :focus-visible {
+        outline: 2px solid var(--acc);
+        outline-offset: 2px;
       }
-      .days button[aria-pressed="true"] {
-        border: 2px solid var(--ink);
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      small {
+        font-size: 0.75rem;
+        color: var(--mut);
+      }
+      b {
         font-weight: 600;
       }
-      .days small {
+      h2 {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .side {
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 16px;
+      }
+      .brand b {
         display: block;
+      }
+      .side nav {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        margin-top: 8px;
+      }
+      .side a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        color: var(--ink2);
+        white-space: nowrap;
+      }
+      .side a:hover {
+        background: var(--bg);
+      }
+      .side a.on {
+        background: var(--dark);
+        color: #fff;
+      }
+      .main {
+        padding: 16px;
+        display: grid;
+        gap: 16px;
+        min-width: 0;
+        align-content: start;
+      }
+      .top {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .top input {
+        flex: 1 1 100px;
+        min-width: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+      #clock {
+        font-weight: 600;
+        min-width: 5.5em;
+        text-align: right;
+      }
+      .days {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .days button[aria-pressed="true"] {
+        background: var(--dark);
+        color: #fff;
+        border-color: var(--dark);
+      }
+      .days button[aria-pressed="true"] small {
+        color: #c3c8d0;
       }
       .days i {
         font-style: normal;
-        background: var(--late);
-        color: #000;
-        border-radius: 99px;
-        font-size: 0.75rem;
-        padding: 0 7px;
-        margin-left: 4px;
-      }
-      .board {
-        background: #0c1826;
+        background: var(--acc);
         color: #fff;
-        border-radius: 18px;
-        overflow: hidden;
-        --c: #4cc57a;
-        --on: #0c1826;
-      }
-      .board.has {
-        --c: #ff8c32;
-      }
-      .flag {
-        background: var(--c);
-        color: var(--on);
-        padding: 10px 14px;
-        text-align: center;
-      }
-      .flag b {
-        display: block;
-        font:
-          600 clamp(1.6rem, 8vw, 2.6rem)/1.2 ui-monospace,
-          monospace;
-        letter-spacing: 0.04em;
-      }
-      .sum {
-        padding: 10px 14px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        min-height: 3rem;
-      }
-      .sum span {
-        border-radius: 8px;
-        padding: 2px 10px;
-        font-weight: 600;
-        font-size: 0.9rem;
-      }
-      .sum .l {
-        background: var(--late);
-        color: #000;
-      }
-      .sum .c {
-        background: #d9382b;
-      }
-      .chip {
+        border-radius: 6px;
         font-size: 0.75rem;
-        font-weight: 600;
-        border-radius: 5px;
-        padding: 1px 8px;
-        background: #ff8a1f;
-        color: #000;
+        padding: 0 6px;
+        margin-left: 6px;
       }
-      .chip.air {
-        background: #2f7df6;
-        color: #fff;
-      }
-      .r {
+      .cards {
         display: grid;
-        grid-template-columns: 4.2rem 1fr;
-        grid-template-areas: "no info" "ctl ctl";
-        gap: 6px 12px;
-        align-items: center;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 720px) {
+        .cards {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .k {
         background: var(--card);
         border: 1px solid var(--line);
         border-radius: 12px;
-        padding: 10px 12px;
-        margin-top: 8px;
-        border-left: 6px solid var(--line);
-      }
-      .r.late {
-        border-left-color: var(--late);
-      }
-      .r.cx {
-        border-left-color: #d9382b;
-        background: color-mix(in srgb, #d9382b 12%, var(--card));
-      }
-      .r.off {
-        opacity: 0.5;
-      }
-      .no {
-        grid-area: no;
-        font-size: 1.5rem;
-        font-weight: 600;
-        text-align: center;
-        background: #fff;
-        color: #000;
-        border: 2px solid #0c1826;
-        border-radius: 8px;
-        line-height: 1.5;
-      }
-      .info {
-        grid-area: info;
-        font-weight: 600;
-      }
-      .info small {
-        font-weight: 400;
-      }
-      .ctl {
-        grid-area: ctl;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        align-items: center;
-      }
-      .ctl input {
-        font: inherit;
-        color: inherit;
-        background: var(--bg);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 6px;
-        width: 4.8rem;
-        text-align: center;
-      }
-      .ctl button[aria-pressed="true"] {
-        background: #d9382b;
-        color: #fff;
-        border-color: #d9382b;
-      }
-      .ctl [data-x] {
-        margin-left: auto;
-      }
-      .box {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
         padding: 12px 16px;
       }
-      .box label {
-        display: grid;
-        gap: 2px;
-        font-size: 0.9rem;
-        margin-top: 8px;
+      .k span {
+        font-size: 0.8125rem;
+        color: var(--ink2);
       }
-      .box input[type="text"],
-      .box input[type="password"] {
-        font: inherit;
-        color: inherit;
+      .k b {
+        display: block;
+        font-size: 2rem;
+        line-height: 1.2;
+      }
+      .k .m {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--line);
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .k .m i {
+        display: block;
+        height: 100%;
+        background: var(--c, var(--ink2));
+        transition: width 0.24s;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        align-items: start;
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        margin: 8px 0 12px;
+      }
+      .tabs button {
+        font-size: 0.8125rem;
+        border-color: transparent;
         background: var(--bg);
+      }
+      .tabs button[aria-pressed="true"] {
+        background: var(--dark);
+        color: #fff;
+      }
+      #rows {
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 1280px) {
+        #rows {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .r {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        --c: var(--ok);
+      }
+      .r.late {
+        --c: var(--late);
+      }
+      .r.cx {
+        --c: var(--cx);
+      }
+      .r.off {
+        --c: var(--mut);
+      }
+      .r.late,
+      .r.cx {
+        border-color: var(--c);
+        background: color-mix(in srgb, var(--c) 7%, transparent);
+      }
+      .r.off,
+      .r.gone {
+        opacity: 0.55;
+      }
+      .r1 {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .no {
+        font-size: 1.125rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 8px;
+        min-width: 3.6em;
+        text-align: center;
+      }
+      .tm {
+        flex: 1;
+        min-width: 0;
+      }
+      .tm b,
+      .tm small {
+        display: block;
+      }
+      .st {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--c);
+        white-space: nowrap;
+      }
+      .st::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        margin-right: 6px;
+      }
+      .r2 {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 0.75rem;
+        color: var(--mut);
+        margin-top: 6px;
+      }
+      .bar {
+        height: 4px;
+        border-radius: 2px;
+        background: var(--line);
+        margin-top: 6px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 2px;
+        background: var(--c);
+      }
+      .ctl {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        font-size: 0.875rem;
+      }
+      .ctl input {
+        width: 4.2rem;
+        text-align: center;
+        background: var(--card);
         border: 1px solid var(--line);
         border-radius: 8px;
-        padding: 8px 10px;
-        width: 100%;
+      }
+      .ctl .x {
+        margin-left: auto;
+      }
+      .ctl .x[aria-pressed="true"] {
+        background: var(--cx);
+        border-color: var(--cx);
+        color: #fff;
+      }
+      .none {
+        color: var(--mut);
+        padding: 16px 0;
+      }
+      .right {
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+      }
+      .dark {
+        background: var(--dark);
+        color: #fff;
+        border-color: var(--dark);
+      }
+      .dark small {
+        color: #aab1bc;
+      }
+      #en {
+        display: block;
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      #sum {
+        list-style: none;
+        padding: 0;
+        margin-top: 8px;
+        display: grid;
+        gap: 4px;
+      }
+      #sum li {
+        display: grid;
+        grid-template-columns: 3.6em 1fr auto;
+        gap: 8px;
+        border-top: 1px solid #ffffff1f;
+        padding-top: 6px;
+        font-size: 0.875rem;
+      }
+      #sum .late span:last-child {
+        color: #f0a14e;
+      }
+      #sum .cx span:last-child {
+        color: #ff8a80;
       }
       .actions {
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
+        z-index: 5;
         background: var(--card);
         border-top: 1px solid var(--line);
-        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
         display: flex;
+        flex-wrap: wrap;
         gap: 8px;
         justify-content: center;
-        flex-wrap: wrap;
-        z-index: 5;
+        font-size: 0.875rem;
       }
-      .actions .main {
-        background: var(--ink);
-        color: var(--bg);
+      .actions .main-btn {
+        background: var(--acc);
+        border-color: var(--acc);
+        color: #fff;
         font-weight: 600;
       }
       #msg {
-        min-height: 1.5rem;
+        width: 100%;
+        text-align: center;
+        font-size: 0.8125rem;
+      }
+      #msg:empty {
+        display: none;
+      }
+      #msg.err {
+        color: var(--cx);
+      }
+      #msg.ok {
+        color: var(--ok);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      label {
+        display: grid;
+        gap: 2px;
+        font-size: 0.875rem;
+        margin-top: 8px;
+      }
+      label.row {
+        display: flex;
+        gap: 8px;
+      }
+      .panel input[type="text"],
+      .panel input[type="password"],
+      .panel input[type="datetime-local"],
+      textarea {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+      .bbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
       }
       #report ul,
       #chkOut ul {
         margin: 6px 0 0 18px;
-        font-size: 0.85rem;
+        font-size: 0.8125rem;
       }
       .rep-ok {
-        color: #2e8b57;
+        color: var(--ok);
         font-weight: 600;
       }
       .rep-err {
-        color: var(--red);
+        color: var(--cx);
         font-weight: 600;
       }
       .rep-warn {
-        color: #b8860b;
+        color: var(--late);
         font-weight: 600;
       }
-      #msg.err {
-        color: var(--red);
-      }
-      #msg.ok {
-        color: #2e8b57;
+      @media (min-width: 960px) {
+        body {
+          display: grid;
+          grid-template-columns: 220px minmax(0, 1fr);
+          padding-bottom: 0;
+        }
+        .side {
+          position: sticky;
+          top: 0;
+          height: 100vh;
+          border-bottom: 0;
+          border-right: 1px solid var(--line);
+        }
+        .side nav {
+          flex-direction: column;
+          margin-top: 16px;
+        }
+        .main {
+          padding: 24px;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr) 340px;
+        }
+        .right {
+          position: sticky;
+          top: 16px;
+          max-height: calc(100vh - 32px);
+          overflow: auto;
+        }
+        .actions {
+          position: static;
+          border: 1px solid var(--line);
+          border-radius: 12px;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         * {
@@ -338,114 +539,161 @@
     </style>
   </head>
   <body>
-    <main>
-      <header>
-        <div>
-          <h1>แผงควบคุมสถานะรถ</h1>
-          <small>แจ้งล่าช้า / ยกเลิกขบวน บางซื่อ ⇄ เชียงราก</small>
-        </div>
-        <div>
-          <div id="clock"></div>
-          <button id="load">โหลดตารางใหม่</button>
-        </div>
-      </header>
+    <aside class="side">
+      <div class="brand">
+        <b>บางซื่อ ⇄ เชียงราก</b><small>แผงควบคุมสถานะรถ</small>
+      </div>
+      <nav>
+        <a href="#top" class="on"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 17V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11M4 11h16M8 21l2-4M16 21l-2-4M6 17h12"
+            /></svg
+          >สถานะรถ</a
+        ><a href="#emD"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"
+            /></svg
+          >ข้อความฉุกเฉิน</a
+        ><a href="#chkBox"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M9 15l2 2 4-4"
+            /></svg
+          >ตรวจไฟล์</a
+        ><a href="#ghBox"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V3M7 8l5-5 5 5M5 21h14" /></svg
+          >บันทึก GitHub</a
+        ><a href="index.html"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"
+            /></svg
+          >หน้าเว็บ</a
+        ><a href="display.html"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h18v12H3zM8 20h8M12 16v4" /></svg
+          >จอชานชาลา</a
+        >
+      </nav>
+    </aside>
+    <div class="main" id="top">
+      <div class="top">
+        <input
+          id="q"
+          type="search"
+          inputmode="numeric"
+          placeholder="ค้นหาเลขขบวน"
+          aria-label="ค้นหาเลขขบวน"
+        /><button id="load">โหลดใหม่</button><span id="clock"></span>
+      </div>
       <nav class="days" id="days" aria-label="เลือกวัน"></nav>
-      <section class="board" id="board">
-        <div class="flag">
-          <b id="en">ALL ON TIME</b
-          ><span id="thai">ยังไม่มีการแจ้งเปลี่ยนแปลง</span>
+      <section class="cards">
+        <div class="k" style="--c: var(--ink2)">
+          <span>ขบวนที่วิ่ง</span><b id="k-run">–</b>
+          <div class="m"><i id="b-run"></i></div>
         </div>
-        <div class="sum" id="sum"></div>
+        <div class="k" style="--c: var(--ok)">
+          <span>ตรงเวลา</span><b id="k-ok">–</b>
+          <div class="m"><i id="b-ok"></i></div>
+        </div>
+        <div class="k" style="--c: var(--late)">
+          <span>ล่าช้า</span><b id="k-late">–</b>
+          <div class="m"><i id="b-late"></i></div>
+        </div>
+        <div class="k" style="--c: var(--cx)">
+          <span>ยกเลิก</span><b id="k-cx">–</b>
+          <div class="m"><i id="b-cx"></i></div>
+        </div>
       </section>
-      <section class="box">
-        <details id="emD">
-          <summary>⚠ ข้อความฉุกเฉินเต็มจอ</summary>
-          <label
-            >ข้อความ (ไทย)<textarea
-              id="emTh"
-              rows="2"
-              placeholder="เช่น ปิดชานชาลาชั่วคราว โปรดฟังเจ้าหน้าที่"
-            ></textarea>
-          </label>
-          <label
-            >English (ไม่บังคับ)<input type="text" id="emEn" autocomplete="off"
-          /></label>
-          <label
-            >ให้หายเองเมื่อ (ไม่บังคับ เวลาไทย)<input
-              type="datetime-local"
-              id="emUntil"
-          /></label>
-          <small
-            >ทับทุกหน้าของจอชานชาลาและขึ้นแถบแดงบนหน้าหลัก
-            กว่าจะขึ้นจอใช้เวลาราว 2–11 นาที
-            จึง<b>ไม่ใช้แทนการประกาศเสียง</b>ในเหตุที่ต้องแจ้งทันที</small
-          >
-          <div class="bar">
-            <button id="emCopy">คัดลอกบรรทัด emergency</button
-            ><button id="emClear">ลบข้อความ</button>
+      <div class="grid">
+        <section class="panel">
+          <h2>รายการขบวน</h2>
+          <div class="tabs" id="tabs">
+            <button data-f="all">ทั้งหมด</button
+            ><button data-f="out">ขาไป</button
+            ><button data-f="back">ขากลับ</button
+            ><button data-f="air">รถแอร์</button
+            ><button data-f="chg">ที่แก้ไว้</button>
           </div>
-        </details>
-      </section>
-      <section class="box" id="report" hidden></section>
-      <section class="box">
-        <details>
-          <summary>ตรวจไฟล์ trains.json ก่อนวางบน GitHub</summary>
-          <label
-            >วางข้อความทั้งไฟล์ที่นี่<textarea
-              id="chk"
-              rows="8"
-              spellcheck="false"
-              style="
-                font: inherit;
-                font-size: 0.8rem;
-                color: inherit;
-                background: var(--bg);
-                border: 1px solid var(--line);
-                border-radius: 8px;
-                padding: 8px;
-                width: 100%;
-              "
-            ></textarea>
-          </label>
-          <div class="bar">
-            <button class="main" id="chkBtn">ตรวจไฟล์</button>
+          <div id="rows"></div>
+        </section>
+        <div class="right">
+          <section class="panel dark board" id="board">
+            <b id="en">กำลังโหลด</b><small id="thai"></small>
+            <ul id="sum"></ul>
+          </section>
+          <div class="actions">
+            <button class="main-btn" id="copy">คัดลอกบรรทัด delay</button
+            ><button id="save">บันทึกขึ้น GitHub</button
+            ><button id="clear">ล้างวันนั้น</button>
+            <p id="msg" role="status"></p>
           </div>
-          <div id="chkOut"></div>
-        </details>
-      </section>
-      <div id="rows"></div>
-      <section class="box">
-        <details>
-          <summary>บันทึกขึ้น GitHub โดยตรง (ต้องใช้ token)</summary>
-          <label
-            >รีโพ (ชื่อผู้ใช้/ชื่อรีโพ)<input
-              type="text"
-              id="repo"
-              autocomplete="off"
-          /></label>
-          <label>Branch<input type="text" id="branch" value="main" /></label>
-          <label
-            >Token (fine-grained, Contents: Read and write เฉพาะรีโพนี้)<input
-              type="password"
-              id="token"
-              autocomplete="off"
-          /></label>
-          <label style="display: flex; gap: 6px"
-            ><input type="checkbox" id="remember" /> จำ token ในเครื่องนี้
-            (อย่าเปิดบนเครื่องที่ใช้ร่วมกัน)</label
-          >
-          <small
-            >ไม่ใช้ token ก็ได้ กด "คัดลอกบรรทัด delay" ด้านล่างแล้วไปวางใน
-            trains.json เอง</small
-          >
-        </details>
-      </section>
-      <p id="msg" role="status"></p>
-    </main>
-    <div class="actions">
-      <button class="main" id="copy">คัดลอกบรรทัด delay</button
-      ><button id="save">บันทึกขึ้น GitHub</button
-      ><button id="clear">ล้างวันนี้</button>
+          <section class="panel" id="report" hidden></section>
+          <details class="panel" id="emD">
+            <summary>ข้อความฉุกเฉินเต็มจอ</summary>
+            <label
+              >ข้อความ (ไทย)<textarea
+                id="emTh"
+                rows="2"
+                placeholder="เช่น ปิดชานชาลาชั่วคราว โปรดฟังเจ้าหน้าที่"
+              ></textarea>
+            </label>
+            <label
+              >English (ไม่บังคับ)<input
+                type="text"
+                id="emEn"
+                autocomplete="off"
+            /></label>
+            <label
+              >ให้หายเองเมื่อ (ไม่บังคับ เวลาไทย)<input
+                type="datetime-local"
+                id="emUntil"
+            /></label>
+            <small
+              >ขึ้นจอใช้เวลาราว 2–11 นาที
+              จึงไม่ใช้แทนการประกาศเสียงในเหตุเร่งด่วน</small
+            >
+            <div class="bbar">
+              <button id="emCopy">คัดลอกบรรทัด emergency</button
+              ><button id="emClear">ลบข้อความ</button>
+            </div>
+          </details>
+          <details class="panel" id="chkBox">
+            <summary>ตรวจไฟล์ก่อนวางบน GitHub</summary>
+            <label
+              >วางข้อความทั้งไฟล์ trains.json<textarea
+                id="chk"
+                rows="7"
+                spellcheck="false"
+              ></textarea>
+            </label>
+            <div class="bbar"><button id="chkBtn">ตรวจไฟล์</button></div>
+            <div id="chkOut"></div>
+          </details>
+          <details class="panel" id="ghBox">
+            <summary>บันทึกขึ้น GitHub (ต้องใช้ token)</summary>
+            <label
+              >รีโพ (ชื่อผู้ใช้/ชื่อรีโพ)<input
+                type="text"
+                id="repo"
+                autocomplete="off" /></label
+            ><label>Branch<input type="text" id="branch" value="main" /></label>
+            <label
+              >Token (fine-grained, Contents: Read and write)<input
+                type="password"
+                id="token"
+                autocomplete="off"
+            /></label>
+            <label class="row"
+              ><input type="checkbox" id="remember" /> จำ token
+              ในเครื่องนี้</label
+            ><small>ไม่ใช้ token ก็ได้ กดคัดลอกแล้ววางใน trains.json เอง</small>
+          </details>
+        </div>
+      </div>
     </div>
     <script>
       const $ = (id) => document.getElementById(id);
@@ -805,10 +1053,10 @@
         box.hidden = false;
         box.innerHTML =
           (e.length
-            ? `<div class="rep-err">❌ พบข้อผิดพลาด ${e.length} ข้อ</div>${li(e)}`
-            : `<div class="rep-ok">✓ ไม่พบข้อผิดพลาด</div>`) +
+            ? `<div class="rep-err">พบข้อผิดพลาด ${e.length} ข้อ</div>${li(e)}`
+            : `<div class="rep-ok">ไม่พบข้อผิดพลาด</div>`) +
           (w.length
-            ? `<div class="rep-warn" style="margin-top:6px">⚠ คำเตือน ${w.length} ข้อ</div>${li(w)}`
+            ? `<div class="rep-warn" style="margin-top:6px">คำเตือน ${w.length} ข้อ</div>${li(w)}`
             : "");
       }
       const host = location.hostname.endsWith(".github.io")
@@ -882,51 +1130,181 @@
           if (k >= dateOf(0) && Object.keys(edits[k]).length) o[k] = edits[k];
         return o;
       }
+      let flt = "all",
+        find = "";
+      const secs = (t) => {
+        const [h, m] = t.split(":");
+        return h * 3600 + m * 60;
+      };
+      const nowS = () => {
+        const t = thNow();
+        return (
+          t.getUTCHours() * 3600 + t.getUTCMinutes() * 60 + t.getUTCSeconds()
+        );
+      };
+      const all = () =>
+        [
+          [
+            "out",
+            "บางซื่อ → เชียงราก",
+            0,
+            data.out.map((r) => [r[0], r[1], r[2], r[3] ? "wd" : "all"]),
+          ],
+          [
+            "back",
+            "เชียงราก → บางซื่อ",
+            0,
+            data.back.map((r) => [r[0], r[1], r[2], r[3] ? "wd" : "all"]),
+          ],
+          [
+            "out",
+            "กรุงเทพอภิวัฒน์ → เชียงราก",
+            1,
+            (data.bnex?.out || []).map((r) => [r[0], r[1], r[2], r[3]]),
+          ],
+          [
+            "back",
+            "เชียงราก → กรุงเทพอภิวัฒน์",
+            1,
+            (data.bnex?.back || []).map((r) => [r[0], r[1], r[2], r[3]]),
+          ],
+        ]
+          .flatMap(([dir, route, air, rows]) =>
+            rows.map(([no, dep, arr, days]) => ({
+              no,
+              dep,
+              arr,
+              days,
+              dir,
+              route,
+              air,
+            })),
+          )
+          .sort((x, y) => x.dep.localeCompare(y.dep));
+      function card(t) {
+        const d = dateOf(cur),
+          v = get(t.no),
+          off = !runs(t.days, d),
+          late = +v > 0 ? +v : 0,
+          cx = v === "cancel",
+          D = secs(t.dep) + late * 60,
+          A = secs(t.arr) + late * 60,
+          n = nowS();
+        let live = "",
+          pct = null;
+        if (cur === 0 && !off && !cx) {
+          if (n < D) {
+            const m = Math.ceil((D - n) / 60);
+            live =
+              "ออกในอีก " +
+              (m >= 60 ? Math.floor(m / 60) + " ชม. " : "") +
+              (m % 60) +
+              " นาที";
+          } else if (n < A) {
+            live = "กำลังเดินทาง";
+            pct = Math.round(((n - D) / (A - D)) * 100);
+          } else live = "ถึงปลายทางแล้ว";
+        }
+        const st = off
+          ? ["off", "ไม่วิ่งวันนั้น"]
+          : cx
+            ? ["cx", "ยกเลิก"]
+            : late
+              ? ["late", "ล่าช้า " + late + " นาที"]
+              : ["ok", "ตรงเวลา"];
+        const tags = [
+          t.air ? "รถแอร์" : "พัดลม",
+          t.days === "wd" ? "จ–ศ" : t.days === "we" ? "ส–อา/วันหยุด" : "ทุกวัน",
+          data.unconfirmed?.[t.no] ? "ยังไม่ยืนยัน" : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        return `<article class="r ${st[0]}${cur === 0 && live === "ถึงปลายทางแล้ว" ? " gone" : ""}" data-no="${t.no}">
+ <div class="r1"><b class="no">${t.no}</b><div class="tm"><b>${t.dep} → ${t.arr}</b><small>${t.route}</small></div><span class="st">${st[1]}</span></div>
+ <div class="r2"><span>${tags}</span><span>${live}</span></div>${pct === null ? "" : `<div class="bar"><i style="width:${pct}%"></i></div>`}
+ <div class="ctl"><button data-s="${t.no}:-5" aria-label="ลด 5 นาที" ${off || cx ? "disabled" : ""}>−5</button><input type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0" data-d="${t.no}" value="${late || ""}" ${off || cx ? "disabled" : ""} aria-label="ล่าช้า ขบวน ${t.no} (นาที)"><button data-s="${t.no}:5" ${off || cx ? "disabled" : ""}>+5</button><button data-s="${t.no}:15" ${off || cx ? "disabled" : ""}>+15</button><button class="x" data-x="${t.no}" aria-pressed="${cx}" ${off ? "disabled" : ""}>${cx ? "ยกเลิกอยู่" : "ยกเลิกขบวน"}</button></div></article>`;
+      }
       function render() {
         const d = dateOf(cur),
-          n = (k) => Object.keys(edits[k] || {}).length;
+          cnt = (k) => Object.keys(edits[k] || {}).length;
         $("days").innerHTML = [0, 1, 2]
           .map(
             (i) =>
-              `<button data-day="${i}" aria-pressed="${i === cur}">${label(i)}${n(dateOf(i)) ? `<i>${n(dateOf(i))}</i>` : ""}<small>${short(dateOf(i))}</small></button>`,
+              `<button data-day="${i}" aria-pressed="${i === cur}">${label(i)} <small>${short(dateOf(i))}</small>${cnt(dateOf(i)) ? `<i>${cnt(dateOf(i))}</i>` : ""}</button>`,
           )
           .join("");
-        $("rows").innerHTML = groups()
-          .map(
-            ([t, type, air, rows]) =>
-              `<h2>${t} <span class="chip${air ? " air" : ""}">${type}</span></h2>` +
-              rows
-                .map(([no, dep, arr, days]) => {
-                  const v = get(no),
-                    off = !runs(days, d),
-                    late = +v > 0;
-                  return `<div class="r${v === "cancel" ? " cx" : late ? " late" : ""}${off ? " off" : ""}" data-no="${no}"><div class="no">${no}</div><div class="info">${dep} → ${arr}${days === "wd" ? " <small>จ–ศ</small>" : days === "we" ? " <small>ส–อา/วันหยุด</small>" : ""}${off ? " <small>ไม่วิ่งวันนี้</small>" : ""}</div>
-  <div class="ctl"><button data-s="${no}:-5" ${off ? "disabled" : ""}>−5</button><input type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0" data-d="${no}" value="${late ? +v : ""}" ${off || v === "cancel" ? "disabled" : ""} aria-label="ล่าช้า ขบวน ${no} (นาที)"><span>นาที</span><button data-s="${no}:5" ${off ? "disabled" : ""}>+5</button><button data-s="${no}:15" ${off ? "disabled" : ""}>+15</button><button data-x="${no}" aria-pressed="${v === "cancel"}" ${off ? "disabled" : ""}>ยกเลิก</button></div></div>`;
-                })
-                .join(""),
-          )
-          .join("");
+        const list = all().filter(
+          (t) =>
+            (flt === "all" ||
+              (flt === "air"
+                ? t.air
+                : flt === "chg"
+                  ? get(t.no) !== undefined
+                  : t.dir === flt)) &&
+            t.no.includes(find),
+        );
+        const done = (t) =>
+          !runs(t.days, d) ||
+          (cur === 0 && get(t.no) === undefined && nowS() >= secs(t.arr));
+        list.sort((a, b) => done(a) - done(b));
+        $("rows").innerHTML =
+          list.map(card).join("") ||
+          '<p class="none">ไม่มีขบวนตามตัวกรองนี้</p>';
+        $("tabs")
+          .querySelectorAll("button")
+          .forEach((x) => x.setAttribute("aria-pressed", x.dataset.f === flt));
         summary();
       }
       function summary() {
-        const all = collect(),
-          items = Object.keys(all).flatMap((k) =>
-            Object.keys(all[k]).map((no) => [k, no, all[k][no]]),
+        const c = collect(),
+          items = Object.keys(c).flatMap((k) =>
+            Object.keys(c[k]).map((no) => [k, no, c[k][no]]),
           );
-        $("board").className = "board" + (items.length ? " has" : "");
+        $("board").className =
+          "panel dark board" + (items.length ? " has" : "");
         $("en").textContent = items.length
-          ? "CHANGES " + items.length
-          : "ALL ON TIME";
+          ? items.length + " รายการรอส่ง"
+          : "ยังไม่มีการเปลี่ยนแปลง";
         $("thai").textContent = items.length
-          ? "รายการที่จะส่งขึ้นเว็บ"
-          : "ยังไม่มีการแจ้งเปลี่ยนแปลง";
+          ? "ตรวจแล้วกดส่งด้านล่าง"
+          : "ปรับเวลาหรือยกเลิกขบวนในรายการ";
         $("sum").innerHTML = items
           .map(
             ([k, no, v]) =>
-              `<span class="${v === "cancel" ? "c" : "l"}">${k === dateOf(0) ? "" : short(k) + " "}${no} ${v === "cancel" ? "ยกเลิก" : "+" + v + " น."}</span>`,
+              `<li class="${v === "cancel" ? "cx" : "late"}"><b>${no}</b><span>${k === dateOf(0) ? "วันนี้" : short(k)}</span><span>${v === "cancel" ? "ยกเลิก" : "ล่าช้า " + v + " นาที"}</span></li>`,
           )
           .join("");
+        const d = dateOf(cur),
+          list = all(),
+          run = list.filter((t) => runs(t.days, d)),
+          cx = run.filter((t) => get(t.no) === "cancel").length,
+          late = run.filter((t) => +get(t.no) > 0).length,
+          ok = run.length - cx - late;
+        [
+          ["run", run.length, list.length],
+          ["ok", ok, run.length],
+          ["late", late, run.length],
+          ["cx", cx, run.length],
+        ].forEach(([k, v, m]) => {
+          $("k-" + k).textContent = v;
+          $("b-" + k).style.width = (m ? (v / m) * 100 : 0) + "%";
+        });
       }
+      $("tabs").onclick = (e) => {
+        const b = e.target.closest("[data-f]");
+        if (b) {
+          flt = b.dataset.f;
+          render();
+        }
+      };
+      $("q").oninput = () => {
+        find = $("q").value.trim();
+        render();
+      };
+      setInterval(() => {
+        if (data && cur === 0 && !$("rows").contains(document.activeElement))
+          render();
+      }, 30000);
       $("days").onclick = (e) => {
         const b = e.target.closest("[data-day]");
         if (b) {
@@ -935,8 +1313,10 @@
         }
       };
       $("rows").addEventListener("click", (e) => {
-        const s = e.target.dataset.s,
-          x = e.target.dataset.x;
+        const b = e.target.closest("button");
+        if (!b) return;
+        const s = b.dataset.s,
+          x = b.dataset.x;
         if (s) {
           const [no, n] = s.split(":"),
             v = Math.max(0, (+get(no) || 0) + +n);
@@ -1125,6 +1505,13 @@
         } catch (e) {
           say(e.message, "err");
         }
+      };
+
+      document.querySelector(".side nav").onclick = (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const t = document.querySelector(a.getAttribute("href"));
+        if (t && t.tagName === "DETAILS") t.open = true;
       };
     </script>
   </body>
